@@ -1,0 +1,72 @@
+{
+  "family": "bact_trxA",
+  "tier": 2,
+  "table": 11,
+  "mode": "transcript",
+  "n_seqs": 4,
+  "mean_seq_len": 1389.5,
+  "mean_exons": 1.0,
+  "mean_aa_len": 107.5,
+  "truth_genes": [
+    {
+      "seq_id": "Escherichia_coli_NC_000913_3965164_3966687",
+      "strand": "+",
+      "orig_len": 1524,
+      "exons_1based": [
+        [
+          598,
+          927
+        ]
+      ],
+      "cds_len": 327,
+      "aa_len": 109,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Bacillus_subtilis_NC_000964_2912513_2913849",
+      "strand": "-",
+      "orig_len": 1337,
+      "exons_1based": [
+        [
+          512,
+          826
+        ]
+      ],
+      "cds_len": 312,
+      "aa_len": 104,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Pseudomonas_aeruginosa_NC_002516_5899860_5901204",
+      "strand": "+",
+      "orig_len": 1345,
+      "exons_1based": [
+        [
+          510,
+          836
+        ]
+      ],
+      "cds_len": 324,
+      "aa_len": 108,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Salmonella_enterica_NC_003197_4124332_4125683",
+      "strand": "+",
+      "orig_len": 1352,
+      "exons_1based": [
+        [
+          518,
+          847
+        ]
+      ],
+      "cds_len": 327,
+      "aa_len": 109,
+      "n_exons": 1,
+      "has_stop": true
+    }
+  ]
+}

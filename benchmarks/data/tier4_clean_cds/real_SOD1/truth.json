@@ -1,0 +1,8 @@
+{
+  "family": "real_SOD1",
+  "tier": 4,
+  "table": 1,
+  "mode": "clean_cds",
+  "n_seqs": 6,
+  "has_exact_msa_truth": false
+}

@@ -1,0 +1,72 @@
+{
+  "family": "mrna_HBB",
+  "tier": 2,
+  "table": 1,
+  "mode": "transcript",
+  "n_seqs": 4,
+  "mean_seq_len": 594.2,
+  "mean_exons": 1.0,
+  "mean_aa_len": 146.5,
+  "truth_genes": [
+    {
+      "seq_id": "Homo_sapiens_NM_000518",
+      "strand": "+",
+      "orig_len": 628,
+      "exons_1based": [
+        [
+          51,
+          494
+        ]
+      ],
+      "cds_len": 441,
+      "aa_len": 147,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Rattus_norvegicus_NM_033234",
+      "strand": "-",
+      "orig_len": 620,
+      "exons_1based": [
+        [
+          130,
+          573
+        ]
+      ],
+      "cds_len": 441,
+      "aa_len": 147,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Bos_taurus_NM_173917",
+      "strand": "+",
+      "orig_len": 633,
+      "exons_1based": [
+        [
+          53,
+          490
+        ]
+      ],
+      "cds_len": 435,
+      "aa_len": 145,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Sus_scrofa_NM_001144841",
+      "strand": "+",
+      "orig_len": 496,
+      "exons_1based": [
+        [
+          53,
+          496
+        ]
+      ],
+      "cds_len": 441,
+      "aa_len": 147,
+      "n_exons": 1,
+      "has_stop": true
+    }
+  ]
+}

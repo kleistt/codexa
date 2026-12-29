@@ -1,0 +1,87 @@
+{
+  "family": "bact_dnaK",
+  "tier": 2,
+  "table": 11,
+  "mode": "transcript",
+  "n_seqs": 5,
+  "mean_seq_len": 2895.0,
+  "mean_exons": 1.0,
+  "mean_aa_len": 626.8,
+  "truth_genes": [
+    {
+      "seq_id": "Escherichia_coli_NC_000913_11540_14702",
+      "strand": "+",
+      "orig_len": 3163,
+      "exons_1based": [
+        [
+          624,
+          2540
+        ]
+      ],
+      "cds_len": 1914,
+      "aa_len": 638,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Bacillus_subtilis_NC_000964_2625520_2628539",
+      "strand": "-",
+      "orig_len": 3020,
+      "exons_1based": [
+        [
+          593,
+          2428
+        ]
+      ],
+      "cds_len": 1833,
+      "aa_len": 611,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Pseudomonas_aeruginosa_NC_002516_5346833_5349476",
+      "strand": "+",
+      "orig_len": 2644,
+      "exons_1based": [
+        [
+          366,
+          2279
+        ]
+      ],
+      "cds_len": 1911,
+      "aa_len": 637,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Staphylococcus_aureus_NC_007795_1592101_1594957",
+      "strand": "-",
+      "orig_len": 2857,
+      "exons_1based": [
+        [
+          513,
+          2345
+        ]
+      ],
+      "cds_len": 1830,
+      "aa_len": 610,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Salmonella_enterica_NC_003197_11149_13939",
+      "strand": "+",
+      "orig_len": 2791,
+      "exons_1based": [
+        [
+          445,
+          2361
+        ]
+      ],
+      "cds_len": 1914,
+      "aa_len": 638,
+      "n_exons": 1,
+      "has_stop": true
+    }
+  ]
+}

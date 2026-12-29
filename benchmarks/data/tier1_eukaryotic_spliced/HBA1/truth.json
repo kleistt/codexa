@@ -1,0 +1,127 @@
+{
+  "family": "HBA1",
+  "tier": 1,
+  "table": 1,
+  "mode": "genomic",
+  "n_seqs": 5,
+  "mean_seq_len": 1446.4,
+  "mean_exons": 3.0,
+  "mean_aa_len": 142.0,
+  "truth_genes": [
+    {
+      "seq_id": "Homo_sapiens_NC_000016_176426_177776",
+      "strand": "+",
+      "orig_len": 1351,
+      "exons_1based": [
+        [
+          292,
+          386
+        ],
+        [
+          504,
+          708
+        ],
+        [
+          858,
+          986
+        ]
+      ],
+      "cds_len": 426,
+      "aa_len": 142,
+      "n_exons": 3,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Bos_taurus_NC_037352_219145_220723",
+      "strand": "-",
+      "orig_len": 1579,
+      "exons_1based": [
+        [
+          502,
+          630
+        ],
+        [
+          735,
+          939
+        ],
+        [
+          1041,
+          1135
+        ]
+      ],
+      "cds_len": 426,
+      "aa_len": 142,
+      "n_exons": 3,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Macaca_mulatta_NC_133425_1374304_1375742",
+      "strand": "+",
+      "orig_len": 1439,
+      "exons_1based": [
+        [
+          338,
+          432
+        ],
+        [
+          550,
+          754
+        ],
+        [
+          898,
+          1026
+        ]
+      ],
+      "cds_len": 426,
+      "aa_len": 142,
+      "n_exons": 3,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Pan_troglodytes_NC_072416_2508215_2509728",
+      "strand": "+",
+      "orig_len": 1514,
+      "exons_1based": [
+        [
+          378,
+          472
+        ],
+        [
+          590,
+          794
+        ],
+        [
+          937,
+          1065
+        ]
+      ],
+      "cds_len": 426,
+      "aa_len": 142,
+      "n_exons": 3,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Gallus_gallus_NC_052545_12118337_12119685",
+      "strand": "-",
+      "orig_len": 1349,
+      "exons_1based": [
+        [
+          364,
+          492
+        ],
+        [
+          604,
+          808
+        ],
+        [
+          950,
+          1044
+        ]
+      ],
+      "cds_len": 426,
+      "aa_len": 142,
+      "n_exons": 3,
+      "has_stop": true
+    }
+  ]
+}

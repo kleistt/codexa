@@ -1,0 +1,145 @@
+{
+  "family": "CYCS",
+  "tier": 1,
+  "table": 1,
+  "mode": "genomic",
+  "n_seqs": 7,
+  "mean_seq_len": 4047.0,
+  "mean_exons": 2.0,
+  "mean_aa_len": 105.0,
+  "truth_genes": [
+    {
+      "seq_id": "Homo_sapiens_NC_000007_25118179_25125737",
+      "strand": "-",
+      "orig_len": 7559,
+      "exons_1based": [
+        [
+          5523,
+          5671
+        ],
+        [
+          5773,
+          5941
+        ]
+      ],
+      "cds_len": 315,
+      "aa_len": 105,
+      "n_exons": 2,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Mus_musculus_NC_000072_50539173_50543919",
+      "strand": "+",
+      "orig_len": 4747,
+      "exons_1based": [
+        [
+          1280,
+          1448
+        ],
+        [
+          1555,
+          1703
+        ]
+      ],
+      "cds_len": 315,
+      "aa_len": 105,
+      "n_exons": 2,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Rattus_norvegicus_NC_086022_80982382_80985052",
+      "strand": "-",
+      "orig_len": 2671,
+      "exons_1based": [
+        [
+          1094,
+          1242
+        ],
+        [
+          1348,
+          1516
+        ]
+      ],
+      "cds_len": 315,
+      "aa_len": 105,
+      "n_exons": 2,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Bos_taurus_NC_037331_70734977_70738773",
+      "strand": "+",
+      "orig_len": 3797,
+      "exons_1based": [
+        [
+          2310,
+          2478
+        ],
+        [
+          2590,
+          2738
+        ]
+      ],
+      "cds_len": 315,
+      "aa_len": 105,
+      "n_exons": 2,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Canis_lupus_NC_144006_40024377_40027512",
+      "strand": "+",
+      "orig_len": 3136,
+      "exons_1based": [
+        [
+          1518,
+          1686
+        ],
+        [
+          1811,
+          1959
+        ]
+      ],
+      "cds_len": 315,
+      "aa_len": 105,
+      "n_exons": 2,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Sus_scrofa_NC_139400_56118664_56121882",
+      "strand": "+",
+      "orig_len": 3219,
+      "exons_1based": [
+        [
+          1433,
+          1601
+        ],
+        [
+          1719,
+          1867
+        ]
+      ],
+      "cds_len": 315,
+      "aa_len": 105,
+      "n_exons": 2,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Gallus_gallus_NC_052533_31665087_31668286",
+      "strand": "-",
+      "orig_len": 3200,
+      "exons_1based": [
+        [
+          1403,
+          1551
+        ],
+        [
+          1725,
+          1893
+        ]
+      ],
+      "cds_len": 315,
+      "aa_len": 105,
+      "n_exons": 2,
+      "has_stop": true
+    }
+  ]
+}

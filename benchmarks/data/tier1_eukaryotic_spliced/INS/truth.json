@@ -1,0 +1,107 @@
+{
+  "family": "INS",
+  "tier": 1,
+  "table": 1,
+  "mode": "genomic",
+  "n_seqs": 5,
+  "mean_seq_len": 2549.0,
+  "mean_exons": 2.0,
+  "mean_aa_len": 108.0,
+  "truth_genes": [
+    {
+      "seq_id": "Homo_sapiens_NC_000011_2159425_2161563",
+      "strand": "-",
+      "orig_len": 2139,
+      "exons_1based": [
+        [
+          428,
+          573
+        ],
+        [
+          1361,
+          1547
+        ]
+      ],
+      "cds_len": 330,
+      "aa_len": 110,
+      "n_exons": 2,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Bos_taurus_NC_037356_49392950_49394961",
+      "strand": "-",
+      "orig_len": 2012,
+      "exons_1based": [
+        [
+          466,
+          596
+        ],
+        [
+          1073,
+          1259
+        ]
+      ],
+      "cds_len": 315,
+      "aa_len": 105,
+      "n_exons": 2,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Canis_lupus_NC_144010_48418026_48419550",
+      "strand": "-",
+      "orig_len": 1525,
+      "exons_1based": [
+        [
+          420,
+          565
+        ],
+        [
+          838,
+          1024
+        ]
+      ],
+      "cds_len": 330,
+      "aa_len": 110,
+      "n_exons": 2,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Sus_scrofa_NC_139384_1524133_1526020",
+      "strand": "-",
+      "orig_len": 1888,
+      "exons_1based": [
+        [
+          503,
+          642
+        ],
+        [
+          1034,
+          1220
+        ]
+      ],
+      "cds_len": 324,
+      "aa_len": 108,
+      "n_exons": 2,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Gallus_gallus_NC_052536_13352314_13357494",
+      "strand": "-",
+      "orig_len": 5181,
+      "exons_1based": [
+        [
+          353,
+          489
+        ],
+        [
+          3915,
+          4101
+        ]
+      ],
+      "cds_len": 321,
+      "aa_len": 107,
+      "n_exons": 2,
+      "has_stop": true
+    }
+  ]
+}

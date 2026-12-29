@@ -1,0 +1,123 @@
+{
+  "family": "viral_fs_8",
+  "tier": 3,
+  "table": 1,
+  "mode": "genomic",
+  "n_seqs": 8,
+  "mean_aa_id": 0.5224,
+  "has_exact_msa_truth": true,
+  "truth_genes": [
+    {
+      "seq_id": "taxon_1",
+      "strand": "+",
+      "orig_len": 763,
+      "exons_1based": [
+        [
+          83,
+          650
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 1,
+      "aa_len": 189
+    },
+    {
+      "seq_id": "taxon_2",
+      "strand": "+",
+      "orig_len": 771,
+      "exons_1based": [
+        [
+          104,
+          677
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 1,
+      "aa_len": 190
+    },
+    {
+      "seq_id": "taxon_3",
+      "strand": "-",
+      "orig_len": 938,
+      "exons_1based": [
+        [
+          97,
+          815
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 1,
+      "aa_len": 239
+    },
+    {
+      "seq_id": "taxon_4",
+      "strand": "-",
+      "orig_len": 983,
+      "exons_1based": [
+        [
+          140,
+          857
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 1,
+      "aa_len": 238
+    },
+    {
+      "seq_id": "taxon_5",
+      "strand": "+",
+      "orig_len": 833,
+      "exons_1based": [
+        [
+          134,
+          743
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 1,
+      "aa_len": 202
+    },
+    {
+      "seq_id": "taxon_6",
+      "strand": "-",
+      "orig_len": 817,
+      "exons_1based": [
+        [
+          135,
+          731
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 198
+    },
+    {
+      "seq_id": "taxon_7",
+      "strand": "+",
+      "orig_len": 841,
+      "exons_1based": [
+        [
+          121,
+          701
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 1,
+      "aa_len": 193
+    },
+    {
+      "seq_id": "taxon_8",
+      "strand": "+",
+      "orig_len": 841,
+      "exons_1based": [
+        [
+          142,
+          716
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 1,
+      "aa_len": 192
+    }
+  ]
+}

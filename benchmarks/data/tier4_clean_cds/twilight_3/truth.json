@@ -1,0 +1,151 @@
+{
+  "family": "twilight_3",
+  "tier": 4,
+  "table": 1,
+  "mode": "clean_cds",
+  "n_seqs": 10,
+  "mean_aa_id": 0.2213,
+  "has_exact_msa_truth": true,
+  "truth_genes": [
+    {
+      "seq_id": "taxon_1",
+      "strand": "+",
+      "orig_len": 606,
+      "exons_1based": [
+        [
+          1,
+          606
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 201
+    },
+    {
+      "seq_id": "taxon_2",
+      "strand": "+",
+      "orig_len": 609,
+      "exons_1based": [
+        [
+          1,
+          609
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 202
+    },
+    {
+      "seq_id": "taxon_3",
+      "strand": "+",
+      "orig_len": 660,
+      "exons_1based": [
+        [
+          1,
+          660
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 219
+    },
+    {
+      "seq_id": "taxon_4",
+      "strand": "+",
+      "orig_len": 684,
+      "exons_1based": [
+        [
+          1,
+          684
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 227
+    },
+    {
+      "seq_id": "taxon_5",
+      "strand": "+",
+      "orig_len": 675,
+      "exons_1based": [
+        [
+          1,
+          675
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 224
+    },
+    {
+      "seq_id": "taxon_6",
+      "strand": "+",
+      "orig_len": 564,
+      "exons_1based": [
+        [
+          1,
+          564
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 187
+    },
+    {
+      "seq_id": "taxon_7",
+      "strand": "+",
+      "orig_len": 624,
+      "exons_1based": [
+        [
+          1,
+          624
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 207
+    },
+    {
+      "seq_id": "taxon_8",
+      "strand": "+",
+      "orig_len": 492,
+      "exons_1based": [
+        [
+          1,
+          492
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 163
+    },
+    {
+      "seq_id": "taxon_9",
+      "strand": "+",
+      "orig_len": 474,
+      "exons_1based": [
+        [
+          1,
+          474
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 157
+    },
+    {
+      "seq_id": "taxon_10",
+      "strand": "+",
+      "orig_len": 630,
+      "exons_1based": [
+        [
+          1,
+          630
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 209
+    }
+  ]
+}

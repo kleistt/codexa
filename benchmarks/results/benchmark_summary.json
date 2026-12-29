@@ -1,0 +1,3893 @@
+{
+  "codexa_flags": [],
+  "tool_timeout_s": 30,
+  "tiers": {
+    "1": {
+      "metrics": {
+        "CODEXA": {
+          "n": 10,
+          "n_attempted": 10,
+          "n_timeout": 0,
+          "n_error": 0,
+          "mean_sp_f1": 0.9866,
+          "mean_tc": 0.9546,
+          "mean_frame_pres": 1.0,
+          "mean_ms": 1627.1,
+          "mean_coding_nt_f1": 0.9511,
+          "mean_exon_f1": 0.7833,
+          "mean_strand_acc": 1.0
+        },
+        "mafft_auto": {
+          "n": 7,
+          "n_attempted": 10,
+          "n_timeout": 3,
+          "n_error": 0,
+          "mean_sp_f1": 0.6857,
+          "mean_tc": 0.2577,
+          "mean_frame_pres": 0.2507,
+          "mean_ms": 8134.9,
+          "mean_coding_nt_f1": 0.2895,
+          "mean_exon_f1": 0.0,
+          "mean_strand_acc": 0.4041
+        },
+        "mafft_linsi": {
+          "n": 4,
+          "n_attempted": 10,
+          "n_timeout": 6,
+          "n_error": 0,
+          "mean_sp_f1": 0.7367,
+          "mean_tc": 0.4462,
+          "mean_frame_pres": 0.2636,
+          "mean_ms": 7923.1,
+          "mean_coding_nt_f1": 0.3572,
+          "mean_exon_f1": 0.0,
+          "mean_strand_acc": 0.2571
+        },
+        "muscle3": {
+          "n": 3,
+          "n_attempted": 10,
+          "n_timeout": 7,
+          "n_error": 0,
+          "mean_sp_f1": 0.7752,
+          "mean_tc": 0.5253,
+          "mean_frame_pres": 0.2339,
+          "mean_ms": 3794.4,
+          "mean_coding_nt_f1": 0.339,
+          "mean_exon_f1": 0.0,
+          "mean_strand_acc": 0.2
+        },
+        "muscle5": {
+          "n": 3,
+          "n_attempted": 10,
+          "n_timeout": 7,
+          "n_error": 0,
+          "mean_sp_f1": 0.7736,
+          "mean_tc": 0.5253,
+          "mean_frame_pres": 0.1969,
+          "mean_ms": 7701.1,
+          "mean_coding_nt_f1": 0.339,
+          "mean_exon_f1": 0.0,
+          "mean_strand_acc": 0.2
+        }
+      },
+      "wilcoxon_p_f1": {
+        "mafft_auto": 0.02595648246750914,
+        "mafft_linsi": 1.0,
+        "muscle3": 1.0,
+        "muscle5": 1.0
+      },
+      "wilcoxon_p_tc": {
+        "mafft_auto": 0.029237630782826457,
+        "mafft_linsi": 1.0,
+        "muscle3": 1.0,
+        "muscle5": 1.0
+      }
+    },
+    "2": {
+      "metrics": {
+        "CODEXA": {
+          "n": 11,
+          "n_attempted": 11,
+          "n_timeout": 0,
+          "n_error": 0,
+          "mean_sp_f1": 0.9941,
+          "mean_tc": 0.9833,
+          "mean_frame_pres": 1.0,
+          "mean_ms": 789.2,
+          "mean_coding_nt_f1": 0.9988,
+          "mean_exon_f1": 0.9364,
+          "mean_strand_acc": 1.0
+        },
+        "mafft_auto": {
+          "n": 11,
+          "n_attempted": 11,
+          "n_timeout": 0,
+          "n_error": 0,
+          "mean_sp_f1": 0.5943,
+          "mean_tc": 0.0868,
+          "mean_frame_pres": 0.3874,
+          "mean_ms": 2581.5,
+          "mean_coding_nt_f1": 0.6612,
+          "mean_exon_f1": 0.0,
+          "mean_strand_acc": 0.6056
+        },
+        "mafft_linsi": {
+          "n": 11,
+          "n_attempted": 11,
+          "n_timeout": 0,
+          "n_error": 0,
+          "mean_sp_f1": 0.5885,
+          "mean_tc": 0.0869,
+          "mean_frame_pres": 0.3919,
+          "mean_ms": 3662.7,
+          "mean_coding_nt_f1": 0.6612,
+          "mean_exon_f1": 0.0,
+          "mean_strand_acc": 0.6056
+        },
+        "muscle3": {
+          "n": 11,
+          "n_attempted": 11,
+          "n_timeout": 0,
+          "n_error": 0,
+          "mean_sp_f1": 0.5915,
+          "mean_tc": 0.0879,
+          "mean_frame_pres": 0.3272,
+          "mean_ms": 4158.7,
+          "mean_coding_nt_f1": 0.6612,
+          "mean_exon_f1": 0.0,
+          "mean_strand_acc": 0.6056
+        },
+        "muscle5": {
+          "n": 11,
+          "n_attempted": 11,
+          "n_timeout": 0,
+          "n_error": 0,
+          "mean_sp_f1": 0.5937,
+          "mean_tc": 0.088,
+          "mean_frame_pres": 0.232,
+          "mean_ms": 6497.3,
+          "mean_coding_nt_f1": 0.6612,
+          "mean_exon_f1": 0.0,
+          "mean_strand_acc": 0.6056
+        },
+        "prodigal+mafft_linsi": {
+          "n": 5,
+          "n_attempted": 5,
+          "n_timeout": 0,
+          "n_error": 0,
+          "mean_sp_f1": 0.7829,
+          "mean_tc": 0.7619,
+          "mean_frame_pres": 1.0,
+          "mean_ms": 634.2,
+          "mean_coding_nt_f1": 0.845,
+          "mean_exon_f1": 0.81,
+          "mean_strand_acc": 0.9
+        },
+        "prodigal+muscle5": {
+          "n": 5,
+          "n_attempted": 5,
+          "n_timeout": 0,
+          "n_error": 0,
+          "mean_sp_f1": 0.7824,
+          "mean_tc": 0.7582,
+          "mean_frame_pres": 1.0,
+          "mean_ms": 572.3,
+          "mean_coding_nt_f1": 0.845,
+          "mean_exon_f1": 0.81,
+          "mean_strand_acc": 0.9
+        }
+      },
+      "wilcoxon_p_f1": {
+        "mafft_auto": 0.0019286464149712707,
+        "mafft_linsi": 0.0019286464149712707,
+        "muscle3": 0.0019286464149712707,
+        "muscle5": 0.0019286464149712707,
+        "prodigal+mafft_linsi": 0.02952911454526837,
+        "prodigal+muscle5": 0.02952911454526837
+      },
+      "wilcoxon_p_tc": {
+        "mafft_auto": 0.0018422241435106092,
+        "mafft_linsi": 0.0018422241435106092,
+        "muscle3": 0.0018937998853576186,
+        "muscle5": 0.00244165267623175,
+        "prodigal+mafft_linsi": 0.052822714600938465,
+        "prodigal+muscle5": 0.02952911454526837
+      }
+    },
+    "3": {
+      "metrics": {
+        "CODEXA": {
+          "n": 10,
+          "n_attempted": 10,
+          "n_timeout": 0,
+          "n_error": 0,
+          "mean_sp_f1": 0.8085,
+          "mean_tc": 0.4957,
+          "mean_frame_pres": 1.0,
+          "mean_ms": 622.3,
+          "mean_coding_nt_f1": 0.8572,
+          "mean_exon_f1": 0.2615,
+          "mean_strand_acc": 1.0
+        },
+        "mafft_auto": {
+          "n": 10,
+          "n_attempted": 10,
+          "n_timeout": 0,
+          "n_error": 0,
+          "mean_sp_f1": 0.4972,
+          "mean_tc": 0.0713,
+          "mean_frame_pres": 0.4412,
+          "mean_ms": 2490.5,
+          "mean_coding_nt_f1": 0.8551,
+          "mean_exon_f1": 0.2,
+          "mean_strand_acc": 0.64
+        },
+        "mafft_linsi": {
+          "n": 10,
+          "n_attempted": 10,
+          "n_timeout": 0,
+          "n_error": 0,
+          "mean_sp_f1": 0.4972,
+          "mean_tc": 0.0713,
+          "mean_frame_pres": 0.4412,
+          "mean_ms": 2481.2,
+          "mean_coding_nt_f1": 0.8551,
+          "mean_exon_f1": 0.2,
+          "mean_strand_acc": 0.64
+        },
+        "muscle3": {
+          "n": 10,
+          "n_attempted": 10,
+          "n_timeout": 0,
+          "n_error": 0,
+          "mean_sp_f1": 0.491,
+          "mean_tc": 0.0691,
+          "mean_frame_pres": 0.3963,
+          "mean_ms": 1852.8,
+          "mean_coding_nt_f1": 0.8551,
+          "mean_exon_f1": 0.2,
+          "mean_strand_acc": 0.64
+        },
+        "muscle5": {
+          "n": 10,
+          "n_attempted": 10,
+          "n_timeout": 0,
+          "n_error": 0,
+          "mean_sp_f1": 0.4913,
+          "mean_tc": 0.0585,
+          "mean_frame_pres": 0.3204,
+          "mean_ms": 2612.3,
+          "mean_coding_nt_f1": 0.8551,
+          "mean_exon_f1": 0.2,
+          "mean_strand_acc": 0.64
+        }
+      },
+      "wilcoxon_p_f1": {
+        "mafft_auto": 0.009529445800865228,
+        "mafft_linsi": 0.009529445800865228,
+        "muscle3": 0.009529445800865228,
+        "muscle5": 0.009529445800865228
+      },
+      "wilcoxon_p_tc": {
+        "mafft_auto": 0.005413460638565657,
+        "mafft_linsi": 0.005413460638565657,
+        "muscle3": 0.005413460638565657,
+        "muscle5": 0.004022618743280847
+      }
+    },
+    "4": {
+      "metrics": {
+        "CODEXA": {
+          "n": 16,
+          "n_attempted": 16,
+          "n_timeout": 0,
+          "n_error": 0,
+          "mean_sp_f1": 0.831,
+          "mean_tc": 0.5091,
+          "mean_frame_pres": 1.0,
+          "mean_ms": 1004.3
+        },
+        "aa_mafft_linsi": {
+          "n": 16,
+          "n_attempted": 16,
+          "n_timeout": 0,
+          "n_error": 0,
+          "mean_sp_f1": 0.7979,
+          "mean_tc": 0.5063,
+          "mean_frame_pres": 1.0,
+          "mean_ms": 527.5
+        },
+        "aa_muscle5": {
+          "n": 16,
+          "n_attempted": 16,
+          "n_timeout": 0,
+          "n_error": 0,
+          "mean_sp_f1": 0.7975,
+          "mean_tc": 0.4866,
+          "mean_frame_pres": 1.0,
+          "mean_ms": 255.5
+        },
+        "mafft_auto": {
+          "n": 16,
+          "n_attempted": 16,
+          "n_timeout": 0,
+          "n_error": 0,
+          "mean_sp_f1": 0.7204,
+          "mean_tc": 0.448,
+          "mean_frame_pres": 0.6447,
+          "mean_ms": 2328.3
+        },
+        "mafft_linsi": {
+          "n": 16,
+          "n_attempted": 16,
+          "n_timeout": 0,
+          "n_error": 0,
+          "mean_sp_f1": 0.7204,
+          "mean_tc": 0.448,
+          "mean_frame_pres": 0.6447,
+          "mean_ms": 2306.7
+        },
+        "muscle3": {
+          "n": 16,
+          "n_attempted": 16,
+          "n_timeout": 0,
+          "n_error": 0,
+          "mean_sp_f1": 0.6695,
+          "mean_tc": 0.4351,
+          "mean_frame_pres": 0.5804,
+          "mean_ms": 1453.0
+        },
+        "muscle5": {
+          "n": 16,
+          "n_attempted": 16,
+          "n_timeout": 0,
+          "n_error": 0,
+          "mean_sp_f1": 0.7207,
+          "mean_tc": 0.444,
+          "mean_frame_pres": 0.5181,
+          "mean_ms": 2070.6
+        }
+      },
+      "wilcoxon_p_f1": {
+        "aa_mafft_linsi": 0.0008481361799882395,
+        "aa_muscle5": 0.001052622685385343,
+        "mafft_auto": 0.00024120146848085244,
+        "mafft_linsi": 0.00024120146848085244,
+        "muscle3": 0.00024120146848085244,
+        "muscle5": 0.00024120146848085244
+      },
+      "wilcoxon_p_tc": {
+        "aa_mafft_linsi": 0.3768051751506804,
+        "aa_muscle5": 0.008730879063951145,
+        "mafft_auto": 0.0005485252928615524,
+        "mafft_linsi": 0.0005485252928615524,
+        "muscle3": 0.0005485252928615524,
+        "muscle5": 0.00036325694002897643
+      }
+    }
+  },
+  "overall": {
+    "CODEXA": {
+      "n": 47,
+      "n_attempted": 47,
+      "n_timeout": 0,
+      "n_error": 0,
+      "mean_sp_f1": 0.8975,
+      "mean_tc": 0.712,
+      "mean_frame_pres": 1.0,
+      "mean_ms": 1005.2
+    },
+    "mafft_auto": {
+      "n": 44,
+      "n_attempted": 47,
+      "n_timeout": 3,
+      "n_error": 0,
+      "mean_sp_f1": 0.6326,
+      "mean_tc": 0.2418,
+      "mean_frame_pres": 0.4715,
+      "mean_ms": 3352.2,
+      "wilcoxon_n_pairs": 44,
+      "wilcoxon_p_vs_codexa_f1": 3.8478012208281695e-08,
+      "wilcoxon_p_vs_codexa_tc": 5.336389255738067e-08
+    },
+    "mafft_linsi": {
+      "n": 41,
+      "n_attempted": 47,
+      "n_timeout": 6,
+      "n_error": 0,
+      "mean_sp_f1": 0.6322,
+      "mean_tc": 0.2591,
+      "mean_frame_pres": 0.4901,
+      "mean_ms": 3261.0,
+      "wilcoxon_n_pairs": 41,
+      "wilcoxon_p_vs_codexa_f1": 1.5394539677616954e-07,
+      "wilcoxon_p_vs_codexa_tc": 1.7749214530744044e-07
+    },
+    "muscle5": {
+      "n": 40,
+      "n_attempted": 47,
+      "n_timeout": 7,
+      "n_error": 0,
+      "mean_sp_f1": 0.6324,
+      "mean_tc": 0.2558,
+      "mean_frame_pres": 0.3659,
+      "mean_ms": 3845.6,
+      "wilcoxon_n_pairs": 40,
+      "wilcoxon_p_vs_codexa_f1": 1.4653106618621295e-07,
+      "wilcoxon_p_vs_codexa_tc": 1.6439993626926438e-07
+    },
+    "muscle3": {
+      "n": 40,
+      "n_attempted": 47,
+      "n_timeout": 7,
+      "n_error": 0,
+      "mean_sp_f1": 0.6113,
+      "mean_tc": 0.2549,
+      "mean_frame_pres": 0.4388,
+      "mean_ms": 2472.6,
+      "wilcoxon_n_pairs": 40,
+      "wilcoxon_p_vs_codexa_f1": 1.3642473927158326e-07,
+      "wilcoxon_p_vs_codexa_tc": 2.524413986919008e-07
+    }
+  },
+  "families": [
+    {
+      "tier": 1,
+      "family": "HBB",
+      "n_seqs": 6,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 1.0,
+          "sp_prec": 1.0,
+          "sp_f1": 1.0,
+          "tc": 1.0,
+          "coding_nt_f1": 0.8467664861420834,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.7342541436464088,
+          "exon_f1": 0.5789473684210527,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 823.9
+        },
+        "mafft_auto": {
+          "sp_sens": 1.0,
+          "sp_prec": 0.9932126696832579,
+          "sp_f1": 0.996594778660613,
+          "tc": 1.0,
+          "coding_nt_f1": 0.3320009992505621,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.1990414856971694,
+          "exon_f1": 0.0,
+          "strand_acc": 0.0,
+          "frame_pres": 0.12422360248447205,
+          "ms": 3420.5
+        },
+        "mafft_linsi": {
+          "sp_sens": 1.0,
+          "sp_prec": 0.9932126696832579,
+          "sp_f1": 0.996594778660613,
+          "tc": 1.0,
+          "coding_nt_f1": 0.3320009992505621,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.1990414856971694,
+          "exon_f1": 0.0,
+          "strand_acc": 0.0,
+          "frame_pres": 0.12422360248447205,
+          "ms": 3343.4
+        },
+        "muscle3": {
+          "sp_sens": 1.0,
+          "sp_prec": 0.9932126696832579,
+          "sp_f1": 0.996594778660613,
+          "tc": 1.0,
+          "coding_nt_f1": 0.3320009992505621,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.1990414856971694,
+          "exon_f1": 0.0,
+          "strand_acc": 0.0,
+          "frame_pres": 0.14594594594594595,
+          "ms": 3349.1
+        },
+        "muscle5": {
+          "sp_sens": 1.0,
+          "sp_prec": 0.9932126696832579,
+          "sp_f1": 0.996594778660613,
+          "tc": 1.0,
+          "coding_nt_f1": 0.3320009992505621,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.1990414856971694,
+          "exon_f1": 0.0,
+          "strand_acc": 0.0,
+          "frame_pres": 0.11965811965811966,
+          "ms": 8023.8
+        }
+      }
+    },
+    {
+      "tier": 1,
+      "family": "HBA1",
+      "n_seqs": 5,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 1.0,
+          "sp_prec": 1.0,
+          "sp_f1": 1.0,
+          "tc": 1.0,
+          "coding_nt_f1": 0.9734513274336283,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.9482758620689655,
+          "exon_f1": 0.7500000000000001,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 318.3
+        },
+        "mafft_auto": {
+          "sp_sens": 0.4,
+          "sp_prec": 0.4991212653778559,
+          "sp_f1": 0.4440969507427678,
+          "tc": 0.0,
+          "coding_nt_f1": 0.4575023994881092,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.2965984513274336,
+          "exon_f1": 0.0,
+          "strand_acc": 0.6,
+          "frame_pres": 0.3898305084745763,
+          "ms": 2099.0
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.4,
+          "sp_prec": 0.4991212653778559,
+          "sp_f1": 0.4440969507427678,
+          "tc": 0.0,
+          "coding_nt_f1": 0.4575023994881092,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.2965984513274336,
+          "exon_f1": 0.0,
+          "strand_acc": 0.6,
+          "frame_pres": 0.3898305084745763,
+          "ms": 2214.6
+        },
+        "muscle3": {
+          "sp_sens": 0.4,
+          "sp_prec": 0.48135593220338985,
+          "sp_f1": 0.4369230769230769,
+          "tc": 0.0,
+          "coding_nt_f1": 0.4575023994881092,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.2965984513274336,
+          "exon_f1": 0.0,
+          "strand_acc": 0.6,
+          "frame_pres": 0.23115577889447236,
+          "ms": 2079.9
+        },
+        "muscle5": {
+          "sp_sens": 0.38896713615023476,
+          "sp_prec": 0.4710062535531552,
+          "sp_f1": 0.4260735407559784,
+          "tc": 0.0,
+          "coding_nt_f1": 0.4575023994881092,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.2965984513274336,
+          "exon_f1": 0.0,
+          "strand_acc": 0.6,
+          "frame_pres": 0.1943127962085308,
+          "ms": 3539.9
+        }
+      }
+    },
+    {
+      "tier": 1,
+      "family": "MB",
+      "n_seqs": 6,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.9875457875457876,
+          "sp_prec": 0.9889948642699926,
+          "sp_f1": 0.9882697947214076,
+          "tc": 0.9502164502164502,
+          "coding_nt_f1": 0.9276381909547738,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.8650421743205249,
+          "exon_f1": 0.7499999999999999,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 2229.1
+        },
+        "mafft_auto": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        },
+        "mafft_linsi": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        },
+        "muscle3": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        },
+        "muscle5": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        }
+      }
+    },
+    {
+      "tier": 1,
+      "family": "CYCS",
+      "n_seqs": 7,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.9963718820861678,
+          "sp_prec": 1.0,
+          "sp_f1": 0.9981826442526125,
+          "tc": 0.9936507936507937,
+          "coding_nt_f1": 0.9946380697050938,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.9893333333333333,
+          "exon_f1": 0.7142857142857143,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 924.8
+        },
+        "mafft_auto": {
+          "sp_sens": 0.42857142857142855,
+          "sp_prec": 0.9905660377358491,
+          "sp_f1": 0.5982905982905983,
+          "tc": 0.0,
+          "coding_nt_f1": 0.1457044673539519,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.07857672349888807,
+          "exon_f1": 0.0,
+          "strand_acc": 0.5714285714285714,
+          "frame_pres": 0.24492385786802032,
+          "ms": 23927.5
+        },
+        "mafft_linsi": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        },
+        "muscle3": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        },
+        "muscle5": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        }
+      }
+    },
+    {
+      "tier": 1,
+      "family": "INS",
+      "n_seqs": 5,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.8796122576610381,
+          "sp_prec": 0.950016886187099,
+          "sp_f1": 0.9134599772690373,
+          "tc": 0.7727272727272727,
+          "coding_nt_f1": 0.9888682745825603,
+          "coding_nt_sens": 0.9779816513761468,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 0.9,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 416.9
+        },
+        "mafft_auto": {
+          "sp_sens": 0.9118198874296435,
+          "sp_prec": 0.9409486931268151,
+          "sp_f1": 0.9261553120533587,
+          "tc": 0.796969696969697,
+          "coding_nt_f1": 0.22739916550764952,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.12828560219693996,
+          "exon_f1": 0.0,
+          "strand_acc": 0.0,
+          "frame_pres": 0.26,
+          "ms": 1993.4
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.9065040650406504,
+          "sp_prec": 0.9545604214685545,
+          "sp_f1": 0.9299117882919006,
+          "tc": 0.7848484848484848,
+          "coding_nt_f1": 0.22739916550764952,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.12828560219693996,
+          "exon_f1": 0.0,
+          "strand_acc": 0.0,
+          "frame_pres": 0.2768595041322314,
+          "ms": 7983.7
+        },
+        "muscle3": {
+          "sp_sens": 0.8202001250781739,
+          "sp_prec": 0.9776369735370853,
+          "sp_f1": 0.8920251657881312,
+          "tc": 0.5757575757575758,
+          "coding_nt_f1": 0.22739916550764952,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.12828560219693996,
+          "exon_f1": 0.0,
+          "strand_acc": 0.0,
+          "frame_pres": 0.32461873638344224,
+          "ms": 5954.3
+        },
+        "muscle5": {
+          "sp_sens": 0.8258286429018137,
+          "sp_prec": 0.9843458814759597,
+          "sp_f1": 0.8981465737119538,
+          "tc": 0.5757575757575758,
+          "coding_nt_f1": 0.22739916550764952,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.12828560219693996,
+          "exon_f1": 0.0,
+          "strand_acc": 0.0,
+          "frame_pres": 0.27676240208877284,
+          "ms": 11539.6
+        }
+      }
+    },
+    {
+      "tier": 1,
+      "family": "SOD1",
+      "n_seqs": 8,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.9730151302448916,
+          "sp_prec": 0.9985593084680646,
+          "sp_f1": 0.9856217411913415,
+          "tc": 0.9393939393939394,
+          "coding_nt_f1": 0.9829094334544477,
+          "coding_nt_sens": 0.9848975188781014,
+          "coding_nt_prec": 0.9809293580445877,
+          "exon_f1": 0.875,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 2331.2
+        },
+        "mafft_auto": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        },
+        "mafft_linsi": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        },
+        "muscle3": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        },
+        "muscle5": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        }
+      }
+    },
+    {
+      "tier": 1,
+      "family": "LYZ",
+      "n_seqs": 5,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.988256549232159,
+          "sp_prec": 0.9990867579908675,
+          "sp_f1": 0.9936421435059036,
+          "tc": 0.9707207207207207,
+          "coding_nt_f1": 0.930817610062893,
+          "coding_nt_sens": 0.9946236559139785,
+          "coding_nt_prec": 0.8747044917257684,
+          "exon_f1": 0.6363636363636365,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 1429.6
+        },
+        "mafft_auto": {
+          "sp_sens": 0.6016260162601627,
+          "sp_prec": 0.9932885906040269,
+          "sp_f1": 0.7493670886075949,
+          "tc": 0.006756756756756757,
+          "coding_nt_f1": 0.13188761190061157,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.0705993990194528,
+          "exon_f1": 0.0,
+          "strand_acc": 0.8,
+          "frame_pres": 0.24424778761061947,
+          "ms": 12634.0
+        },
+        "mafft_linsi": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        },
+        "muscle3": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        },
+        "muscle5": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        }
+      }
+    },
+    {
+      "tier": 1,
+      "family": "TPI1",
+      "n_seqs": 7,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 1.0,
+          "sp_prec": 1.0,
+          "sp_f1": 1.0,
+          "tc": 1.0,
+          "coding_nt_f1": 0.9861777150916784,
+          "coding_nt_sens": 0.9792717086834734,
+          "coding_nt_prec": 0.9931818181818182,
+          "exon_f1": 0.9591836734693877,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 1977.6
+        },
+        "mafft_auto": {
+          "sp_sens": 0.42744872532106576,
+          "sp_prec": 0.8068990471595706,
+          "sp_f1": 0.5588505555091471,
+          "tc": 0.0,
+          "coding_nt_f1": 0.3196251641399069,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.190210634745853,
+          "exon_f1": 0.0,
+          "strand_acc": 0.42857142857142855,
+          "frame_pres": 0.24162679425837322,
+          "ms": 7341.5
+        },
+        "mafft_linsi": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        },
+        "muscle3": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        },
+        "muscle5": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        }
+      }
+    },
+    {
+      "tier": 1,
+      "family": "LDHA",
+      "n_seqs": 6,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.979636219849743,
+          "sp_prec": 0.9951797549708777,
+          "sp_f1": 0.9873468167779218,
+          "tc": 0.9224376731301939,
+          "coding_nt_f1": 0.9034844729552414,
+          "coding_nt_sens": 0.9643635231870527,
+          "coding_nt_prec": 0.84983543609435,
+          "exon_f1": 0.7524752475247525,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 2128.5
+        },
+        "mafft_auto": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        },
+        "mafft_linsi": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        },
+        "muscle3": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        },
+        "muscle5": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        }
+      }
+    },
+    {
+      "tier": 1,
+      "family": "ACTB",
+      "n_seqs": 7,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.9992380952380953,
+          "sp_prec": 1.0,
+          "sp_f1": 0.9996189024390244,
+          "tc": 0.9973333333333333,
+          "coding_nt_f1": 0.9766837775991094,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.9544300737338329,
+          "exon_f1": 0.9166666666666667,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 3691.3
+        },
+        "mafft_auto": {
+          "sp_sens": 0.42857142857142855,
+          "sp_prec": 0.6826456310679612,
+          "sp_f1": 0.5265621343318512,
+          "tc": 0.0,
+          "coding_nt_f1": 0.41203329245701464,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.2594722486937662,
+          "exon_f1": 0.0,
+          "strand_acc": 0.42857142857142855,
+          "frame_pres": 0.25027563395810365,
+          "ms": 5528.5
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.42857142857142855,
+          "sp_prec": 0.87890625,
+          "sp_f1": 0.5761843790012803,
+          "tc": 0.0,
+          "coding_nt_f1": 0.41203329245701464,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.2594722486937662,
+          "exon_f1": 0.0,
+          "strand_acc": 0.42857142857142855,
+          "frame_pres": 0.2635294117647059,
+          "ms": 18150.7
+        },
+        "muscle3": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        },
+        "muscle5": {
+          "sp_sens": null,
+          "sp_prec": null,
+          "sp_f1": null,
+          "tc": null,
+          "frame_pres": null,
+          "ms": 30000.0,
+          "timed_out": true,
+          "error": "timeout",
+          "coding_nt_f1": null,
+          "coding_nt_sens": null,
+          "coding_nt_prec": null,
+          "exon_f1": null,
+          "strand_acc": null
+        }
+      }
+    },
+    {
+      "tier": 2,
+      "family": "bact_recA",
+      "n_seqs": 4,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.975857073877354,
+          "sp_prec": 0.976328502415459,
+          "sp_f1": 0.9760927312243419,
+          "tc": 0.9376770538243626,
+          "coding_nt_f1": 0.9982212735681252,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.9964488636363636,
+          "exon_f1": 0.75,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 416.3
+        },
+        "mafft_auto": {
+          "sp_sens": 0.9557379687751488,
+          "sp_prec": 0.9560457253260345,
+          "sp_f1": 0.955891822279459,
+          "tc": 0.9112370160528801,
+          "coding_nt_f1": 0.6946117666474132,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.5321112515802782,
+          "exon_f1": 0.0,
+          "strand_acc": 0.0,
+          "frame_pres": 0.5094339622641509,
+          "ms": 1251.3
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.9557379687751488,
+          "sp_prec": 0.9560457253260345,
+          "sp_f1": 0.955891822279459,
+          "tc": 0.9112370160528801,
+          "coding_nt_f1": 0.6946117666474132,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.5321112515802782,
+          "exon_f1": 0.0,
+          "strand_acc": 0.0,
+          "frame_pres": 0.5094339622641509,
+          "ms": 1275.1
+        },
+        "muscle3": {
+          "sp_sens": 0.9600836954772252,
+          "sp_prec": 0.9652103559870551,
+          "sp_f1": 0.9626402001129669,
+          "tc": 0.9178470254957507,
+          "coding_nt_f1": 0.6946117666474132,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.5321112515802782,
+          "exon_f1": 0.0,
+          "strand_acc": 0.0,
+          "frame_pres": 0.4107142857142857,
+          "ms": 770.5
+        },
+        "muscle5": {
+          "sp_sens": 0.9681313375181072,
+          "sp_prec": 0.9704743465634076,
+          "sp_f1": 0.969301426154218,
+          "tc": 0.939565627950897,
+          "coding_nt_f1": 0.6946117666474132,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.5321112515802782,
+          "exon_f1": 0.0,
+          "strand_acc": 0.0,
+          "frame_pres": 0.18666666666666668,
+          "ms": 3334.1
+        },
+        "prodigal+mafft_linsi": {
+          "sp_sens": 0.975857073877354,
+          "sp_prec": 0.9725697786333013,
+          "sp_f1": 0.9742106531694384,
+          "tc": 0.9405099150141643,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 548.9
+        },
+        "prodigal+muscle5": {
+          "sp_sens": 0.9734427812650893,
+          "sp_prec": 0.9696969696969697,
+          "sp_f1": 0.9715662650602409,
+          "tc": 0.9320113314447592,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 349.1
+        }
+      }
+    },
+    {
+      "tier": 2,
+      "family": "bact_dnaK",
+      "n_seqs": 5,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.9796151337247228,
+          "sp_prec": 0.9813755922234929,
+          "sp_f1": 0.980494572757692,
+          "tc": 0.9441860465116279,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 1625.7
+        },
+        "mafft_auto": {
+          "sp_sens": 0.40541422048271364,
+          "sp_prec": 0.4506072140656154,
+          "sp_f1": 0.4268177525967894,
+          "tc": 0.0010335917312661498,
+          "coding_nt_f1": 0.7882973380210949,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.6505699481865285,
+          "exon_f1": 0.0,
+          "strand_acc": 0.6,
+          "frame_pres": 0.3047619047619048,
+          "ms": 2236.7
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.4032941943900848,
+          "sp_prec": 0.4258653349405889,
+          "sp_f1": 0.4142725521400452,
+          "tc": 0.0031007751937984496,
+          "coding_nt_f1": 0.7882973380210949,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.6505699481865285,
+          "exon_f1": 0.0,
+          "strand_acc": 0.6,
+          "frame_pres": 0.358695652173913,
+          "ms": 4973.5
+        },
+        "muscle3": {
+          "sp_sens": 0.3999782561426397,
+          "sp_prec": 0.44658897790725904,
+          "sp_f1": 0.4220004588208304,
+          "tc": 0.007235142118863049,
+          "coding_nt_f1": 0.7882973380210949,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.6505699481865285,
+          "exon_f1": 0.0,
+          "strand_acc": 0.6,
+          "frame_pres": 0.36024844720496896,
+          "ms": 5504.6
+        },
+        "muscle5": {
+          "sp_sens": 0.4003587736464449,
+          "sp_prec": 0.4232758620689655,
+          "sp_f1": 0.41149849145155887,
+          "tc": 0.0020671834625322996,
+          "coding_nt_f1": 0.7882973380210949,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.6505699481865285,
+          "exon_f1": 0.0,
+          "strand_acc": 0.6,
+          "frame_pres": 0.24242424242424243,
+          "ms": 12882.5
+        },
+        "prodigal+mafft_linsi": {
+          "sp_sens": 0.9672211350293543,
+          "sp_prec": 0.9615758754863813,
+          "sp_f1": 0.964390243902439,
+          "tc": 0.9302325581395349,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 692.7
+        },
+        "prodigal+muscle5": {
+          "sp_sens": 0.9719504240052185,
+          "sp_prec": 0.9662775616083009,
+          "sp_f1": 0.9691056910569106,
+          "tc": 0.937984496124031,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 748.2
+        }
+      }
+    },
+    {
+      "tier": 2,
+      "family": "bact_atpD",
+      "n_seqs": 4,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.9974545454545455,
+          "sp_prec": 0.9967296511627907,
+          "sp_f1": 0.9970919665576153,
+          "tc": 0.991304347826087,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 670.2
+        },
+        "mafft_auto": {
+          "sp_sens": 0.4913939393939394,
+          "sp_prec": 0.601662214306916,
+          "sp_f1": 0.540966106218308,
+          "tc": 0.0,
+          "coding_nt_f1": 0.7366470315705871,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.5830888516345348,
+          "exon_f1": 0.0,
+          "strand_acc": 0.25,
+          "frame_pres": 0.46464646464646464,
+          "ms": 2873.9
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.4913939393939394,
+          "sp_prec": 0.601662214306916,
+          "sp_f1": 0.540966106218308,
+          "tc": 0.0,
+          "coding_nt_f1": 0.7366470315705871,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.5830888516345348,
+          "exon_f1": 0.0,
+          "strand_acc": 0.25,
+          "frame_pres": 0.46464646464646464,
+          "ms": 2892.6
+        },
+        "muscle3": {
+          "sp_sens": 0.480969696969697,
+          "sp_prec": 0.5316896690339006,
+          "sp_f1": 0.5050595048685802,
+          "tc": 0.0,
+          "coding_nt_f1": 0.7366470315705871,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.5830888516345348,
+          "exon_f1": 0.0,
+          "strand_acc": 0.25,
+          "frame_pres": 0.35655737704918034,
+          "ms": 2329.7
+        },
+        "muscle5": {
+          "sp_sens": 0.49284848484848487,
+          "sp_prec": 0.5716294109377197,
+          "sp_f1": 0.5293236997982166,
+          "tc": 0.0,
+          "coding_nt_f1": 0.7366470315705871,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.5830888516345348,
+          "exon_f1": 0.0,
+          "strand_acc": 0.25,
+          "frame_pres": 0.2682926829268293,
+          "ms": 5141.7
+        },
+        "prodigal+mafft_linsi": {
+          "sp_sens": 0.9941818181818182,
+          "sp_prec": 0.9927378358750908,
+          "sp_f1": 0.9934593023255814,
+          "tc": 0.9869565217391304,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 570.3
+        },
+        "prodigal+muscle5": {
+          "sp_sens": 0.9916363636363636,
+          "sp_prec": 0.9901960784313726,
+          "sp_f1": 0.9909156976744186,
+          "tc": 0.9826086956521739,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 433.2
+        }
+      }
+    },
+    {
+      "tier": 2,
+      "family": "bact_gyrB",
+      "n_seqs": 5,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.9827004838000293,
+          "sp_prec": 0.9838543960076325,
+          "sp_f1": 0.9832771013642365,
+          "tc": 0.9556103575832305,
+          "coding_nt_f1": 0.9993311036789299,
+          "coding_nt_sens": 0.9986631016042781,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 0.8000000000000002,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 3950.1
+        },
+        "mafft_auto": {
+          "sp_sens": 0.5519718516346577,
+          "sp_prec": 0.606931757119828,
+          "sp_f1": 0.5781485936580247,
+          "tc": 0.0004110152075626798,
+          "coding_nt_f1": 0.82062534284147,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.695813953488372,
+          "exon_f1": 0.0,
+          "strand_acc": 0.8,
+          "frame_pres": 0.3824561403508772,
+          "ms": 6219.4
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.5151737281923472,
+          "sp_prec": 0.5389570552147239,
+          "sp_f1": 0.5267970916722885,
+          "tc": 0.0,
+          "coding_nt_f1": 0.82062534284147,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.695813953488372,
+          "exon_f1": 0.0,
+          "strand_acc": 0.8,
+          "frame_pres": 0.3898305084745763,
+          "ms": 11552.8
+        },
+        "muscle3": {
+          "sp_sens": 0.5290524361041881,
+          "sp_prec": 0.5722592240194524,
+          "sp_f1": 0.5498082831822452,
+          "tc": 0.0004110152075626798,
+          "coding_nt_f1": 0.82062534284147,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.695813953488372,
+          "exon_f1": 0.0,
+          "strand_acc": 0.8,
+          "frame_pres": 0.2620689655172414,
+          "ms": 14451.7
+        },
+        "muscle5": {
+          "sp_sens": 0.5601817915261692,
+          "sp_prec": 0.585773417139353,
+          "sp_f1": 0.5726918465227818,
+          "tc": 0.002466091245376079,
+          "coding_nt_f1": 0.82062534284147,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.695813953488372,
+          "exon_f1": 0.0,
+          "strand_acc": 0.8,
+          "frame_pres": 0.3143631436314363,
+          "ms": 18548.4
+        },
+        "prodigal+mafft_linsi": {
+          "sp_sens": 0.9840199384254508,
+          "sp_prec": 0.9809997076878105,
+          "sp_f1": 0.9825075020127351,
+          "tc": 0.9519112207151664,
+          "coding_nt_f1": 0.9948131400452187,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.9896798094734056,
+          "exon_f1": 0.8000000000000002,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 783.5
+        },
+        "prodigal+muscle5": {
+          "sp_sens": 0.9816742413135904,
+          "sp_prec": 0.9795201872440024,
+          "sp_f1": 0.98059603133924,
+          "tc": 0.938347718865598,
+          "coding_nt_f1": 0.9948131400452187,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.9896798094734056,
+          "exon_f1": 0.8000000000000002,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 1000.4
+        }
+      }
+    },
+    {
+      "tier": 2,
+      "family": "bact_trxA",
+      "n_seqs": 4,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 1.0,
+          "sp_prec": 1.0,
+          "sp_f1": 1.0,
+          "tc": 1.0,
+          "coding_nt_f1": 0.9897377423033067,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.9796839729119639,
+          "exon_f1": 0.75,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 115.0
+        },
+        "mafft_auto": {
+          "sp_sens": 0.510727367870225,
+          "sp_prec": 0.5720984759671747,
+          "sp_f1": 0.53967376278684,
+          "tc": 0.039755351681957186,
+          "coding_nt_f1": 0.3795918367346939,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.23425692695214106,
+          "exon_f1": 0.0,
+          "strand_acc": 0.75,
+          "frame_pres": 0.34615384615384615,
+          "ms": 1169.4
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.510727367870225,
+          "sp_prec": 0.5720984759671747,
+          "sp_f1": 0.53967376278684,
+          "tc": 0.039755351681957186,
+          "coding_nt_f1": 0.3795918367346939,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.23425692695214106,
+          "exon_f1": 0.0,
+          "strand_acc": 0.75,
+          "frame_pres": 0.34615384615384615,
+          "ms": 1177.4
+        },
+        "muscle3": {
+          "sp_sens": 0.5070643642072213,
+          "sp_prec": 0.5696649029982364,
+          "sp_f1": 0.536544850498339,
+          "tc": 0.03669724770642202,
+          "coding_nt_f1": 0.3795918367346939,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.23425692695214106,
+          "exon_f1": 0.0,
+          "strand_acc": 0.75,
+          "frame_pres": 0.25,
+          "ms": 879.0
+        },
+        "muscle5": {
+          "sp_sens": 0.5117739403453689,
+          "sp_prec": 0.568935427574171,
+          "sp_f1": 0.5388429752066116,
+          "tc": 0.021406727828746176,
+          "coding_nt_f1": 0.3795918367346939,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.23425692695214106,
+          "exon_f1": 0.0,
+          "strand_acc": 0.75,
+          "frame_pres": 0.26119402985074625,
+          "ms": 1775.8
+        },
+        "prodigal+mafft_linsi": {
+          "sp_sens": 0.0,
+          "sp_prec": 0.0,
+          "sp_f1": 0.0,
+          "tc": 0.0,
+          "coding_nt_f1": 0.23020063357972545,
+          "coding_nt_sens": 0.2511520737327189,
+          "coding_nt_prec": 0.2124756335282651,
+          "exon_f1": 0.25,
+          "strand_acc": 0.5,
+          "frame_pres": 1.0,
+          "ms": 575.7
+        },
+        "prodigal+muscle5": {
+          "sp_sens": 0.0,
+          "sp_prec": 0.0,
+          "sp_f1": 0.0,
+          "tc": 0.0,
+          "coding_nt_f1": 0.23020063357972545,
+          "coding_nt_sens": 0.2511520737327189,
+          "coding_nt_prec": 0.2124756335282651,
+          "exon_f1": 0.25,
+          "strand_acc": 0.5,
+          "frame_pres": 1.0,
+          "ms": 330.6
+        }
+      }
+    },
+    {
+      "tier": 2,
+      "family": "mrna_HBB",
+      "n_seqs": 4,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 1.0,
+          "sp_prec": 1.0,
+          "sp_f1": 1.0,
+          "tc": 1.0,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 167.4
+        },
+        "mafft_auto": {
+          "sp_sens": 0.5,
+          "sp_prec": 0.550251256281407,
+          "sp_f1": 0.5239234449760766,
+          "tc": 0.0022675736961451248,
+          "coding_nt_f1": 0.8536291294911985,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.7446360959192259,
+          "exon_f1": 0.0,
+          "strand_acc": 0.75,
+          "frame_pres": 0.6666666666666666,
+          "ms": 434.9
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.5,
+          "sp_prec": 0.550251256281407,
+          "sp_f1": 0.5239234449760766,
+          "tc": 0.0022675736961451248,
+          "coding_nt_f1": 0.8536291294911985,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.7446360959192259,
+          "exon_f1": 0.0,
+          "strand_acc": 0.75,
+          "frame_pres": 0.6666666666666666,
+          "ms": 440.2
+        },
+        "muscle3": {
+          "sp_sens": 0.5,
+          "sp_prec": 0.5644329896907216,
+          "sp_f1": 0.5302663438256658,
+          "tc": 0.0022675736961451248,
+          "coding_nt_f1": 0.8536291294911985,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.7446360959192259,
+          "exon_f1": 0.0,
+          "strand_acc": 0.75,
+          "frame_pres": 0.36923076923076925,
+          "ms": 166.4
+        },
+        "muscle5": {
+          "sp_sens": 0.4988584474885845,
+          "sp_prec": 0.5624195624195624,
+          "sp_f1": 0.5287356321839081,
+          "tc": 0.0,
+          "coding_nt_f1": 0.8536291294911985,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.7446360959192259,
+          "exon_f1": 0.0,
+          "strand_acc": 0.75,
+          "frame_pres": 0.08,
+          "ms": 318.6
+        }
+      }
+    },
+    {
+      "tier": 2,
+      "family": "mrna_HBA1",
+      "n_seqs": 4,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 1.0,
+          "sp_prec": 1.0,
+          "sp_f1": 1.0,
+          "tc": 1.0,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 165.5
+        },
+        "mafft_auto": {
+          "sp_sens": 0.5,
+          "sp_prec": 0.5305105853051059,
+          "sp_f1": 0.5148036253776436,
+          "tc": 0.0,
+          "coding_nt_f1": 0.8616620637710269,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.7569475077194531,
+          "exon_f1": 0.0,
+          "strand_acc": 0.75,
+          "frame_pres": 0.5294117647058824,
+          "ms": 480.0
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.5,
+          "sp_prec": 0.5305105853051059,
+          "sp_f1": 0.5148036253776436,
+          "tc": 0.0,
+          "coding_nt_f1": 0.8616620637710269,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.7569475077194531,
+          "exon_f1": 0.0,
+          "strand_acc": 0.75,
+          "frame_pres": 0.5294117647058824,
+          "ms": 473.5
+        },
+        "muscle3": {
+          "sp_sens": 0.5011737089201878,
+          "sp_prec": 0.5938803894297635,
+          "sp_f1": 0.5436028007638446,
+          "tc": 0.002347417840375587,
+          "coding_nt_f1": 0.8616620637710269,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.7569475077194531,
+          "exon_f1": 0.0,
+          "strand_acc": 0.75,
+          "frame_pres": 0.44776119402985076,
+          "ms": 169.6
+        },
+        "muscle5": {
+          "sp_sens": 0.5,
+          "sp_prec": 0.5539661898569571,
+          "sp_f1": 0.5256014805675508,
+          "tc": 0.0,
+          "coding_nt_f1": 0.8616620637710269,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.7569475077194531,
+          "exon_f1": 0.0,
+          "strand_acc": 0.75,
+          "frame_pres": 0.35185185185185186,
+          "ms": 320.8
+        }
+      }
+    },
+    {
+      "tier": 2,
+      "family": "mrna_SOD1",
+      "n_seqs": 6,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.9978089395267309,
+          "sp_prec": 0.9978089395267309,
+          "sp_f1": 0.9978089395267309,
+          "tc": 0.987012987012987,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 316.5
+        },
+        "mafft_auto": {
+          "sp_sens": 0.46158340636868245,
+          "sp_prec": 0.5243072838891655,
+          "sp_f1": 0.49095005049328055,
+          "tc": 0.0,
+          "coding_nt_f1": 0.7425901201602135,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.5905712465491612,
+          "exon_f1": 0.0,
+          "strand_acc": 0.6666666666666666,
+          "frame_pres": 0.21052631578947367,
+          "ms": 961.2
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.46158340636868245,
+          "sp_prec": 0.5243072838891655,
+          "sp_f1": 0.49095005049328055,
+          "tc": 0.0,
+          "coding_nt_f1": 0.7425901201602135,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.5905712465491612,
+          "exon_f1": 0.0,
+          "strand_acc": 0.6666666666666666,
+          "frame_pres": 0.21052631578947367,
+          "ms": 975.7
+        },
+        "muscle3": {
+          "sp_sens": 0.4611451942740286,
+          "sp_prec": 0.5707828602422709,
+          "sp_f1": 0.510139775389836,
+          "tc": 0.0,
+          "coding_nt_f1": 0.7425901201602135,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.5905712465491612,
+          "exon_f1": 0.0,
+          "strand_acc": 0.6666666666666666,
+          "frame_pres": 0.27102803738317754,
+          "ms": 719.0
+        },
+        "muscle5": {
+          "sp_sens": 0.4614373356704645,
+          "sp_prec": 0.49850086791857345,
+          "sp_f1": 0.47925358416142,
+          "tc": 0.0,
+          "coding_nt_f1": 0.7425901201602135,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.5905712465491612,
+          "exon_f1": 0.0,
+          "strand_acc": 0.6666666666666666,
+          "frame_pres": 0.1509433962264151,
+          "ms": 1071.2
+        }
+      }
+    },
+    {
+      "tier": 2,
+      "family": "mrna_CYCS",
+      "n_seqs": 7,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 1.0,
+          "sp_prec": 1.0,
+          "sp_f1": 1.0,
+          "tc": 1.0,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 469.1
+        },
+        "mafft_auto": {
+          "sp_sens": 0.5238095238095238,
+          "sp_prec": 0.9908492993994853,
+          "sp_f1": 0.6853243670886076,
+          "tc": 0.0,
+          "coding_nt_f1": 0.26001635322976285,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.14943609022556392,
+          "exon_f1": 0.0,
+          "strand_acc": 0.7142857142857143,
+          "frame_pres": 0.28608923884514437,
+          "ms": 8428.6
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.5238095238095238,
+          "sp_prec": 0.9905660377358491,
+          "sp_f1": 0.685256600415307,
+          "tc": 0.0,
+          "coding_nt_f1": 0.26001635322976285,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.14943609022556392,
+          "exon_f1": 0.0,
+          "strand_acc": 0.7142857142857143,
+          "frame_pres": 0.27424749163879597,
+          "ms": 12458.2
+        },
+        "muscle3": {
+          "sp_sens": 0.5238095238095238,
+          "sp_prec": 0.9905660377358491,
+          "sp_f1": 0.685256600415307,
+          "tc": 0.0,
+          "coding_nt_f1": 0.26001635322976285,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.14943609022556392,
+          "exon_f1": 0.0,
+          "strand_acc": 0.7142857142857143,
+          "frame_pres": 0.35294117647058826,
+          "ms": 17544.1
+        },
+        "muscle5": {
+          "sp_sens": 0.5238095238095238,
+          "sp_prec": 0.9905660377358491,
+          "sp_f1": 0.685256600415307,
+          "tc": 0.0,
+          "coding_nt_f1": 0.26001635322976285,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.14943609022556392,
+          "exon_f1": 0.0,
+          "strand_acc": 0.7142857142857143,
+          "frame_pres": 0.231651376146789,
+          "ms": 22104.9
+        }
+      }
+    },
+    {
+      "tier": 2,
+      "family": "mrna_LYZ",
+      "n_seqs": 6,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 1.0,
+          "sp_prec": 1.0,
+          "sp_f1": 1.0,
+          "tc": 1.0,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 366.1
+        },
+        "mafft_auto": {
+          "sp_sens": 0.46757369614512473,
+          "sp_prec": 0.9932562620423893,
+          "sp_f1": 0.635831020659883,
+          "tc": 0.0,
+          "coding_nt_f1": 0.5226828314430974,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.35380542686962274,
+          "exon_f1": 0.0,
+          "strand_acc": 0.6666666666666666,
+          "frame_pres": 0.31446540880503143,
+          "ms": 2087.9
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.46757369614512473,
+          "sp_prec": 0.9932562620423893,
+          "sp_f1": 0.635831020659883,
+          "tc": 0.0,
+          "coding_nt_f1": 0.5226828314430974,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.35380542686962274,
+          "exon_f1": 0.0,
+          "strand_acc": 0.6666666666666666,
+          "frame_pres": 0.31446540880503143,
+          "ms": 2040.8
+        },
+        "muscle3": {
+          "sp_sens": 0.4662131519274376,
+          "sp_prec": 0.9941972920696325,
+          "sp_f1": 0.6347638159925902,
+          "tc": 0.0,
+          "coding_nt_f1": 0.5226828314430974,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.35380542686962274,
+          "exon_f1": 0.0,
+          "strand_acc": 0.6666666666666666,
+          "frame_pres": 0.2980769230769231,
+          "ms": 1678.9
+        },
+        "muscle5": {
+          "sp_sens": 0.46681783824640966,
+          "sp_prec": 0.9916506101477199,
+          "sp_f1": 0.63480316579299,
+          "tc": 0.0,
+          "coding_nt_f1": 0.5226828314430974,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.35380542686962274,
+          "exon_f1": 0.0,
+          "strand_acc": 0.6666666666666666,
+          "frame_pres": 0.226890756302521,
+          "ms": 3233.0
+        }
+      }
+    },
+    {
+      "tier": 2,
+      "family": "mrna_MB",
+      "n_seqs": 7,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 1.0,
+          "sp_prec": 1.0,
+          "sp_f1": 1.0,
+          "tc": 1.0,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 419.7
+        },
+        "mafft_auto": {
+          "sp_sens": 0.5238095238095238,
+          "sp_prec": 0.8393063583815029,
+          "sp_f1": 0.6450466459351399,
+          "tc": 0.0,
+          "coding_nt_f1": 0.613167561458039,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.4421352893235534,
+          "exon_f1": 0.0,
+          "strand_acc": 0.7142857142857143,
+          "frame_pres": 0.24691358024691357,
+          "ms": 2252.9
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.5238095238095238,
+          "sp_prec": 0.8393063583815029,
+          "sp_f1": 0.6450466459351399,
+          "tc": 0.0,
+          "coding_nt_f1": 0.613167561458039,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.4421352893235534,
+          "exon_f1": 0.0,
+          "strand_acc": 0.7142857142857143,
+          "frame_pres": 0.24691358024691357,
+          "ms": 2030.2
+        },
+        "muscle3": {
+          "sp_sens": 0.5237064522778808,
+          "sp_prec": 0.7776247321701867,
+          "sp_f1": 0.6258930771125893,
+          "tc": 0.0,
+          "coding_nt_f1": 0.613167561458039,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.4421352893235534,
+          "exon_f1": 0.0,
+          "strand_acc": 0.7142857142857143,
+          "frame_pres": 0.22007722007722008,
+          "ms": 1532.6
+        },
+        "muscle5": {
+          "sp_sens": 0.5206143063285921,
+          "sp_prec": 0.88629584137568,
+          "sp_f1": 0.6559314330238297,
+          "tc": 0.0021645021645021645,
+          "coding_nt_f1": 0.613167561458039,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.4421352893235534,
+          "exon_f1": 0.0,
+          "strand_acc": 0.7142857142857143,
+          "frame_pres": 0.23754789272030652,
+          "ms": 2739.1
+        }
+      }
+    },
+    {
+      "tier": 3,
+      "family": "fs_mod_1",
+      "n_seqs": 8,
+      "mean_aa_id": 0.4974,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.8988738221098598,
+          "sp_prec": 0.9103817504655494,
+          "sp_f1": 0.9045911876951543,
+          "tc": 0.6732673267326733,
+          "coding_nt_f1": 0.9967830334802813,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.9935866983372922,
+          "exon_f1": 0.875,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 574.3
+        },
+        "mafft_auto": {
+          "sp_sens": 0.38619474450317937,
+          "sp_prec": 0.40857513373318205,
+          "sp_f1": 0.39706982789177264,
+          "tc": 0.0,
+          "coding_nt_f1": 0.7690045040904495,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.6247013142174432,
+          "exon_f1": 0.0,
+          "strand_acc": 0.625,
+          "frame_pres": 0.41935483870967744,
+          "ms": 2052.6
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.38619474450317937,
+          "sp_prec": 0.40857513373318205,
+          "sp_f1": 0.39706982789177264,
+          "tc": 0.0,
+          "coding_nt_f1": 0.7690045040904495,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.6247013142174432,
+          "exon_f1": 0.0,
+          "strand_acc": 0.625,
+          "frame_pres": 0.41935483870967744,
+          "ms": 2105.1
+        },
+        "muscle3": {
+          "sp_sens": 0.3661993411476289,
+          "sp_prec": 0.3820027171741389,
+          "sp_f1": 0.37393413126809044,
+          "tc": 0.0,
+          "coding_nt_f1": 0.7690045040904495,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.6247013142174432,
+          "exon_f1": 0.0,
+          "strand_acc": 0.625,
+          "frame_pres": 0.3474178403755869,
+          "ms": 1880.2
+        },
+        "muscle5": {
+          "sp_sens": 0.3657396767026737,
+          "sp_prec": 0.39946447995983597,
+          "sp_f1": 0.38185890257558797,
+          "tc": 0.0,
+          "coding_nt_f1": 0.7690045040904495,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.6247013142174432,
+          "exon_f1": 0.0,
+          "strand_acc": 0.625,
+          "frame_pres": 0.29411764705882354,
+          "ms": 2032.1
+        }
+      }
+    },
+    {
+      "tier": 3,
+      "family": "fs_mod_2",
+      "n_seqs": 8,
+      "mean_aa_id": 0.4752,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.8816226613044239,
+          "sp_prec": 0.938395682114275,
+          "sp_f1": 0.9091236927515326,
+          "tc": 0.7106227106227107,
+          "coding_nt_f1": 0.9711133962793307,
+          "coding_nt_sens": 0.9438488097401417,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 0.375,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 770.8
+        },
+        "mafft_auto": {
+          "sp_sens": 0.42181033980299587,
+          "sp_prec": 0.44087724642095644,
+          "sp_f1": 0.43113308709638987,
+          "tc": 0.003663003663003663,
+          "coding_nt_f1": 0.80406195207481,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.672327428222358,
+          "exon_f1": 0.0,
+          "strand_acc": 0.375,
+          "frame_pres": 0.3209302325581395,
+          "ms": 2176.5
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.42181033980299587,
+          "sp_prec": 0.44087724642095644,
+          "sp_f1": 0.43113308709638987,
+          "tc": 0.003663003663003663,
+          "coding_nt_f1": 0.80406195207481,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.672327428222358,
+          "exon_f1": 0.0,
+          "strand_acc": 0.375,
+          "frame_pres": 0.3209302325581395,
+          "ms": 2040.8
+        },
+        "muscle3": {
+          "sp_sens": 0.41021157545025355,
+          "sp_prec": 0.4603911820501079,
+          "sp_f1": 0.43385525829120947,
+          "tc": 0.01098901098901099,
+          "coding_nt_f1": 0.80406195207481,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.672327428222358,
+          "exon_f1": 0.0,
+          "strand_acc": 0.375,
+          "frame_pres": 0.3333333333333333,
+          "ms": 2387.5
+        },
+        "muscle5": {
+          "sp_sens": 0.42874628431543976,
+          "sp_prec": 0.4594054459155633,
+          "sp_f1": 0.4435466851578281,
+          "tc": 0.002442002442002442,
+          "coding_nt_f1": 0.80406195207481,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.672327428222358,
+          "exon_f1": 0.0,
+          "strand_acc": 0.375,
+          "frame_pres": 0.3254156769596199,
+          "ms": 2942.4
+        }
+      }
+    },
+    {
+      "tier": 3,
+      "family": "fs_div_3",
+      "n_seqs": 8,
+      "mean_aa_id": 0.3546,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.5095871870065418,
+          "sp_prec": 0.833579335793358,
+          "sp_f1": 0.6325073498530028,
+          "tc": 0.22265625,
+          "coding_nt_f1": 0.7568280775827945,
+          "coding_nt_sens": 0.6087879431118658,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 0.0,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 368.8
+        },
+        "mafft_auto": {
+          "sp_sens": 0.691856530566208,
+          "sp_prec": 0.652692062140881,
+          "sp_f1": 0.6717038983793254,
+          "tc": 0.053385416666666664,
+          "coding_nt_f1": 0.7882539948130176,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.6505109085887876,
+          "exon_f1": 0.0,
+          "strand_acc": 0.875,
+          "frame_pres": 0.4391891891891892,
+          "ms": 2497.8
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.691856530566208,
+          "sp_prec": 0.652692062140881,
+          "sp_f1": 0.6717038983793254,
+          "tc": 0.053385416666666664,
+          "coding_nt_f1": 0.7882539948130176,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.6505109085887876,
+          "exon_f1": 0.0,
+          "strand_acc": 0.875,
+          "frame_pres": 0.4391891891891892,
+          "ms": 2567.7
+        },
+        "muscle3": {
+          "sp_sens": 0.698849537559215,
+          "sp_prec": 0.6681043778304938,
+          "sp_f1": 0.6831312017640573,
+          "tc": 0.045572916666666664,
+          "coding_nt_f1": 0.7882539948130176,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.6505109085887876,
+          "exon_f1": 0.0,
+          "strand_acc": 0.875,
+          "frame_pres": 0.28440366972477066,
+          "ms": 2335.7
+        },
+        "muscle5": {
+          "sp_sens": 0.6973456650876005,
+          "sp_prec": 0.6690232289712884,
+          "sp_f1": 0.6828909097603181,
+          "tc": 0.016927083333333332,
+          "coding_nt_f1": 0.7882539948130176,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.6505109085887876,
+          "exon_f1": 0.0,
+          "strand_acc": 0.875,
+          "frame_pres": 0.14825581395348839,
+          "ms": 2328.7
+        }
+      }
+    },
+    {
+      "tier": 3,
+      "family": "fs_div_4",
+      "n_seqs": 10,
+      "mean_aa_id": 0.3756,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.5105597230236584,
+          "sp_prec": 0.9015691868758916,
+          "sp_f1": 0.6519304450338933,
+          "tc": 0.3065134099616858,
+          "coding_nt_f1": 0.7163698370594923,
+          "coding_nt_sens": 0.5604802846131041,
+          "coding_nt_prec": 0.9923884514435696,
+          "exon_f1": 0.06451612903225806,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 571.2
+        },
+        "mafft_auto": {
+          "sp_sens": 0.5916522408155415,
+          "sp_prec": 0.6018627220787353,
+          "sp_f1": 0.5967138062814022,
+          "tc": 0.01532567049808429,
+          "coding_nt_f1": 0.8210308525527902,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.6963972334055951,
+          "exon_f1": 0.0,
+          "strand_acc": 0.8,
+          "frame_pres": 0.3893805309734513,
+          "ms": 4681.7
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.5916522408155415,
+          "sp_prec": 0.6018627220787353,
+          "sp_f1": 0.5967138062814022,
+          "tc": 0.01532567049808429,
+          "coding_nt_f1": 0.8210308525527902,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.6963972334055951,
+          "exon_f1": 0.0,
+          "strand_acc": 0.8,
+          "frame_pres": 0.3893805309734513,
+          "ms": 4798.6
+        },
+        "muscle3": {
+          "sp_sens": 0.5759569147913061,
+          "sp_prec": 0.5723022820228585,
+          "sp_f1": 0.5741237824986579,
+          "tc": 0.0,
+          "coding_nt_f1": 0.8210308525527902,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.6963972334055951,
+          "exon_f1": 0.0,
+          "strand_acc": 0.8,
+          "frame_pres": 0.36177474402730375,
+          "ms": 3491.2
+        },
+        "muscle5": {
+          "sp_sens": 0.5753414118099635,
+          "sp_prec": 0.5592282381094825,
+          "sp_f1": 0.5671704052029808,
+          "tc": 0.019157088122605363,
+          "coding_nt_f1": 0.8210308525527902,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.6963972334055951,
+          "exon_f1": 0.0,
+          "strand_acc": 0.8,
+          "frame_pres": 0.24464831804281345,
+          "ms": 4856.5
+        }
+      }
+    },
+    {
+      "tier": 3,
+      "family": "partial_fs_5",
+      "n_seqs": 8,
+      "mean_aa_id": 0.4795,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.9417239087081763,
+          "sp_prec": 0.9346822080492633,
+          "sp_f1": 0.9381898454746138,
+          "tc": 0.8108108108108109,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 725.1
+        },
+        "mafft_auto": {
+          "sp_sens": 0.4068247285619322,
+          "sp_prec": 0.4024256593848177,
+          "sp_f1": 0.40461323734665394,
+          "tc": 0.0045045045045045045,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 0.625,
+          "frame_pres": 0.5825242718446602,
+          "ms": 1308.9
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.4068247285619322,
+          "sp_prec": 0.4024256593848177,
+          "sp_f1": 0.40461323734665394,
+          "tc": 0.0045045045045045045,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 0.625,
+          "frame_pres": 0.5825242718446602,
+          "ms": 1280.3
+        },
+        "muscle3": {
+          "sp_sens": 0.3995125193884334,
+          "sp_prec": 0.4151189562547966,
+          "sp_f1": 0.4071662463773571,
+          "tc": 0.009009009009009009,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 0.625,
+          "frame_pres": 0.384,
+          "ms": 583.0
+        },
+        "muscle5": {
+          "sp_sens": 0.4030578329270995,
+          "sp_prec": 0.40717803312938367,
+          "sp_f1": 0.40510745703574474,
+          "tc": 0.0,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 0.625,
+          "frame_pres": 0.461038961038961,
+          "ms": 1176.0
+        }
+      }
+    },
+    {
+      "tier": 3,
+      "family": "partial_fs_6",
+      "n_seqs": 8,
+      "mean_aa_id": 0.4204,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.9064575645756457,
+          "sp_prec": 0.9099833302463419,
+          "sp_f1": 0.9082170256031056,
+          "tc": 0.5684931506849316,
+          "coding_nt_f1": 0.9636825063446224,
+          "coding_nt_sens": 0.9840929401251117,
+          "coding_nt_prec": 0.9441015089163237,
+          "exon_f1": 0.3,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 1072.8
+        },
+        "mafft_auto": {
+          "sp_sens": 0.35922509225092253,
+          "sp_prec": 0.3585415259959487,
+          "sp_f1": 0.3588829836256951,
+          "tc": 0.00684931506849315,
+          "coding_nt_f1": 0.8957732949087416,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.8112222705524141,
+          "exon_f1": 0.0,
+          "strand_acc": 0.5,
+          "frame_pres": 0.37579617834394907,
+          "ms": 1892.5
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.35922509225092253,
+          "sp_prec": 0.3585415259959487,
+          "sp_f1": 0.3588829836256951,
+          "tc": 0.00684931506849315,
+          "coding_nt_f1": 0.8957732949087416,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.8112222705524141,
+          "exon_f1": 0.0,
+          "strand_acc": 0.5,
+          "frame_pres": 0.37579617834394907,
+          "ms": 1915.3
+        },
+        "muscle3": {
+          "sp_sens": 0.3281672816728167,
+          "sp_prec": 0.3201920192019202,
+          "sp_f1": 0.3241305998481397,
+          "tc": 0.00228310502283105,
+          "coding_nt_f1": 0.8957732949087416,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.8112222705524141,
+          "exon_f1": 0.0,
+          "strand_acc": 0.5,
+          "frame_pres": 0.3080568720379147,
+          "ms": 1581.8
+        },
+        "muscle5": {
+          "sp_sens": 0.3513530135301353,
+          "sp_prec": 0.3613764311468151,
+          "sp_f1": 0.35629424054382736,
+          "tc": 0.001141552511415525,
+          "coding_nt_f1": 0.8957732949087416,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.8112222705524141,
+          "exon_f1": 0.0,
+          "strand_acc": 0.5,
+          "frame_pres": 0.275,
+          "ms": 2335.3
+        }
+      }
+    },
+    {
+      "tier": 3,
+      "family": "partial_div_7",
+      "n_seqs": 10,
+      "mean_aa_id": 0.3864,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.525943834852148,
+          "sp_prec": 0.9502688172043011,
+          "sp_f1": 0.6771219920986472,
+          "tc": 0.3684210526315789,
+          "coding_nt_f1": 0.668494732284601,
+          "coding_nt_sens": 0.5020593973553003,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 0.0,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 269.5
+        },
+        "mafft_auto": {
+          "sp_sens": 0.9424710185357387,
+          "sp_prec": 0.8925090994481625,
+          "sp_f1": 0.9168098899442183,
+          "tc": 0.6157894736842106,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 1.0,
+          "frame_pres": 0.81,
+          "ms": 1154.0
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.9424710185357387,
+          "sp_prec": 0.8925090994481625,
+          "sp_f1": 0.9168098899442183,
+          "tc": 0.6157894736842106,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 1.0,
+          "frame_pres": 0.81,
+          "ms": 1216.3
+        },
+        "muscle3": {
+          "sp_sens": 0.9417271092926663,
+          "sp_prec": 0.8911245380418842,
+          "sp_f1": 0.9157272891675207,
+          "tc": 0.6087719298245614,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 1.0,
+          "frame_pres": 0.8674698795180723,
+          "ms": 622.9
+        },
+        "muscle5": {
+          "sp_sens": 0.8904593639575972,
+          "sp_prec": 0.8456873712098911,
+          "sp_f1": 0.8674960744051213,
+          "tc": 0.5263157894736842,
+          "coding_nt_f1": 1.0,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 1.0,
+          "exon_f1": 1.0,
+          "strand_acc": 1.0,
+          "frame_pres": 0.5671641791044776,
+          "ms": 1076.4
+        }
+      }
+    },
+    {
+      "tier": 3,
+      "family": "viral_fs_8",
+      "n_seqs": 8,
+      "mean_aa_id": 0.5224,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.6551724137931034,
+          "sp_prec": 0.9783048886317617,
+          "sp_f1": 0.7847778164520245,
+          "tc": 0.4870689655172414,
+          "coding_nt_f1": 0.7827247361397548,
+          "coding_nt_sens": 0.6527721570214488,
+          "coding_nt_prec": 0.9772796122387155,
+          "exon_f1": 0.0,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 421.6
+        },
+        "mafft_auto": {
+          "sp_sens": 0.4380085238279737,
+          "sp_prec": 0.4607703281027104,
+          "sp_f1": 0.4491012017082133,
+          "tc": 0.010057471264367816,
+          "coding_nt_f1": 0.8426975871770824,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.7281567702961544,
+          "exon_f1": 0.0,
+          "strand_acc": 0.625,
+          "frame_pres": 0.389937106918239,
+          "ms": 1374.9
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.4380085238279737,
+          "sp_prec": 0.4607703281027104,
+          "sp_f1": 0.4491012017082133,
+          "tc": 0.010057471264367816,
+          "coding_nt_f1": 0.8426975871770824,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.7281567702961544,
+          "exon_f1": 0.0,
+          "strand_acc": 0.625,
+          "frame_pres": 0.389937106918239,
+          "ms": 1425.9
+        },
+        "muscle3": {
+          "sp_sens": 0.43193852511946274,
+          "sp_prec": 0.4544775105313222,
+          "sp_f1": 0.4429214673553172,
+          "tc": 0.014367816091954023,
+          "coding_nt_f1": 0.8426975871770824,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.7281567702961544,
+          "exon_f1": 0.0,
+          "strand_acc": 0.625,
+          "frame_pres": 0.35071090047393366,
+          "ms": 1076.3
+        },
+        "muscle5": {
+          "sp_sens": 0.4005553403073744,
+          "sp_prec": 0.42433985497332055,
+          "sp_f1": 0.4121047036938613,
+          "tc": 0.017241379310344827,
+          "coding_nt_f1": 0.8426975871770824,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.7281567702961544,
+          "exon_f1": 0.0,
+          "strand_acc": 0.625,
+          "frame_pres": 0.3081570996978852,
+          "ms": 2233.8
+        }
+      }
+    },
+    {
+      "tier": 3,
+      "family": "viral_div_9",
+      "n_seqs": 8,
+      "mean_aa_id": 0.4098,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.7758215962441315,
+          "sp_prec": 0.9208693229311786,
+          "sp_f1": 0.8421454962415595,
+          "tc": 0.4149377593360996,
+          "coding_nt_f1": 0.8524034386729629,
+          "coding_nt_sens": 0.7494145199063232,
+          "coding_nt_prec": 0.9882088714205502,
+          "exon_f1": 0.0,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 520.9
+        },
+        "mafft_auto": {
+          "sp_sens": 0.3554773082942097,
+          "sp_prec": 0.33392135244395443,
+          "sp_f1": 0.3443623270797802,
+          "tc": 0.0,
+          "coding_nt_f1": 0.8039366709456568,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.6721522610188895,
+          "exon_f1": 0.0,
+          "strand_acc": 0.375,
+          "frame_pres": 0.3355263157894737,
+          "ms": 2358.8
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.3554773082942097,
+          "sp_prec": 0.33392135244395443,
+          "sp_f1": 0.3443623270797802,
+          "tc": 0.0,
+          "coding_nt_f1": 0.8039366709456568,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.6721522610188895,
+          "exon_f1": 0.0,
+          "strand_acc": 0.375,
+          "frame_pres": 0.3355263157894737,
+          "ms": 2264.4
+        },
+        "muscle3": {
+          "sp_sens": 0.3582942097026604,
+          "sp_prec": 0.35609300878761957,
+          "sp_f1": 0.3571902180272241,
+          "tc": 0.0,
+          "coding_nt_f1": 0.8039366709456568,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.6721522610188895,
+          "exon_f1": 0.0,
+          "strand_acc": 0.375,
+          "frame_pres": 0.3898305084745763,
+          "ms": 2239.9
+        },
+        "muscle5": {
+          "sp_sens": 0.384585289514867,
+          "sp_prec": 0.3929485129517109,
+          "sp_f1": 0.3887219234419488,
+          "tc": 0.0013831258644536654,
+          "coding_nt_f1": 0.8039366709456568,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.6721522610188895,
+          "exon_f1": 0.0,
+          "strand_acc": 0.375,
+          "frame_pres": 0.22432432432432434,
+          "ms": 2487.7
+        }
+      }
+    },
+    {
+      "tier": 3,
+      "family": "contig_frag_10",
+      "n_seqs": 10,
+      "mean_aa_id": 0.4474,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.7709450601835299,
+          "sp_prec": 0.9137005649717514,
+          "sp_f1": 0.8362743196949131,
+          "tc": 0.3945578231292517,
+          "coding_nt_f1": 0.8638401636120507,
+          "coding_nt_sens": 0.7864508736751648,
+          "coding_nt_prec": 0.9581224917117431,
+          "exon_f1": 0.0,
+          "strand_acc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 927.9
+        },
+        "mafft_auto": {
+          "sp_sens": 0.40495769276605886,
+          "sp_prec": 0.3985144644253323,
+          "sp_f1": 0.40171024372943465,
+          "tc": 0.003401360544217687,
+          "coding_nt_f1": 0.8266635093535402,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.7045408678102927,
+          "exon_f1": 0.0,
+          "strand_acc": 0.6,
+          "frame_pres": 0.3497942386831276,
+          "ms": 5407.3
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.40495769276605886,
+          "sp_prec": 0.3985144644253323,
+          "sp_f1": 0.40171024372943465,
+          "tc": 0.003401360544217687,
+          "coding_nt_f1": 0.8266635093535402,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.7045408678102927,
+          "exon_f1": 0.0,
+          "strand_acc": 0.6,
+          "frame_pres": 0.3497942386831276,
+          "ms": 5197.6
+        },
+        "muscle3": {
+          "sp_sens": 0.387478647757518,
+          "sp_prec": 0.4079635283784349,
+          "sp_f1": 0.39745731632777803,
+          "tc": 0.0,
+          "coding_nt_f1": 0.8266635093535402,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.7045408678102927,
+          "exon_f1": 0.0,
+          "strand_acc": 0.6,
+          "frame_pres": 0.33620689655172414,
+          "ms": 2330.0
+        },
+        "muscle5": {
+          "sp_sens": 0.40761927461963215,
+          "sp_prec": 0.4083817559500119,
+          "sp_f1": 0.4080001590488876,
+          "tc": 0.0,
+          "coding_nt_f1": 0.8266635093535402,
+          "coding_nt_sens": 1.0,
+          "coding_nt_prec": 0.7045408678102927,
+          "exon_f1": 0.0,
+          "strand_acc": 0.6,
+          "frame_pres": 0.3562585969738652,
+          "ms": 4654.6
+        }
+      }
+    },
+    {
+      "tier": 4,
+      "family": "twilight_1",
+      "n_seqs": 10,
+      "mean_aa_id": 0.2818,
+      "has_exact_truth": true,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.7630057803468208,
+          "sp_prec": 0.7878459034183397,
+          "sp_f1": 0.7752269087026161,
+          "tc": 0.2225,
+          "frame_pres": 1.0,
+          "ms": 1425.2
+        },
+        "mafft_auto": {
+          "sp_sens": 0.6645209318619724,
+          "sp_prec": 0.5590348130410757,
+          "sp_f1": 0.60723074768412,
+          "tc": 0.19,
+          "frame_pres": 0.5024875621890548,
+          "ms": 5661.8
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.6645209318619724,
+          "sp_prec": 0.5590348130410757,
+          "sp_f1": 0.60723074768412,
+          "tc": 0.19,
+          "frame_pres": 0.5024875621890548,
+          "ms": 5595.1
+        },
+        "muscle3": {
+          "sp_sens": 0.49435102469784553,
+          "sp_prec": 0.3893429901707191,
+          "sp_f1": 0.4356080338021648,
+          "tc": 0.12083333333333333,
+          "frame_pres": 0.45161290322580644,
+          "ms": 2936.2
+        },
+        "muscle5": {
+          "sp_sens": 0.6059292345419514,
+          "sp_prec": 0.49550581915846015,
+          "sp_f1": 0.5451823250132976,
+          "tc": 0.16333333333333333,
+          "frame_pres": 0.31941544885177453,
+          "ms": 3894.9
+        },
+        "aa_mafft_linsi": {
+          "sp_sens": 0.7658959537572254,
+          "sp_prec": 0.654320987654321,
+          "sp_f1": 0.7057256990679094,
+          "tc": 0.245,
+          "frame_pres": 1.0,
+          "ms": 1002.0
+        },
+        "aa_muscle5": {
+          "sp_sens": 0.7649763531266421,
+          "sp_prec": 0.6507599463567277,
+          "sp_f1": 0.7032608695652174,
+          "tc": 0.205,
+          "frame_pres": 1.0,
+          "ms": 470.6
+        }
+      }
+    },
+    {
+      "tier": 4,
+      "family": "twilight_2",
+      "n_seqs": 8,
+      "mean_aa_id": 0.2719,
+      "has_exact_truth": true,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.5465554893785983,
+          "sp_prec": 0.6924044265593562,
+          "sp_f1": 0.6108953733496062,
+          "tc": 0.13934426229508196,
+          "frame_pres": 1.0,
+          "ms": 1680.2
+        },
+        "mafft_auto": {
+          "sp_sens": 0.43769439481172656,
+          "sp_prec": 0.32949733472824194,
+          "sp_f1": 0.37596634834015463,
+          "tc": 0.0883424408014572,
+          "frame_pres": 0.4266666666666667,
+          "ms": 2285.7
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.43769439481172656,
+          "sp_prec": 0.32949733472824194,
+          "sp_f1": 0.37596634834015463,
+          "tc": 0.0883424408014572,
+          "frame_pres": 0.4266666666666667,
+          "ms": 2242.3
+        },
+        "muscle3": {
+          "sp_sens": 0.2151412878035868,
+          "sp_prec": 0.15961311861743913,
+          "sp_f1": 0.1832633388765185,
+          "tc": 0.018214936247723135,
+          "frame_pres": 0.24285714285714285,
+          "ms": 1577.4
+        },
+        "muscle5": {
+          "sp_sens": 0.40268678446165046,
+          "sp_prec": 0.32514026182206784,
+          "sp_f1": 0.35978241589309995,
+          "tc": 0.08014571948998178,
+          "frame_pres": 0.25513196480938416,
+          "ms": 2684.3
+        },
+        "aa_mafft_linsi": {
+          "sp_sens": 0.6094897756601152,
+          "sp_prec": 0.5161398789509078,
+          "sp_f1": 0.5589440145653163,
+          "tc": 0.14207650273224043,
+          "frame_pres": 1.0,
+          "ms": 554.6
+        },
+        "aa_muscle5": {
+          "sp_sens": 0.666071074052015,
+          "sp_prec": 0.5661491731353359,
+          "sp_f1": 0.612058743044787,
+          "tc": 0.18579234972677597,
+          "frame_pres": 1.0,
+          "ms": 317.9
+        }
+      }
+    },
+    {
+      "tier": 4,
+      "family": "twilight_3",
+      "n_seqs": 10,
+      "mean_aa_id": 0.2213,
+      "has_exact_truth": true,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.600034141345169,
+          "sp_prec": 0.780417406749556,
+          "sp_f1": 0.6784404555105191,
+          "tc": 0.17938931297709923,
+          "frame_pres": 1.0,
+          "ms": 1121.7
+        },
+        "mafft_auto": {
+          "sp_sens": 0.3073859110048936,
+          "sp_prec": 0.2874015748031496,
+          "sp_f1": 0.2970580148474017,
+          "tc": 0.029262086513994912,
+          "frame_pres": 0.31690140845070425,
+          "ms": 2112.6
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.3073859110048936,
+          "sp_prec": 0.2874015748031496,
+          "sp_f1": 0.2970580148474017,
+          "tc": 0.029262086513994912,
+          "frame_pres": 0.31690140845070425,
+          "ms": 2148.4
+        },
+        "muscle3": {
+          "sp_sens": 0.2595311255263457,
+          "sp_prec": 0.2158031700969955,
+          "sp_f1": 0.2356557906430029,
+          "tc": 0.03816793893129771,
+          "frame_pres": 0.2971698113207547,
+          "ms": 1170.1
+        },
+        "muscle5": {
+          "sp_sens": 0.3680437009218163,
+          "sp_prec": 0.32331917020744816,
+          "sp_f1": 0.3442348119960616,
+          "tc": 0.03435114503816794,
+          "frame_pres": 0.33043478260869563,
+          "ms": 2130.1
+        },
+        "aa_mafft_linsi": {
+          "sp_sens": 0.6509047456469785,
+          "sp_prec": 0.6114496472097498,
+          "sp_f1": 0.6305606085662313,
+          "tc": 0.17557251908396945,
+          "frame_pres": 1.0,
+          "ms": 487.5
+        },
+        "aa_muscle5": {
+          "sp_sens": 0.6213724820757938,
+          "sp_prec": 0.5704435041529541,
+          "sp_f1": 0.594819838222077,
+          "tc": 0.07633587786259542,
+          "frame_pres": 1.0,
+          "ms": 268.9
+        }
+      }
+    },
+    {
+      "tier": 4,
+      "family": "twilight_4",
+      "n_seqs": 8,
+      "mean_aa_id": 0.2335,
+      "has_exact_truth": true,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.6047880690737834,
+          "sp_prec": 0.6672439922061052,
+          "sp_f1": 0.6344827586206897,
+          "tc": 0.20224719101123595,
+          "frame_pres": 1.0,
+          "ms": 1424.8
+        },
+        "mafft_auto": {
+          "sp_sens": 0.5136708529565672,
+          "sp_prec": 0.4040024693898549,
+          "sp_f1": 0.45228359154523984,
+          "tc": 0.16385767790262173,
+          "frame_pres": 0.4166666666666667,
+          "ms": 2855.7
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.5136708529565672,
+          "sp_prec": 0.4040024693898549,
+          "sp_f1": 0.45228359154523984,
+          "tc": 0.16385767790262173,
+          "frame_pres": 0.4166666666666667,
+          "ms": 3023.1
+        },
+        "muscle3": {
+          "sp_sens": 0.24103872318158032,
+          "sp_prec": 0.18538082302042458,
+          "sp_f1": 0.20957743274754023,
+          "tc": 0.05805243445692884,
+          "frame_pres": 0.3384615384615385,
+          "ms": 2232.1
+        },
+        "muscle5": {
+          "sp_sens": 0.451268969126112,
+          "sp_prec": 0.3471719001610306,
+          "sp_f1": 0.3924345847554039,
+          "tc": 0.0898876404494382,
+          "frame_pres": 0.26401869158878505,
+          "ms": 2636.3
+        },
+        "aa_mafft_linsi": {
+          "sp_sens": 0.6485478806907379,
+          "sp_prec": 0.5550890157877058,
+          "sp_f1": 0.5981900452488688,
+          "tc": 0.19662921348314608,
+          "frame_pres": 1.0,
+          "ms": 775.9
+        },
+        "aa_muscle5": {
+          "sp_sens": 0.5992935635792779,
+          "sp_prec": 0.543900267141585,
+          "sp_f1": 0.5702548781626365,
+          "tc": 0.1797752808988764,
+          "frame_pres": 1.0,
+          "ms": 320.0
+        }
+      }
+    },
+    {
+      "tier": 4,
+      "family": "twilight_5",
+      "n_seqs": 10,
+      "mean_aa_id": 0.226,
+      "has_exact_truth": true,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.5516814756495332,
+          "sp_prec": 0.7191027708547134,
+          "sp_f1": 0.6243635437881873,
+          "tc": 0.1415929203539823,
+          "frame_pres": 1.0,
+          "ms": 3541.7
+        },
+        "mafft_auto": {
+          "sp_sens": 0.4903835339106962,
+          "sp_prec": 0.36293007769145397,
+          "sp_f1": 0.4171383923588411,
+          "tc": 0.09380530973451327,
+          "frame_pres": 0.46887966804979253,
+          "ms": 7280.6
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.4903835339106962,
+          "sp_prec": 0.36293007769145397,
+          "sp_f1": 0.4171383923588411,
+          "tc": 0.09380530973451327,
+          "frame_pres": 0.46887966804979253,
+          "ms": 7045.6
+        },
+        "muscle3": {
+          "sp_sens": 0.4151014134143141,
+          "sp_prec": 0.3007469781339128,
+          "sp_f1": 0.34879032258064513,
+          "tc": 0.08849557522123894,
+          "frame_pres": 0.4084507042253521,
+          "ms": 4749.9
+        },
+        "muscle5": {
+          "sp_sens": 0.45364225996325874,
+          "sp_prec": 0.372090162674129,
+          "sp_f1": 0.4088390323016624,
+          "tc": 0.09262536873156342,
+          "frame_pres": 0.30049261083743845,
+          "ms": 7262.0
+        },
+        "aa_mafft_linsi": {
+          "sp_sens": 0.5840737824766618,
+          "sp_prec": 0.43580060422960726,
+          "sp_f1": 0.4991589368962369,
+          "tc": 0.11504424778761062,
+          "frame_pres": 1.0,
+          "ms": 1173.1
+        },
+        "aa_muscle5": {
+          "sp_sens": 0.584748622202227,
+          "sp_prec": 0.4856155426863441,
+          "sp_f1": 0.5305914170536307,
+          "tc": 0.12920353982300886,
+          "frame_pres": 1.0,
+          "ms": 774.7
+        }
+      }
+    },
+    {
+      "tier": 4,
+      "family": "moderate_1",
+      "n_seqs": 8,
+      "mean_aa_id": 0.3865,
+      "has_exact_truth": true,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.9072452229299363,
+          "sp_prec": 0.8640758293838863,
+          "sp_f1": 0.8851344790756384,
+          "tc": 0.5427631578947368,
+          "frame_pres": 1.0,
+          "ms": 671.4
+        },
+        "mafft_auto": {
+          "sp_sens": 0.8103105095541401,
+          "sp_prec": 0.737143891839691,
+          "sp_f1": 0.7719974715549937,
+          "tc": 0.43640350877192985,
+          "frame_pres": 0.6610169491525424,
+          "ms": 1152.2
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.8103105095541401,
+          "sp_prec": 0.737143891839691,
+          "sp_f1": 0.7719974715549937,
+          "tc": 0.43640350877192985,
+          "frame_pres": 0.6610169491525424,
+          "ms": 1189.6
+        },
+        "muscle3": {
+          "sp_sens": 0.8485270700636943,
+          "sp_prec": 0.7813893810716686,
+          "sp_f1": 0.8135754954037978,
+          "tc": 0.45285087719298245,
+          "frame_pres": 0.753731343283582,
+          "ms": 523.0
+        },
+        "muscle5": {
+          "sp_sens": 0.8351910828025477,
+          "sp_prec": 0.7606961566352429,
+          "sp_f1": 0.7962049335863377,
+          "tc": 0.4451754385964912,
+          "frame_pres": 0.554140127388535,
+          "ms": 1476.1
+        },
+        "aa_mafft_linsi": {
+          "sp_sens": 0.9012738853503185,
+          "sp_prec": 0.8386738284867568,
+          "sp_f1": 0.8688477405737312,
+          "tc": 0.5592105263157895,
+          "frame_pres": 1.0,
+          "ms": 372.6
+        },
+        "aa_muscle5": {
+          "sp_sens": 0.9092356687898089,
+          "sp_prec": 0.8403237674760854,
+          "sp_f1": 0.8734225621414915,
+          "tc": 0.5493421052631579,
+          "frame_pres": 1.0,
+          "ms": 218.3
+        }
+      }
+    },
+    {
+      "tier": 4,
+      "family": "moderate_2",
+      "n_seqs": 10,
+      "mean_aa_id": 0.3231,
+      "has_exact_truth": true,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.9125205722243322,
+          "sp_prec": 0.8339696864514636,
+          "sp_f1": 0.8714786603796397,
+          "tc": 0.38392857142857145,
+          "frame_pres": 1.0,
+          "ms": 1173.8
+        },
+        "mafft_auto": {
+          "sp_sens": 0.8860193273410136,
+          "sp_prec": 0.7717698952398456,
+          "sp_f1": 0.8249577619739892,
+          "tc": 0.33035714285714285,
+          "frame_pres": 0.8284023668639053,
+          "ms": 2325.3
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.8860193273410136,
+          "sp_prec": 0.7717698952398456,
+          "sp_f1": 0.8249577619739892,
+          "tc": 0.33035714285714285,
+          "frame_pres": 0.8284023668639053,
+          "ms": 2340.1
+        },
+        "muscle3": {
+          "sp_sens": 0.8753850698400641,
+          "sp_prec": 0.7599648300117233,
+          "sp_f1": 0.813601866922911,
+          "tc": 0.3323412698412698,
+          "frame_pres": 0.693069306930693,
+          "ms": 1876.9
+        },
+        "muscle5": {
+          "sp_sens": 0.8845001476980209,
+          "sp_prec": 0.773717238833518,
+          "sp_f1": 0.8254080768700652,
+          "tc": 0.3333333333333333,
+          "frame_pres": 0.4909090909090909,
+          "ms": 2432.9
+        },
+        "aa_mafft_linsi": {
+          "sp_sens": 0.9063172553487783,
+          "sp_prec": 0.792713985162219,
+          "sp_f1": 0.8457176609568813,
+          "tc": 0.3869047619047619,
+          "frame_pres": 1.0,
+          "ms": 621.7
+        },
+        "aa_muscle5": {
+          "sp_sens": 0.9092290163311811,
+          "sp_prec": 0.7900990099009901,
+          "sp_f1": 0.8454882571075402,
+          "tc": 0.3601190476190476,
+          "frame_pres": 1.0,
+          "ms": 268.9
+        }
+      }
+    },
+    {
+      "tier": 4,
+      "family": "moderate_3",
+      "n_seqs": 8,
+      "mean_aa_id": 0.3508,
+      "has_exact_truth": true,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.8739884393063584,
+          "sp_prec": 0.8130780813078081,
+          "sp_f1": 0.8424336973478939,
+          "tc": 0.5119047619047619,
+          "frame_pres": 1.0,
+          "ms": 571.9
+        },
+        "mafft_auto": {
+          "sp_sens": 0.786897880539499,
+          "sp_prec": 0.6797603195739015,
+          "sp_f1": 0.7294159671369888,
+          "tc": 0.3492063492063492,
+          "frame_pres": 0.7227722772277227,
+          "ms": 1179.0
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.786897880539499,
+          "sp_prec": 0.6797603195739015,
+          "sp_f1": 0.7294159671369888,
+          "tc": 0.3492063492063492,
+          "frame_pres": 0.7227722772277227,
+          "ms": 1135.0
+        },
+        "muscle3": {
+          "sp_sens": 0.7785741811175337,
+          "sp_prec": 0.6698050656411616,
+          "sp_f1": 0.7201054995188365,
+          "tc": 0.3835978835978836,
+          "frame_pres": 0.5367647058823529,
+          "ms": 975.8
+        },
+        "muscle5": {
+          "sp_sens": 0.821888246628131,
+          "sp_prec": 0.7112178204615179,
+          "sp_f1": 0.7625585469627086,
+          "tc": 0.3637566137566138,
+          "frame_pres": 0.4129032258064516,
+          "ms": 1025.5
+        },
+        "aa_mafft_linsi": {
+          "sp_sens": 0.8527167630057804,
+          "sp_prec": 0.7515793764010598,
+          "sp_f1": 0.7989601386481803,
+          "tc": 0.4642857142857143,
+          "frame_pres": 1.0,
+          "ms": 401.6
+        },
+        "aa_muscle5": {
+          "sp_sens": 0.8455491329479768,
+          "sp_prec": 0.7368527100544026,
+          "sp_f1": 0.787467700258398,
+          "tc": 0.43253968253968256,
+          "frame_pres": 1.0,
+          "ms": 169.3
+        }
+      }
+    },
+    {
+      "tier": 4,
+      "family": "moderate_4",
+      "n_seqs": 10,
+      "mean_aa_id": 0.2597,
+      "has_exact_truth": true,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.7599846390168971,
+          "sp_prec": 0.7060292543703175,
+          "sp_f1": 0.7320140558535232,
+          "tc": 0.25,
+          "frame_pres": 1.0,
+          "ms": 1529.3
+        },
+        "mafft_auto": {
+          "sp_sens": 0.7340416453319679,
+          "sp_prec": 0.5947450302506482,
+          "sp_f1": 0.6570921105402876,
+          "tc": 0.21629213483146068,
+          "frame_pres": 0.559748427672956,
+          "ms": 3953.7
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.7340416453319679,
+          "sp_prec": 0.5947450302506482,
+          "sp_f1": 0.6570921105402876,
+          "tc": 0.21629213483146068,
+          "frame_pres": 0.559748427672956,
+          "ms": 3819.4
+        },
+        "muscle3": {
+          "sp_sens": 0.5857654889912954,
+          "sp_prec": 0.47683223341437997,
+          "sp_f1": 0.5257151610309041,
+          "tc": 0.10861423220973783,
+          "frame_pres": 0.4956521739130435,
+          "ms": 2380.1
+        },
+        "muscle5": {
+          "sp_sens": 0.7235876429424817,
+          "sp_prec": 0.6020520467213406,
+          "sp_f1": 0.6572486095769626,
+          "tc": 0.20599250936329588,
+          "frame_pres": 0.4083769633507853,
+          "ms": 3086.1
+        },
+        "aa_mafft_linsi": {
+          "sp_sens": 0.778289810547875,
+          "sp_prec": 0.6388567825995587,
+          "sp_f1": 0.7017138900109643,
+          "tc": 0.27247191011235955,
+          "frame_pres": 1.0,
+          "ms": 597.0
+        },
+        "aa_muscle5": {
+          "sp_sens": 0.7844342037890425,
+          "sp_prec": 0.6390655959954115,
+          "sp_f1": 0.7043273375093386,
+          "tc": 0.22752808988764045,
+          "frame_pres": 1.0,
+          "ms": 371.6
+        }
+      }
+    },
+    {
+      "tier": 4,
+      "family": "repeat_oa_1",
+      "n_seqs": 8,
+      "mean_aa_id": 0.5093,
+      "has_exact_truth": true,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.9216201998947923,
+          "sp_prec": 0.8703427719821163,
+          "sp_f1": 0.8952478283086357,
+          "tc": 0.5333333333333333,
+          "frame_pres": 1.0,
+          "ms": 670.3
+        },
+        "mafft_auto": {
+          "sp_sens": 0.9186977614121222,
+          "sp_prec": 0.8039897698209719,
+          "sp_f1": 0.8575247551760823,
+          "tc": 0.5207729468599034,
+          "frame_pres": 0.7525773195876289,
+          "ms": 2170.0
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.9186977614121222,
+          "sp_prec": 0.8039897698209719,
+          "sp_f1": 0.8575247551760823,
+          "tc": 0.5207729468599034,
+          "frame_pres": 0.7525773195876289,
+          "ms": 2126.6
+        },
+        "muscle3": {
+          "sp_sens": 0.9111578701268338,
+          "sp_prec": 0.7886376283705165,
+          "sp_f1": 0.8454821564160971,
+          "tc": 0.5256038647342995,
+          "frame_pres": 0.7142857142857143,
+          "ms": 1629.7
+        },
+        "muscle5": {
+          "sp_sens": 0.9170027470921737,
+          "sp_prec": 0.7924537832104253,
+          "sp_f1": 0.8501910206735848,
+          "tc": 0.5082125603864734,
+          "frame_pres": 0.4502923976608187,
+          "ms": 1778.2
+        },
+        "aa_mafft_linsi": {
+          "sp_sens": 0.9233736629843942,
+          "sp_prec": 0.7990895295902883,
+          "sp_f1": 0.8567477426177499,
+          "tc": 0.5362318840579711,
+          "frame_pres": 1.0,
+          "ms": 405.5
+        },
+        "aa_muscle5": {
+          "sp_sens": 0.9247764334560757,
+          "sp_prec": 0.8009111617312072,
+          "sp_f1": 0.8583984375,
+          "tc": 0.5304347826086957,
+          "frame_pres": 1.0,
+          "ms": 217.9
+        }
+      }
+    },
+    {
+      "tier": 4,
+      "family": "repeat_oa_2",
+      "n_seqs": 8,
+      "mean_aa_id": 0.4257,
+      "has_exact_truth": true,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.8751969193068441,
+          "sp_prec": 0.8007687379884689,
+          "sp_f1": 0.8363301831563101,
+          "tc": 0.4725274725274725,
+          "frame_pres": 1.0,
+          "ms": 869.5
+        },
+        "mafft_auto": {
+          "sp_sens": 0.7679561234611121,
+          "sp_prec": 0.6860210570207443,
+          "sp_f1": 0.7246799724707502,
+          "tc": 0.35714285714285715,
+          "frame_pres": 0.7681159420289855,
+          "ms": 2769.4
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.7679561234611121,
+          "sp_prec": 0.6860210570207443,
+          "sp_f1": 0.7246799724707502,
+          "tc": 0.35714285714285715,
+          "frame_pres": 0.7681159420289855,
+          "ms": 2804.4
+        },
+        "muscle3": {
+          "sp_sens": 0.8198844740066515,
+          "sp_prec": 0.7281583583791067,
+          "sp_f1": 0.7713038943930621,
+          "tc": 0.434981684981685,
+          "frame_pres": 0.6011904761904762,
+          "ms": 1685.4
+        },
+        "muscle5": {
+          "sp_sens": 0.8225684112258591,
+          "sp_prec": 0.7254296593598848,
+          "sp_f1": 0.7709512481885544,
+          "tc": 0.40384615384615385,
+          "frame_pres": 0.6043956043956044,
+          "ms": 1774.6
+        },
+        "aa_mafft_linsi": {
+          "sp_sens": 0.8681953439523893,
+          "sp_prec": 0.7785277036571967,
+          "sp_f1": 0.8209202250910296,
+          "tc": 0.47527472527472525,
+          "frame_pres": 1.0,
+          "ms": 517.2
+        },
+        "aa_muscle5": {
+          "sp_sens": 0.8506914055662524,
+          "sp_prec": 0.7578356463433651,
+          "sp_f1": 0.8015833745670461,
+          "tc": 0.40934065934065933,
+          "frame_pres": 1.0,
+          "ms": 266.8
+        }
+      }
+    },
+    {
+      "tier": 4,
+      "family": "repeat_oa_3",
+      "n_seqs": 10,
+      "mean_aa_id": 0.5312,
+      "has_exact_truth": true,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.9392028822337312,
+          "sp_prec": 0.8973752151462995,
+          "sp_f1": 0.9178127406755419,
+          "tc": 0.5856697819314641,
+          "frame_pres": 1.0,
+          "ms": 1022.8
+        },
+        "mafft_auto": {
+          "sp_sens": 0.9221646776251595,
+          "sp_prec": 0.8563164314340478,
+          "sp_f1": 0.8880215391843299,
+          "tc": 0.5347871235721703,
+          "frame_pres": 0.7478991596638656,
+          "ms": 1997.1
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.9221646776251595,
+          "sp_prec": 0.8563164314340478,
+          "sp_f1": 0.8880215391843299,
+          "tc": 0.5347871235721703,
+          "frame_pres": 0.7478991596638656,
+          "ms": 1938.4
+        },
+        "muscle3": {
+          "sp_sens": 0.9236283119417549,
+          "sp_prec": 0.857795127391865,
+          "sp_f1": 0.8894952744095271,
+          "tc": 0.553478712357217,
+          "frame_pres": 0.8962962962962963,
+          "ms": 1226.1
+        },
+        "muscle5": {
+          "sp_sens": 0.9147714478721009,
+          "sp_prec": 0.8457374830852503,
+          "sp_f1": 0.8789009681432203,
+          "tc": 0.48701973001038423,
+          "frame_pres": 0.756578947368421,
+          "ms": 2129.1
+        },
+        "aa_mafft_linsi": {
+          "sp_sens": 0.9185994145462734,
+          "sp_prec": 0.8600189733319279,
+          "sp_f1": 0.8883444934400347,
+          "tc": 0.557632398753894,
+          "frame_pres": 1.0,
+          "ms": 391.9
+        },
+        "aa_muscle5": {
+          "sp_sens": 0.924003602792164,
+          "sp_prec": 0.8553413236060449,
+          "sp_f1": 0.8883476754884452,
+          "tc": 0.5327102803738317,
+          "frame_pres": 1.0,
+          "ms": 266.6
+        }
+      }
+    },
+    {
+      "tier": 4,
+      "family": "real_HBB",
+      "n_seqs": 4,
+      "mean_aa_id": null,
+      "has_exact_truth": false,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.9965753424657534,
+          "sp_prec": 0.9965753424657534,
+          "sp_f1": 0.9965753424657534,
+          "tc": 0.9931972789115646,
+          "frame_pres": 1.0,
+          "ms": 68.4
+        },
+        "mafft_auto": {
+          "sp_sens": 0.954337899543379,
+          "sp_prec": 0.9478458049886621,
+          "sp_f1": 0.9510807736063708,
+          "tc": 0.909297052154195,
+          "frame_pres": 0.14285714285714285,
+          "ms": 354.1
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.954337899543379,
+          "sp_prec": 0.9478458049886621,
+          "sp_f1": 0.9510807736063708,
+          "tc": 0.909297052154195,
+          "frame_pres": 0.14285714285714285,
+          "ms": 362.4
+        },
+        "muscle3": {
+          "sp_sens": 0.9512937595129376,
+          "sp_prec": 0.9462528387585163,
+          "sp_f1": 0.9487666034155599,
+          "tc": 0.909297052154195,
+          "frame_pres": 0.14285714285714285,
+          "ms": 66.6
+        },
+        "muscle5": {
+          "sp_sens": 0.9623287671232876,
+          "sp_prec": 0.95578231292517,
+          "sp_f1": 0.9590443686006825,
+          "tc": 0.9251700680272109,
+          "frame_pres": 0.14285714285714285,
+          "ms": 165.3
+        },
+        "aa_mafft_linsi": {
+          "sp_sens": 1.0,
+          "sp_prec": 1.0,
+          "sp_f1": 1.0,
+          "tc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 274.0
+        },
+        "aa_muscle5": {
+          "sp_sens": 0.9965753424657534,
+          "sp_prec": 0.9965753424657534,
+          "sp_f1": 0.9965753424657534,
+          "tc": 0.9931972789115646,
+          "frame_pres": 1.0,
+          "ms": 36.6
+        }
+      }
+    },
+    {
+      "tier": 4,
+      "family": "real_SOD1",
+      "n_seqs": 6,
+      "mean_aa_id": null,
+      "has_exact_truth": false,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 0.9964819700967458,
+          "sp_prec": 0.9951690821256038,
+          "sp_f1": 0.995825093386069,
+          "tc": 0.987012987012987,
+          "frame_pres": 1.0,
+          "ms": 116.5
+        },
+        "mafft_auto": {
+          "sp_sens": 0.9841688654353562,
+          "sp_prec": 0.9755884917175239,
+          "sp_f1": 0.9798598949211909,
+          "tc": 0.948051948051948,
+          "frame_pres": 1.0,
+          "ms": 430.9
+        },
+        "mafft_linsi": {
+          "sp_sens": 0.9841688654353562,
+          "sp_prec": 0.9755884917175239,
+          "sp_f1": 0.9798598949211909,
+          "tc": 0.948051948051948,
+          "frame_pres": 1.0,
+          "ms": 446.5
+        },
+        "muscle3": {
+          "sp_sens": 0.9831427733802404,
+          "sp_prec": 0.9752799185691435,
+          "sp_f1": 0.9791955617198335,
+          "tc": 0.9372294372294372,
+          "frame_pres": 0.7142857142857143,
+          "ms": 118.4
+        },
+        "muscle5": {
+          "sp_sens": 0.9936968630900029,
+          "sp_prec": 0.9850334205172915,
+          "sp_f1": 0.9893461762988909,
+          "tc": 0.9761904761904762,
+          "frame_pres": 1.0,
+          "ms": 319.6
+        },
+        "aa_mafft_linsi": {
+          "sp_sens": 0.9942832014072119,
+          "sp_prec": 0.9921017990346643,
+          "sp_f1": 0.993191302437953,
+          "tc": 0.974025974025974,
+          "frame_pres": 1.0,
+          "ms": 282.8
+        },
+        "aa_muscle5": {
+          "sp_sens": 0.9942832014072119,
+          "sp_prec": 0.9921017990346643,
+          "sp_f1": 0.993191302437953,
+          "tc": 0.974025974025974,
+          "frame_pres": 1.0,
+          "ms": 66.2
+        }
+      }
+    },
+    {
+      "tier": 4,
+      "family": "real_CYCS",
+      "n_seqs": 4,
+      "mean_aa_id": null,
+      "has_exact_truth": false,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 1.0,
+          "sp_prec": 1.0,
+          "sp_f1": 1.0,
+          "tc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 64.8
+        },
+        "mafft_auto": {
+          "sp_sens": 1.0,
+          "sp_prec": 0.9905660377358491,
+          "sp_f1": 0.9952606635071091,
+          "tc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 345.6
+        },
+        "mafft_linsi": {
+          "sp_sens": 1.0,
+          "sp_prec": 0.9905660377358491,
+          "sp_f1": 0.9952606635071091,
+          "tc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 323.5
+        },
+        "muscle3": {
+          "sp_sens": 1.0,
+          "sp_prec": 0.9905660377358491,
+          "sp_f1": 0.9952606635071091,
+          "tc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 34.2
+        },
+        "muscle5": {
+          "sp_sens": 1.0,
+          "sp_prec": 0.9905660377358491,
+          "sp_f1": 0.9952606635071091,
+          "tc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 115.0
+        },
+        "aa_mafft_linsi": {
+          "sp_sens": 1.0,
+          "sp_prec": 1.0,
+          "sp_f1": 1.0,
+          "tc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 276.9
+        },
+        "aa_muscle5": {
+          "sp_sens": 1.0,
+          "sp_prec": 1.0,
+          "sp_f1": 1.0,
+          "tc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 16.5
+        }
+      }
+    },
+    {
+      "tier": 4,
+      "family": "real_LYZ",
+      "n_seqs": 5,
+      "mean_aa_id": null,
+      "has_exact_truth": false,
+      "tools": {
+        "CODEXA": {
+          "sp_sens": 1.0,
+          "sp_prec": 1.0,
+          "sp_f1": 1.0,
+          "tc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 117.2
+        },
+        "mafft_auto": {
+          "sp_sens": 1.0,
+          "sp_prec": 0.9932705248990579,
+          "sp_f1": 0.9966239027683997,
+          "tc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 379.0
+        },
+        "mafft_linsi": {
+          "sp_sens": 1.0,
+          "sp_prec": 0.9932705248990579,
+          "sp_f1": 0.9966239027683997,
+          "tc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 366.5
+        },
+        "muscle3": {
+          "sp_sens": 1.0,
+          "sp_prec": 0.9932705248990579,
+          "sp_f1": 0.9966239027683997,
+          "tc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 65.9
+        },
+        "muscle5": {
+          "sp_sens": 0.999096657633243,
+          "sp_prec": 0.9923732615522656,
+          "sp_f1": 0.9957236101733064,
+          "tc": 0.9954954954954955,
+          "frame_pres": 1.0,
+          "ms": 218.8
+        },
+        "aa_mafft_linsi": {
+          "sp_sens": 1.0,
+          "sp_prec": 1.0,
+          "sp_f1": 1.0,
+          "tc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 306.0
+        },
+        "aa_muscle5": {
+          "sp_sens": 1.0,
+          "sp_prec": 1.0,
+          "sp_f1": 1.0,
+          "tc": 1.0,
+          "frame_pres": 1.0,
+          "ms": 36.6
+        }
+      }
+    }
+  ]
+}

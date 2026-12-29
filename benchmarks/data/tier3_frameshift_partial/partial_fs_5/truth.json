@@ -1,0 +1,123 @@
+{
+  "family": "partial_fs_5",
+  "tier": 3,
+  "table": 1,
+  "mode": "genomic",
+  "n_seqs": 8,
+  "mean_aa_id": 0.4795,
+  "has_exact_msa_truth": true,
+  "truth_genes": [
+    {
+      "seq_id": "taxon_1",
+      "strand": "-",
+      "orig_len": 531,
+      "exons_1based": [
+        [
+          1,
+          531
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 177
+    },
+    {
+      "seq_id": "taxon_2",
+      "strand": "-",
+      "orig_len": 549,
+      "exons_1based": [
+        [
+          1,
+          549
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 183
+    },
+    {
+      "seq_id": "taxon_3",
+      "strand": "+",
+      "orig_len": 600,
+      "exons_1based": [
+        [
+          1,
+          600
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 199
+    },
+    {
+      "seq_id": "taxon_4",
+      "strand": "+",
+      "orig_len": 546,
+      "exons_1based": [
+        [
+          1,
+          546
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 182
+    },
+    {
+      "seq_id": "taxon_5",
+      "strand": "+",
+      "orig_len": 480,
+      "exons_1based": [
+        [
+          1,
+          480
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 160
+    },
+    {
+      "seq_id": "taxon_6",
+      "strand": "+",
+      "orig_len": 588,
+      "exons_1based": [
+        [
+          1,
+          588
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 195
+    },
+    {
+      "seq_id": "taxon_7",
+      "strand": "-",
+      "orig_len": 600,
+      "exons_1based": [
+        [
+          1,
+          600
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 199
+    },
+    {
+      "seq_id": "taxon_8",
+      "strand": "+",
+      "orig_len": 611,
+      "exons_1based": [
+        [
+          1,
+          611
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 1,
+      "aa_len": 203
+    }
+  ]
+}

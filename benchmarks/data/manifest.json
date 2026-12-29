@@ -1,0 +1,5834 @@
+{
+  "tier1": [
+    {
+      "family": "HBB",
+      "tier": 1,
+      "table": 1,
+      "mode": "genomic",
+      "n_seqs": 6,
+      "mean_seq_len": 2225.7,
+      "mean_exons": 3.0,
+      "mean_aa_len": 146.7,
+      "truth_genes": [
+        {
+          "seq_id": "Homo_sapiens_NC_000011_5225072_5227463",
+          "strand": "-",
+          "orig_len": 2392,
+          "exons_1based": [
+            [
+              527,
+              655
+            ],
+            [
+              1506,
+              1728
+            ],
+            [
+              1859,
+              1950
+            ]
+          ],
+          "cds_len": 441,
+          "aa_len": 147,
+          "n_exons": 3,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Bos_taurus_NC_037342_48361946_48364404",
+          "strand": "-",
+          "orig_len": 2459,
+          "exons_1based": [
+            [
+              534,
+              662
+            ],
+            [
+              1563,
+              1785
+            ],
+            [
+              1914,
+              1999
+            ]
+          ],
+          "cds_len": 435,
+          "aa_len": 145,
+          "n_exons": 3,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Sus_scrofa_NC_139391_4631673_4633815",
+          "strand": "-",
+          "orig_len": 2143,
+          "exons_1based": [
+            [
+              445,
+              573
+            ],
+            [
+              1216,
+              1438
+            ],
+            [
+              1556,
+              1647
+            ]
+          ],
+          "cds_len": 441,
+          "aa_len": 147,
+          "n_exons": 3,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Equus_caballus_NC_091690_76380095_76381831",
+          "strand": "-",
+          "orig_len": 1737,
+          "exons_1based": [
+            [
+              271,
+              399
+            ],
+            [
+              1025,
+              1247
+            ],
+            [
+              1376,
+              1467
+            ]
+          ],
+          "cds_len": 441,
+          "aa_len": 147,
+          "n_exons": 3,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Macaca_mulatta_NC_133419_70415124_70417515",
+          "strand": "-",
+          "orig_len": 2392,
+          "exons_1based": [
+            [
+              485,
+              613
+            ],
+            [
+              1473,
+              1695
+            ],
+            [
+              1826,
+              1917
+            ]
+          ],
+          "cds_len": 441,
+          "aa_len": 147,
+          "n_exons": 3,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Pan_troglodytes_NC_072407_9356729_9358959",
+          "strand": "-",
+          "orig_len": 2231,
+          "exons_1based": [
+            [
+              441,
+              569
+            ],
+            [
+              1420,
+              1642
+            ],
+            [
+              1773,
+              1864
+            ]
+          ],
+          "cds_len": 441,
+          "aa_len": 147,
+          "n_exons": 3,
+          "has_stop": true
+        }
+      ]
+    },
+    {
+      "family": "HBA1",
+      "tier": 1,
+      "table": 1,
+      "mode": "genomic",
+      "n_seqs": 5,
+      "mean_seq_len": 1446.4,
+      "mean_exons": 3.0,
+      "mean_aa_len": 142.0,
+      "truth_genes": [
+        {
+          "seq_id": "Homo_sapiens_NC_000016_176426_177776",
+          "strand": "+",
+          "orig_len": 1351,
+          "exons_1based": [
+            [
+              292,
+              386
+            ],
+            [
+              504,
+              708
+            ],
+            [
+              858,
+              986
+            ]
+          ],
+          "cds_len": 426,
+          "aa_len": 142,
+          "n_exons": 3,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Bos_taurus_NC_037352_219145_220723",
+          "strand": "-",
+          "orig_len": 1579,
+          "exons_1based": [
+            [
+              502,
+              630
+            ],
+            [
+              735,
+              939
+            ],
+            [
+              1041,
+              1135
+            ]
+          ],
+          "cds_len": 426,
+          "aa_len": 142,
+          "n_exons": 3,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Macaca_mulatta_NC_133425_1374304_1375742",
+          "strand": "+",
+          "orig_len": 1439,
+          "exons_1based": [
+            [
+              338,
+              432
+            ],
+            [
+              550,
+              754
+            ],
+            [
+              898,
+              1026
+            ]
+          ],
+          "cds_len": 426,
+          "aa_len": 142,
+          "n_exons": 3,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Pan_troglodytes_NC_072416_2508215_2509728",
+          "strand": "+",
+          "orig_len": 1514,
+          "exons_1based": [
+            [
+              378,
+              472
+            ],
+            [
+              590,
+              794
+            ],
+            [
+              937,
+              1065
+            ]
+          ],
+          "cds_len": 426,
+          "aa_len": 142,
+          "n_exons": 3,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Gallus_gallus_NC_052545_12118337_12119685",
+          "strand": "-",
+          "orig_len": 1349,
+          "exons_1based": [
+            [
+              364,
+              492
+            ],
+            [
+              604,
+              808
+            ],
+            [
+              950,
+              1044
+            ]
+          ],
+          "cds_len": 426,
+          "aa_len": 142,
+          "n_exons": 3,
+          "has_stop": true
+        }
+      ]
+    },
+    {
+      "family": "MB",
+      "tier": 1,
+      "table": 1,
+      "mode": "genomic",
+      "n_seqs": 6,
+      "mean_seq_len": 9022.8,
+      "mean_exons": 3.0,
+      "mean_aa_len": 152.8,
+      "truth_genes": [
+        {
+          "seq_id": "Rattus_norvegicus_NC_086025_110640098_110648155",
+          "strand": "-",
+          "orig_len": 8058,
+          "exons_1based": [
+            [
+              869,
+              1015
+            ],
+            [
+              2469,
+              2691
+            ],
+            [
+              7524,
+              7618
+            ]
+          ],
+          "cds_len": 462,
+          "aa_len": 154,
+          "n_exons": 3,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Bos_taurus_NC_037332_73813700_73825416",
+          "strand": "+",
+          "orig_len": 11717,
+          "exons_1based": [
+            [
+              535,
+              629
+            ],
+            [
+              5974,
+              6196
+            ],
+            [
+              10561,
+              10707
+            ]
+          ],
+          "cds_len": 462,
+          "aa_len": 154,
+          "n_exons": 3,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Canis_lupus_NC_144002_31021282_31031430",
+          "strand": "+",
+          "orig_len": 10149,
+          "exons_1based": [
+            [
+              387,
+              481
+            ],
+            [
+              5364,
+              5586
+            ],
+            [
+              9151,
+              9297
+            ]
+          ],
+          "cds_len": 462,
+          "aa_len": 154,
+          "n_exons": 3,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Sus_scrofa_NC_139387_11941291_11953060",
+          "strand": "+",
+          "orig_len": 11770,
+          "exons_1based": [
+            [
+              400,
+              494
+            ],
+            [
+              6236,
+              6458
+            ],
+            [
+              10698,
+              10844
+            ]
+          ],
+          "cds_len": 462,
+          "aa_len": 154,
+          "n_exons": 3,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Gallus_gallus_NC_052532_52046272_52050520",
+          "strand": "-",
+          "orig_len": 4249,
+          "exons_1based": [
+            [
+              523,
+              669
+            ],
+            [
+              1580,
+              1802
+            ],
+            [
+              3818,
+              3912
+            ]
+          ],
+          "cds_len": 462,
+          "aa_len": 154,
+          "n_exons": 3,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Danio_rerio_NC_141021_57851489_57859682",
+          "strand": "+",
+          "orig_len": 8194,
+          "exons_1based": [
+            [
+              3497,
+              3579
+            ],
+            [
+              4216,
+              4435
+            ],
+            [
+              6795,
+              6935
+            ]
+          ],
+          "cds_len": 441,
+          "aa_len": 147,
+          "n_exons": 3,
+          "has_stop": true
+        }
+      ]
+    },
+    {
+      "family": "CYCS",
+      "tier": 1,
+      "table": 1,
+      "mode": "genomic",
+      "n_seqs": 7,
+      "mean_seq_len": 4047.0,
+      "mean_exons": 2.0,
+      "mean_aa_len": 105.0,
+      "truth_genes": [
+        {
+          "seq_id": "Homo_sapiens_NC_000007_25118179_25125737",
+          "strand": "-",
+          "orig_len": 7559,
+          "exons_1based": [
+            [
+              5523,
+              5671
+            ],
+            [
+              5773,
+              5941
+            ]
+          ],
+          "cds_len": 315,
+          "aa_len": 105,
+          "n_exons": 2,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Mus_musculus_NC_000072_50539173_50543919",
+          "strand": "+",
+          "orig_len": 4747,
+          "exons_1based": [
+            [
+              1280,
+              1448
+            ],
+            [
+              1555,
+              1703
+            ]
+          ],
+          "cds_len": 315,
+          "aa_len": 105,
+          "n_exons": 2,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Rattus_norvegicus_NC_086022_80982382_80985052",
+          "strand": "-",
+          "orig_len": 2671,
+          "exons_1based": [
+            [
+              1094,
+              1242
+            ],
+            [
+              1348,
+              1516
+            ]
+          ],
+          "cds_len": 315,
+          "aa_len": 105,
+          "n_exons": 2,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Bos_taurus_NC_037331_70734977_70738773",
+          "strand": "+",
+          "orig_len": 3797,
+          "exons_1based": [
+            [
+              2310,
+              2478
+            ],
+            [
+              2590,
+              2738
+            ]
+          ],
+          "cds_len": 315,
+          "aa_len": 105,
+          "n_exons": 2,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Canis_lupus_NC_144006_40024377_40027512",
+          "strand": "+",
+          "orig_len": 3136,
+          "exons_1based": [
+            [
+              1518,
+              1686
+            ],
+            [
+              1811,
+              1959
+            ]
+          ],
+          "cds_len": 315,
+          "aa_len": 105,
+          "n_exons": 2,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Sus_scrofa_NC_139400_56118664_56121882",
+          "strand": "+",
+          "orig_len": 3219,
+          "exons_1based": [
+            [
+              1433,
+              1601
+            ],
+            [
+              1719,
+              1867
+            ]
+          ],
+          "cds_len": 315,
+          "aa_len": 105,
+          "n_exons": 2,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Gallus_gallus_NC_052533_31665087_31668286",
+          "strand": "-",
+          "orig_len": 3200,
+          "exons_1based": [
+            [
+              1403,
+              1551
+            ],
+            [
+              1725,
+              1893
+            ]
+          ],
+          "cds_len": 315,
+          "aa_len": 105,
+          "n_exons": 2,
+          "has_stop": true
+        }
+      ]
+    },
+    {
+      "family": "INS",
+      "tier": 1,
+      "table": 1,
+      "mode": "genomic",
+      "n_seqs": 5,
+      "mean_seq_len": 2549.0,
+      "mean_exons": 2.0,
+      "mean_aa_len": 108.0,
+      "truth_genes": [
+        {
+          "seq_id": "Homo_sapiens_NC_000011_2159425_2161563",
+          "strand": "-",
+          "orig_len": 2139,
+          "exons_1based": [
+            [
+              428,
+              573
+            ],
+            [
+              1361,
+              1547
+            ]
+          ],
+          "cds_len": 330,
+          "aa_len": 110,
+          "n_exons": 2,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Bos_taurus_NC_037356_49392950_49394961",
+          "strand": "-",
+          "orig_len": 2012,
+          "exons_1based": [
+            [
+              466,
+              596
+            ],
+            [
+              1073,
+              1259
+            ]
+          ],
+          "cds_len": 315,
+          "aa_len": 105,
+          "n_exons": 2,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Canis_lupus_NC_144010_48418026_48419550",
+          "strand": "-",
+          "orig_len": 1525,
+          "exons_1based": [
+            [
+              420,
+              565
+            ],
+            [
+              838,
+              1024
+            ]
+          ],
+          "cds_len": 330,
+          "aa_len": 110,
+          "n_exons": 2,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Sus_scrofa_NC_139384_1524133_1526020",
+          "strand": "-",
+          "orig_len": 1888,
+          "exons_1based": [
+            [
+              503,
+              642
+            ],
+            [
+              1034,
+              1220
+            ]
+          ],
+          "cds_len": 324,
+          "aa_len": 108,
+          "n_exons": 2,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Gallus_gallus_NC_052536_13352314_13357494",
+          "strand": "-",
+          "orig_len": 5181,
+          "exons_1based": [
+            [
+              353,
+              489
+            ],
+            [
+              3915,
+              4101
+            ]
+          ],
+          "cds_len": 321,
+          "aa_len": 107,
+          "n_exons": 2,
+          "has_stop": true
+        }
+      ]
+    },
+    {
+      "family": "SOD1",
+      "tier": 1,
+      "table": 1,
+      "mode": "genomic",
+      "n_seqs": 8,
+      "mean_seq_len": 7653.2,
+      "mean_exons": 5.0,
+      "mean_aa_len": 153.5,
+      "truth_genes": [
+        {
+          "seq_id": "Homo_sapiens_NC_000021_31659349_31669275",
+          "strand": "+",
+          "orig_len": 9927,
+          "exons_1based": [
+            [
+              422,
+              493
+            ],
+            [
+              4442,
+              4538
+            ],
+            [
+              7101,
+              7170
+            ],
+            [
+              7910,
+              8027
+            ],
+            [
+              9123,
+              9230
+            ]
+          ],
+          "cds_len": 462,
+          "aa_len": 154,
+          "n_exons": 5,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Mus_musculus_NC_000082_90017182_90023689",
+          "strand": "-",
+          "orig_len": 6508,
+          "exons_1based": [
+            [
+              545,
+              652
+            ],
+            [
+              1540,
+              1657
+            ],
+            [
+              2377,
+              2446
+            ],
+            [
+              3926,
+              4022
+            ],
+            [
+              5873,
+              5944
+            ]
+          ],
+          "cds_len": 462,
+          "aa_len": 154,
+          "n_exons": 5,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Rattus_norvegicus_NC_086029_42942522_42948700",
+          "strand": "+",
+          "orig_len": 6179,
+          "exons_1based": [
+            [
+              395,
+              466
+            ],
+            [
+              2262,
+              2358
+            ],
+            [
+              3855,
+              3924
+            ],
+            [
+              4613,
+              4730
+            ],
+            [
+              5679,
+              5786
+            ]
+          ],
+          "cds_len": 462,
+          "aa_len": 154,
+          "n_exons": 5,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Bos_taurus_NC_037328_3824268_3833624",
+          "strand": "-",
+          "orig_len": 9357,
+          "exons_1based": [
+            [
+              664,
+              771
+            ],
+            [
+              2373,
+              2490
+            ],
+            [
+              3318,
+              3387
+            ],
+            [
+              5174,
+              5264
+            ],
+            [
+              8863,
+              8934
+            ]
+          ],
+          "cds_len": 456,
+          "aa_len": 152,
+          "n_exons": 5,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Canis_lupus_NC_144023_30001733_30010372",
+          "strand": "-",
+          "orig_len": 8640,
+          "exons_1based": [
+            [
+              280,
+              387
+            ],
+            [
+              1443,
+              1560
+            ],
+            [
+              2382,
+              2451
+            ],
+            [
+              4095,
+              4188
+            ],
+            [
+              8290,
+              8361
+            ]
+          ],
+          "cds_len": 459,
+          "aa_len": 153,
+          "n_exons": 5,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Sus_scrofa_NC_139395_210672349_210681909",
+          "strand": "+",
+          "orig_len": 9561,
+          "exons_1based": [
+            [
+              502,
+              573
+            ],
+            [
+              5456,
+              5549
+            ],
+            [
+              6880,
+              6949
+            ],
+            [
+              7704,
+              7821
+            ],
+            [
+              8926,
+              9033
+            ]
+          ],
+          "cds_len": 459,
+          "aa_len": 153,
+          "n_exons": 5,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Gallus_gallus_NC_052532_104746714_104752424",
+          "strand": "+",
+          "orig_len": 5711,
+          "exons_1based": [
+            [
+              537,
+              611
+            ],
+            [
+              1090,
+              1183
+            ],
+            [
+              1656,
+              1725
+            ],
+            [
+              3890,
+              4004
+            ],
+            [
+              4665,
+              4775
+            ]
+          ],
+          "cds_len": 462,
+          "aa_len": 154,
+          "n_exons": 5,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Danio_rerio_NC_141030_29381915_29387257",
+          "strand": "+",
+          "orig_len": 5343,
+          "exons_1based": [
+            [
+              475,
+              546
+            ],
+            [
+              2110,
+              2206
+            ],
+            [
+              2743,
+              2812
+            ],
+            [
+              4408,
+              4525
+            ],
+            [
+              4615,
+              4722
+            ]
+          ],
+          "cds_len": 462,
+          "aa_len": 154,
+          "n_exons": 5,
+          "has_stop": true
+        }
+      ]
+    },
+    {
+      "family": "LYZ",
+      "tier": 1,
+      "table": 1,
+      "mode": "genomic",
+      "n_seqs": 5,
+      "mean_seq_len": 6323.0,
+      "mean_exons": 4.0,
+      "mean_aa_len": 147.8,
+      "truth_genes": [
+        {
+          "seq_id": "Homo_sapiens_NC_000012_69348046_69354569",
+          "strand": "+",
+          "orig_len": 6524,
+          "exons_1based": [
+            [
+              364,
+              499
+            ],
+            [
+              2063,
+              2227
+            ],
+            [
+              4175,
+              4253
+            ],
+            [
+              5108,
+              5174
+            ]
+          ],
+          "cds_len": 444,
+          "aa_len": 148,
+          "n_exons": 4,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Bos_taurus_NC_037332_44506645_44516137",
+          "strand": "+",
+          "orig_len": 9493,
+          "exons_1based": [
+            [
+              372,
+              507
+            ],
+            [
+              2095,
+              2259
+            ],
+            [
+              6601,
+              6679
+            ],
+            [
+              7963,
+              8029
+            ]
+          ],
+          "cds_len": 444,
+          "aa_len": 148,
+          "n_exons": 4,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Canis_lupus_NC_144002_13188004_13192731",
+          "strand": "+",
+          "orig_len": 4728,
+          "exons_1based": [
+            [
+              294,
+              429
+            ],
+            [
+              1493,
+              1657
+            ],
+            [
+              3423,
+              3501
+            ],
+            [
+              4369,
+              4435
+            ]
+          ],
+          "cds_len": 444,
+          "aa_len": 148,
+          "n_exons": 4,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Sus_scrofa_NC_139387_37560122_37566504",
+          "strand": "+",
+          "orig_len": 6383,
+          "exons_1based": [
+            [
+              537,
+              672
+            ],
+            [
+              1890,
+              2054
+            ],
+            [
+              4023,
+              4101
+            ],
+            [
+              5086,
+              5152
+            ]
+          ],
+          "cds_len": 444,
+          "aa_len": 148,
+          "n_exons": 4,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Gallus_gallus_NC_052532_35549624_35554110",
+          "strand": "-",
+          "orig_len": 4487,
+          "exons_1based": [
+            [
+              499,
+              565
+            ],
+            [
+              647,
+              725
+            ],
+            [
+              2522,
+              2683
+            ],
+            [
+              3936,
+              4071
+            ]
+          ],
+          "cds_len": 441,
+          "aa_len": 147,
+          "n_exons": 4,
+          "has_stop": true
+        }
+      ]
+    },
+    {
+      "family": "TPI1",
+      "tier": 1,
+      "table": 1,
+      "mode": "genomic",
+      "n_seqs": 7,
+      "mean_seq_len": 4021.9,
+      "mean_exons": 7.0,
+      "mean_aa_len": 254.0,
+      "truth_genes": [
+        {
+          "seq_id": "Homo_sapiens_NC_000012_6867135_6871233",
+          "strand": "+",
+          "orig_len": 4099,
+          "exons_1based": [
+            [
+              322,
+              547
+            ],
+            [
+              1730,
+              1853
+            ],
+            [
+              1965,
+              2049
+            ],
+            [
+              2124,
+              2256
+            ],
+            [
+              2554,
+              2639
+            ],
+            [
+              2915,
+              3002
+            ],
+            [
+              3131,
+              3249
+            ]
+          ],
+          "cds_len": 858,
+          "aa_len": 286,
+          "n_exons": 7,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Mus_musculus_NC_000072_124787253_124791417",
+          "strand": "+",
+          "orig_len": 4165,
+          "exons_1based": [
+            [
+              333,
+              447
+            ],
+            [
+              1542,
+              1665
+            ],
+            [
+              1750,
+              1834
+            ],
+            [
+              1919,
+              2051
+            ],
+            [
+              2488,
+              2573
+            ],
+            [
+              2851,
+              2938
+            ],
+            [
+              3068,
+              3186
+            ]
+          ],
+          "cds_len": 747,
+          "aa_len": 249,
+          "n_exons": 7,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Rattus_norvegicus_NC_086022_159301226_159305420",
+          "strand": "-",
+          "orig_len": 4195,
+          "exons_1based": [
+            [
+              1007,
+              1125
+            ],
+            [
+              1250,
+              1337
+            ],
+            [
+              1611,
+              1696
+            ],
+            [
+              2113,
+              2245
+            ],
+            [
+              2322,
+              2406
+            ],
+            [
+              2496,
+              2619
+            ],
+            [
+              3725,
+              3839
+            ]
+          ],
+          "cds_len": 747,
+          "aa_len": 249,
+          "n_exons": 7,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Bos_taurus_NC_037332_103579833_103583732",
+          "strand": "-",
+          "orig_len": 3900,
+          "exons_1based": [
+            [
+              742,
+              860
+            ],
+            [
+              992,
+              1079
+            ],
+            [
+              1463,
+              1548
+            ],
+            [
+              1823,
+              1955
+            ],
+            [
+              2034,
+              2118
+            ],
+            [
+              2234,
+              2357
+            ],
+            [
+              3479,
+              3593
+            ]
+          ],
+          "cds_len": 747,
+          "aa_len": 249,
+          "n_exons": 7,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Canis_lupus_NC_144019_11361938_11366137",
+          "strand": "-",
+          "orig_len": 4200,
+          "exons_1based": [
+            [
+              999,
+              1117
+            ],
+            [
+              1207,
+              1294
+            ],
+            [
+              1587,
+              1672
+            ],
+            [
+              1968,
+              2100
+            ],
+            [
+              2175,
+              2259
+            ],
+            [
+              2373,
+              2496
+            ],
+            [
+              3628,
+              3742
+            ]
+          ],
+          "cds_len": 747,
+          "aa_len": 249,
+          "n_exons": 7,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Sus_scrofa_NC_139387_70820738_70824689",
+          "strand": "-",
+          "orig_len": 3952,
+          "exons_1based": [
+            [
+              656,
+              771
+            ],
+            [
+              877,
+              964
+            ],
+            [
+              1483,
+              1568
+            ],
+            [
+              1858,
+              1990
+            ],
+            [
+              2065,
+              2149
+            ],
+            [
+              2264,
+              2387
+            ],
+            [
+              3515,
+              3629
+            ]
+          ],
+          "cds_len": 744,
+          "aa_len": 248,
+          "n_exons": 7,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Gallus_gallus_NC_052532_77223303_77226944",
+          "strand": "+",
+          "orig_len": 3642,
+          "exons_1based": [
+            [
+              446,
+              557
+            ],
+            [
+              1392,
+              1515
+            ],
+            [
+              1610,
+              1694
+            ],
+            [
+              1830,
+              1962
+            ],
+            [
+              2193,
+              2278
+            ],
+            [
+              2415,
+              2502
+            ],
+            [
+              2757,
+              2875
+            ]
+          ],
+          "cds_len": 744,
+          "aa_len": 248,
+          "n_exons": 7,
+          "has_stop": true
+        }
+      ]
+    },
+    {
+      "family": "LDHA",
+      "tier": 1,
+      "table": 1,
+      "mode": "genomic",
+      "n_seqs": 6,
+      "mean_seq_len": 11704.0,
+      "mean_exons": 7.67,
+      "mean_aa_len": 356.0,
+      "truth_genes": [
+        {
+          "seq_id": "Homo_sapiens_NC_000011_18394302_18408686",
+          "strand": "+",
+          "orig_len": 14385,
+          "exons_1based": [
+            [
+              2247,
+              2309
+            ],
+            [
+              2518,
+              2667
+            ],
+            [
+              5130,
+              5247
+            ],
+            [
+              6536,
+              6709
+            ],
+            [
+              8539,
+              8712
+            ],
+            [
+              9393,
+              9510
+            ],
+            [
+              11148,
+              11271
+            ],
+            [
+              12816,
+              12980
+            ]
+          ],
+          "cds_len": 1083,
+          "aa_len": 361,
+          "n_exons": 8,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Mus_musculus_NC_000073_46491264_46505485",
+          "strand": "-",
+          "orig_len": 14222,
+          "exons_1based": [
+            [
+              921,
+              1085
+            ],
+            [
+              1956,
+              2079
+            ],
+            [
+              4068,
+              4185
+            ],
+            [
+              5004,
+              5177
+            ],
+            [
+              5711,
+              5884
+            ],
+            [
+              6972,
+              7089
+            ],
+            [
+              8317,
+              8466
+            ],
+            [
+              8674,
+              8736
+            ]
+          ],
+          "cds_len": 1083,
+          "aa_len": 361,
+          "n_exons": 8,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Rattus_norvegicus_NC_086019_106507669_106517935",
+          "strand": "+",
+          "orig_len": 10267,
+          "exons_1based": [
+            [
+              1902,
+              1964
+            ],
+            [
+              2177,
+              2326
+            ],
+            [
+              3943,
+              4060
+            ],
+            [
+              4937,
+              5110
+            ],
+            [
+              5452,
+              5625
+            ],
+            [
+              6435,
+              6552
+            ],
+            [
+              8599,
+              8722
+            ],
+            [
+              9181,
+              9345
+            ]
+          ],
+          "cds_len": 1083,
+          "aa_len": 361,
+          "n_exons": 8,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Bos_taurus_NC_037356_26290512_26303323",
+          "strand": "-",
+          "orig_len": 12812,
+          "exons_1based": [
+            [
+              992,
+              1156
+            ],
+            [
+              1736,
+              1859
+            ],
+            [
+              3107,
+              3224
+            ],
+            [
+              3868,
+              4041
+            ],
+            [
+              4704,
+              4877
+            ],
+            [
+              5819,
+              5936
+            ],
+            [
+              7419,
+              7568
+            ],
+            [
+              12212,
+              12358
+            ]
+          ],
+          "cds_len": 1167,
+          "aa_len": 389,
+          "n_exons": 8,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Sus_scrofa_NC_139384_43954981_43966720",
+          "strand": "+",
+          "orig_len": 11740,
+          "exons_1based": [
+            [
+              2625,
+              2750
+            ],
+            [
+              5302,
+              5419
+            ],
+            [
+              6381,
+              6554
+            ],
+            [
+              7335,
+              7508
+            ],
+            [
+              8183,
+              8300
+            ],
+            [
+              9765,
+              9888
+            ],
+            [
+              10718,
+              10882
+            ]
+          ],
+          "cds_len": 996,
+          "aa_len": 332,
+          "n_exons": 7,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Gallus_gallus_NC_052536_12163005_12169802",
+          "strand": "+",
+          "orig_len": 6798,
+          "exons_1based": [
+            [
+              1330,
+              1455
+            ],
+            [
+              2224,
+              2341
+            ],
+            [
+              3064,
+              3237
+            ],
+            [
+              3685,
+              3858
+            ],
+            [
+              4716,
+              4833
+            ],
+            [
+              5236,
+              5359
+            ],
+            [
+              5541,
+              5705
+            ]
+          ],
+          "cds_len": 996,
+          "aa_len": 332,
+          "n_exons": 7,
+          "has_stop": true
+        }
+      ]
+    },
+    {
+      "family": "ACTB",
+      "tier": 1,
+      "table": 1,
+      "mode": "genomic",
+      "n_seqs": 7,
+      "mean_seq_len": 4347.3,
+      "mean_exons": 5.0,
+      "mean_aa_len": 375.0,
+      "truth_genes": [
+        {
+          "seq_id": "Homo_sapiens_NC_000007_5526675_5531074",
+          "strand": "-",
+          "orig_len": 4400,
+          "exons_1based": [
+            [
+              1074,
+              1217
+            ],
+            [
+              1330,
+              1511
+            ],
+            [
+              1607,
+              2045
+            ],
+            [
+              2487,
+              2726
+            ],
+            [
+              2861,
+              2983
+            ]
+          ],
+          "cds_len": 1125,
+          "aa_len": 375,
+          "n_exons": 5,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Mus_musculus_NC_000071_142888510_142892869",
+          "strand": "+",
+          "orig_len": 4360,
+          "exons_1based": [
+            [
+              1429,
+              1551
+            ],
+            [
+              1639,
+              1878
+            ],
+            [
+              2333,
+              2771
+            ],
+            [
+              2867,
+              3048
+            ],
+            [
+              3174,
+              3317
+            ]
+          ],
+          "cds_len": 1125,
+          "aa_len": 375,
+          "n_exons": 5,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Rattus_norvegicus_NC_086030_16776307_16779991",
+          "strand": "+",
+          "orig_len": 3685,
+          "exons_1based": [
+            [
+              1376,
+              1498
+            ],
+            [
+              1586,
+              1825
+            ],
+            [
+              2292,
+              2730
+            ],
+            [
+              2821,
+              3002
+            ],
+            [
+              3127,
+              3270
+            ]
+          ],
+          "cds_len": 1125,
+          "aa_len": 375,
+          "n_exons": 5,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Bos_taurus_NC_037352_38798794_38803079",
+          "strand": "+",
+          "orig_len": 4286,
+          "exons_1based": [
+            [
+              1286,
+              1408
+            ],
+            [
+              1572,
+              1811
+            ],
+            [
+              2252,
+              2690
+            ],
+            [
+              2780,
+              2961
+            ],
+            [
+              3093,
+              3236
+            ]
+          ],
+          "cds_len": 1125,
+          "aa_len": 375,
+          "n_exons": 5,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Canis_lupus_NC_143998_13085986_13090343",
+          "strand": "-",
+          "orig_len": 4358,
+          "exons_1based": [
+            [
+              1146,
+              1289
+            ],
+            [
+              1394,
+              1575
+            ],
+            [
+              1666,
+              2104
+            ],
+            [
+              2558,
+              2797
+            ],
+            [
+              2923,
+              3045
+            ]
+          ],
+          "cds_len": 1125,
+          "aa_len": 375,
+          "n_exons": 5,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Sus_scrofa_NC_139385_4022461_4026688",
+          "strand": "-",
+          "orig_len": 4228,
+          "exons_1based": [
+            [
+              1070,
+              1213
+            ],
+            [
+              1344,
+              1525
+            ],
+            [
+              1624,
+              2062
+            ],
+            [
+              2510,
+              2749
+            ],
+            [
+              2882,
+              3004
+            ]
+          ],
+          "cds_len": 1125,
+          "aa_len": 375,
+          "n_exons": 5,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Gallus_gallus_NC_052545_4180239_4185352",
+          "strand": "-",
+          "orig_len": 5114,
+          "exons_1based": [
+            [
+              1032,
+              1175
+            ],
+            [
+              1531,
+              1712
+            ],
+            [
+              2019,
+              2457
+            ],
+            [
+              2982,
+              3221
+            ],
+            [
+              3543,
+              3665
+            ]
+          ],
+          "cds_len": 1125,
+          "aa_len": 375,
+          "n_exons": 5,
+          "has_stop": true
+        }
+      ]
+    }
+  ],
+  "tier2": [
+    {
+      "family": "bact_recA",
+      "tier": 2,
+      "table": 11,
+      "mode": "transcript",
+      "n_seqs": 4,
+      "mean_seq_len": 1977.5,
+      "mean_exons": 1.0,
+      "mean_aa_len": 349.8,
+      "truth_genes": [
+        {
+          "seq_id": "Escherichia_coli_NC_000913_2822211_2824266",
+          "strand": "-",
+          "orig_len": 2056,
+          "exons_1based": [
+            [
+              498,
+              1559
+            ]
+          ],
+          "cds_len": 1059,
+          "aa_len": 353,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Pseudomonas_aeruginosa_NC_002516_4051038_4053130",
+          "strand": "-",
+          "orig_len": 2093,
+          "exons_1based": [
+            [
+              527,
+              1567
+            ]
+          ],
+          "cds_len": 1038,
+          "aa_len": 346,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Staphylococcus_aureus_NC_007795_1215861_1217628",
+          "strand": "-",
+          "orig_len": 1768,
+          "exons_1based": [
+            [
+              363,
+              1406
+            ]
+          ],
+          "cds_len": 1041,
+          "aa_len": 347,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Salmonella_enterica_NC_003197_2974449_2976441",
+          "strand": "-",
+          "orig_len": 1993,
+          "exons_1based": [
+            [
+              410,
+              1471
+            ]
+          ],
+          "cds_len": 1059,
+          "aa_len": 353,
+          "n_exons": 1,
+          "has_stop": true
+        }
+      ]
+    },
+    {
+      "family": "bact_dnaK",
+      "tier": 2,
+      "table": 11,
+      "mode": "transcript",
+      "n_seqs": 5,
+      "mean_seq_len": 2895.0,
+      "mean_exons": 1.0,
+      "mean_aa_len": 626.8,
+      "truth_genes": [
+        {
+          "seq_id": "Escherichia_coli_NC_000913_11540_14702",
+          "strand": "+",
+          "orig_len": 3163,
+          "exons_1based": [
+            [
+              624,
+              2540
+            ]
+          ],
+          "cds_len": 1914,
+          "aa_len": 638,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Bacillus_subtilis_NC_000964_2625520_2628539",
+          "strand": "-",
+          "orig_len": 3020,
+          "exons_1based": [
+            [
+              593,
+              2428
+            ]
+          ],
+          "cds_len": 1833,
+          "aa_len": 611,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Pseudomonas_aeruginosa_NC_002516_5346833_5349476",
+          "strand": "+",
+          "orig_len": 2644,
+          "exons_1based": [
+            [
+              366,
+              2279
+            ]
+          ],
+          "cds_len": 1911,
+          "aa_len": 637,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Staphylococcus_aureus_NC_007795_1592101_1594957",
+          "strand": "-",
+          "orig_len": 2857,
+          "exons_1based": [
+            [
+              513,
+              2345
+            ]
+          ],
+          "cds_len": 1830,
+          "aa_len": 610,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Salmonella_enterica_NC_003197_11149_13939",
+          "strand": "+",
+          "orig_len": 2791,
+          "exons_1based": [
+            [
+              445,
+              2361
+            ]
+          ],
+          "cds_len": 1914,
+          "aa_len": 638,
+          "n_exons": 1,
+          "has_stop": true
+        }
+      ]
+    },
+    {
+      "family": "bact_atpD",
+      "tier": 2,
+      "table": 11,
+      "mode": "transcript",
+      "n_seqs": 4,
+      "mean_seq_len": 2386.0,
+      "mean_exons": 1.0,
+      "mean_aa_len": 462.8,
+      "truth_genes": [
+        {
+          "seq_id": "Escherichia_coli_NC_000913_3915441_3917927",
+          "strand": "-",
+          "orig_len": 2487,
+          "exons_1based": [
+            [
+              553,
+              1935
+            ]
+          ],
+          "cds_len": 1380,
+          "aa_len": 460,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Bacillus_subtilis_NC_000964_3781075_3783328",
+          "strand": "-",
+          "orig_len": 2254,
+          "exons_1based": [
+            [
+              417,
+              1838
+            ]
+          ],
+          "cds_len": 1419,
+          "aa_len": 473,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Pseudomonas_aeruginosa_NC_002516_6247688_6250244",
+          "strand": "+",
+          "orig_len": 2557,
+          "exons_1based": [
+            [
+              591,
+              1967
+            ]
+          ],
+          "cds_len": 1374,
+          "aa_len": 458,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Salmonella_enterica_NC_003197_4073698_4075943",
+          "strand": "-",
+          "orig_len": 2246,
+          "exons_1based": [
+            [
+              427,
+              1809
+            ]
+          ],
+          "cds_len": 1380,
+          "aa_len": 460,
+          "n_exons": 1,
+          "has_stop": true
+        }
+      ]
+    },
+    {
+      "family": "bact_gyrB",
+      "tier": 2,
+      "table": 11,
+      "mode": "transcript",
+      "n_seqs": 5,
+      "mean_seq_len": 3225.0,
+      "mean_exons": 1.0,
+      "mean_aa_len": 747.0,
+      "truth_genes": [
+        {
+          "seq_id": "Escherichia_coli_NC_000913_3877166_3880658",
+          "strand": "-",
+          "orig_len": 3493,
+          "exons_1based": [
+            [
+              540,
+              2954
+            ]
+          ],
+          "cds_len": 2412,
+          "aa_len": 804,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Pseudomonas_aeruginosa_NC_002516_3737_7233",
+          "strand": "+",
+          "orig_len": 3497,
+          "exons_1based": [
+            [
+              539,
+              2959
+            ]
+          ],
+          "cds_len": 2418,
+          "aa_len": 806,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Salmonella_enterica_NC_003197_4038472_4041689",
+          "strand": "+",
+          "orig_len": 3218,
+          "exons_1based": [
+            [
+              408,
+              2822
+            ]
+          ],
+          "cds_len": 2412,
+          "aa_len": 804,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Mycobacterium_tuberculosis_NC_000962_4703_7804",
+          "strand": "+",
+          "orig_len": 3102,
+          "exons_1based": [
+            [
+              538,
+              2565
+            ]
+          ],
+          "cds_len": 2025,
+          "aa_len": 675,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Listeria_monocytogenes_NC_003210_5593_8407",
+          "strand": "+",
+          "orig_len": 2815,
+          "exons_1based": [
+            [
+              438,
+              2378
+            ]
+          ],
+          "cds_len": 1938,
+          "aa_len": 646,
+          "n_exons": 1,
+          "has_stop": true
+        }
+      ]
+    },
+    {
+      "family": "bact_trxA",
+      "tier": 2,
+      "table": 11,
+      "mode": "transcript",
+      "n_seqs": 4,
+      "mean_seq_len": 1389.5,
+      "mean_exons": 1.0,
+      "mean_aa_len": 107.5,
+      "truth_genes": [
+        {
+          "seq_id": "Escherichia_coli_NC_000913_3965164_3966687",
+          "strand": "+",
+          "orig_len": 1524,
+          "exons_1based": [
+            [
+              598,
+              927
+            ]
+          ],
+          "cds_len": 327,
+          "aa_len": 109,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Bacillus_subtilis_NC_000964_2912513_2913849",
+          "strand": "-",
+          "orig_len": 1337,
+          "exons_1based": [
+            [
+              512,
+              826
+            ]
+          ],
+          "cds_len": 312,
+          "aa_len": 104,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Pseudomonas_aeruginosa_NC_002516_5899860_5901204",
+          "strand": "+",
+          "orig_len": 1345,
+          "exons_1based": [
+            [
+              510,
+              836
+            ]
+          ],
+          "cds_len": 324,
+          "aa_len": 108,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Salmonella_enterica_NC_003197_4124332_4125683",
+          "strand": "+",
+          "orig_len": 1352,
+          "exons_1based": [
+            [
+              518,
+              847
+            ]
+          ],
+          "cds_len": 327,
+          "aa_len": 109,
+          "n_exons": 1,
+          "has_stop": true
+        }
+      ]
+    },
+    {
+      "family": "mrna_HBB",
+      "tier": 2,
+      "table": 1,
+      "mode": "transcript",
+      "n_seqs": 4,
+      "mean_seq_len": 594.2,
+      "mean_exons": 1.0,
+      "mean_aa_len": 146.5,
+      "truth_genes": [
+        {
+          "seq_id": "Homo_sapiens_NM_000518",
+          "strand": "+",
+          "orig_len": 628,
+          "exons_1based": [
+            [
+              51,
+              494
+            ]
+          ],
+          "cds_len": 441,
+          "aa_len": 147,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Rattus_norvegicus_NM_033234",
+          "strand": "-",
+          "orig_len": 620,
+          "exons_1based": [
+            [
+              130,
+              573
+            ]
+          ],
+          "cds_len": 441,
+          "aa_len": 147,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Bos_taurus_NM_173917",
+          "strand": "+",
+          "orig_len": 633,
+          "exons_1based": [
+            [
+              53,
+              490
+            ]
+          ],
+          "cds_len": 435,
+          "aa_len": 145,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Sus_scrofa_NM_001144841",
+          "strand": "+",
+          "orig_len": 496,
+          "exons_1based": [
+            [
+              53,
+              496
+            ]
+          ],
+          "cds_len": 441,
+          "aa_len": 147,
+          "n_exons": 1,
+          "has_stop": true
+        }
+      ]
+    },
+    {
+      "family": "mrna_HBA1",
+      "tier": 2,
+      "table": 1,
+      "mode": "transcript",
+      "n_seqs": 4,
+      "mean_seq_len": 566.8,
+      "mean_exons": 1.0,
+      "mean_aa_len": 142.0,
+      "truth_genes": [
+        {
+          "seq_id": "Homo_sapiens_NM_000558",
+          "strand": "+",
+          "orig_len": 577,
+          "exons_1based": [
+            [
+              38,
+              466
+            ]
+          ],
+          "cds_len": 426,
+          "aa_len": 142,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Mus_musculus_NM_008218",
+          "strand": "-",
+          "orig_len": 569,
+          "exons_1based": [
+            [
+              106,
+              534
+            ]
+          ],
+          "cds_len": 426,
+          "aa_len": 142,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Rattus_norvegicus_NM_013096",
+          "strand": "+",
+          "orig_len": 557,
+          "exons_1based": [
+            [
+              34,
+              462
+            ]
+          ],
+          "cds_len": 426,
+          "aa_len": 142,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Bos_taurus_XM_003585575",
+          "strand": "+",
+          "orig_len": 564,
+          "exons_1based": [
+            [
+              40,
+              468
+            ]
+          ],
+          "cds_len": 426,
+          "aa_len": 142,
+          "n_exons": 1,
+          "has_stop": true
+        }
+      ]
+    },
+    {
+      "family": "mrna_SOD1",
+      "tier": 2,
+      "table": 1,
+      "mode": "transcript",
+      "n_seqs": 6,
+      "mean_seq_len": 784.8,
+      "mean_exons": 1.0,
+      "mean_aa_len": 153.5,
+      "truth_genes": [
+        {
+          "seq_id": "Homo_sapiens_NM_000454",
+          "strand": "+",
+          "orig_len": 895,
+          "exons_1based": [
+            [
+              78,
+              542
+            ]
+          ],
+          "cds_len": 462,
+          "aa_len": 154,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Mus_musculus_NM_011434",
+          "strand": "-",
+          "orig_len": 652,
+          "exons_1based": [
+            [
+              92,
+              556
+            ]
+          ],
+          "cds_len": 462,
+          "aa_len": 154,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Rattus_norvegicus_NM_017050",
+          "strand": "+",
+          "orig_len": 650,
+          "exons_1based": [
+            [
+              94,
+              558
+            ]
+          ],
+          "cds_len": 462,
+          "aa_len": 154,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Bos_taurus_NM_174615",
+          "strand": "+",
+          "orig_len": 867,
+          "exons_1based": [
+            [
+              80,
+              538
+            ]
+          ],
+          "cds_len": 456,
+          "aa_len": 152,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Sus_scrofa_NM_001190422",
+          "strand": "-",
+          "orig_len": 658,
+          "exons_1based": [
+            [
+              121,
+              582
+            ]
+          ],
+          "cds_len": 459,
+          "aa_len": 153,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Gallus_gallus_NM_205064",
+          "strand": "+",
+          "orig_len": 987,
+          "exons_1based": [
+            [
+              62,
+              526
+            ]
+          ],
+          "cds_len": 462,
+          "aa_len": 154,
+          "n_exons": 1,
+          "has_stop": true
+        }
+      ]
+    },
+    {
+      "family": "mrna_CYCS",
+      "tier": 2,
+      "table": 1,
+      "mode": "transcript",
+      "n_seqs": 7,
+      "mean_seq_len": 2128.0,
+      "mean_exons": 1.0,
+      "mean_aa_len": 105.0,
+      "truth_genes": [
+        {
+          "seq_id": "Homo_sapiens_NM_018947",
+          "strand": "+",
+          "orig_len": 5432,
+          "exons_1based": [
+            [
+              70,
+              387
+            ]
+          ],
+          "cds_len": 315,
+          "aa_len": 105,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Mus_musculus_NM_007808",
+          "strand": "-",
+          "orig_len": 3154,
+          "exons_1based": [
+            [
+              2675,
+              2992
+            ]
+          ],
+          "cds_len": 315,
+          "aa_len": 105,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Rattus_norvegicus_NM_012839",
+          "strand": "+",
+          "orig_len": 1228,
+          "exons_1based": [
+            [
+              76,
+              393
+            ]
+          ],
+          "cds_len": 315,
+          "aa_len": 105,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Bos_taurus_NM_001046061",
+          "strand": "+",
+          "orig_len": 990,
+          "exons_1based": [
+            [
+              130,
+              447
+            ]
+          ],
+          "cds_len": 315,
+          "aa_len": 105,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Canis_lupus_NM_001197045",
+          "strand": "-",
+          "orig_len": 1330,
+          "exons_1based": [
+            [
+              879,
+              1196
+            ]
+          ],
+          "cds_len": 315,
+          "aa_len": 105,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Sus_scrofa_NM_001129970",
+          "strand": "+",
+          "orig_len": 1327,
+          "exons_1based": [
+            [
+              88,
+              405
+            ]
+          ],
+          "cds_len": 315,
+          "aa_len": 105,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Gallus_gallus_NM_001398298",
+          "strand": "+",
+          "orig_len": 1435,
+          "exons_1based": [
+            [
+              69,
+              386
+            ]
+          ],
+          "cds_len": 315,
+          "aa_len": 105,
+          "n_exons": 1,
+          "has_stop": true
+        }
+      ]
+    },
+    {
+      "family": "mrna_LYZ",
+      "tier": 2,
+      "table": 1,
+      "mode": "transcript",
+      "n_seqs": 6,
+      "mean_seq_len": 1259.2,
+      "mean_exons": 1.0,
+      "mean_aa_len": 147.5,
+      "truth_genes": [
+        {
+          "seq_id": "Homo_sapiens_NM_000239",
+          "strand": "+",
+          "orig_len": 1490,
+          "exons_1based": [
+            [
+              29,
+              475
+            ]
+          ],
+          "cds_len": 444,
+          "aa_len": 148,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Mus_musculus_NM_013590",
+          "strand": "-",
+          "orig_len": 1282,
+          "exons_1based": [
+            [
+              806,
+              1252
+            ]
+          ],
+          "cds_len": 444,
+          "aa_len": 148,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Rattus_norvegicus_NM_012771",
+          "strand": "+",
+          "orig_len": 1219,
+          "exons_1based": [
+            [
+              31,
+              477
+            ]
+          ],
+          "cds_len": 444,
+          "aa_len": 148,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Bos_taurus_NM_001078159",
+          "strand": "+",
+          "orig_len": 1707,
+          "exons_1based": [
+            [
+              31,
+              477
+            ]
+          ],
+          "cds_len": 444,
+          "aa_len": 148,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Sus_scrofa_NM_214392",
+          "strand": "-",
+          "orig_len": 1269,
+          "exons_1based": [
+            [
+              765,
+              1205
+            ]
+          ],
+          "cds_len": 438,
+          "aa_len": 146,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Gallus_gallus_NM_205281",
+          "strand": "+",
+          "orig_len": 588,
+          "exons_1based": [
+            [
+              32,
+              475
+            ]
+          ],
+          "cds_len": 441,
+          "aa_len": 147,
+          "n_exons": 1,
+          "has_stop": true
+        }
+      ]
+    },
+    {
+      "family": "mrna_MB",
+      "tier": 2,
+      "table": 1,
+      "mode": "transcript",
+      "n_seqs": 7,
+      "mean_seq_len": 1051.7,
+      "mean_exons": 1.0,
+      "mean_aa_len": 154.0,
+      "truth_genes": [
+        {
+          "seq_id": "Homo_sapiens_NM_001382809",
+          "strand": "+",
+          "orig_len": 1286,
+          "exons_1based": [
+            [
+              289,
+              753
+            ]
+          ],
+          "cds_len": 462,
+          "aa_len": 154,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Mus_musculus_NM_001164048",
+          "strand": "-",
+          "orig_len": 981,
+          "exons_1based": [
+            [
+              453,
+              917
+            ]
+          ],
+          "cds_len": 462,
+          "aa_len": 154,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Rattus_norvegicus_NM_021588",
+          "strand": "+",
+          "orig_len": 1015,
+          "exons_1based": [
+            [
+              28,
+              492
+            ]
+          ],
+          "cds_len": 462,
+          "aa_len": 154,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Bos_taurus_NM_173881",
+          "strand": "+",
+          "orig_len": 1100,
+          "exons_1based": [
+            [
+              73,
+              537
+            ]
+          ],
+          "cds_len": 462,
+          "aa_len": 154,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Canis_lupus_XM_038680024",
+          "strand": "-",
+          "orig_len": 1075,
+          "exons_1based": [
+            [
+              539,
+              1003
+            ]
+          ],
+          "cds_len": 462,
+          "aa_len": 154,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Sus_scrofa_NM_214236",
+          "strand": "+",
+          "orig_len": 1111,
+          "exons_1based": [
+            [
+              60,
+              524
+            ]
+          ],
+          "cds_len": 462,
+          "aa_len": 154,
+          "n_exons": 1,
+          "has_stop": true
+        },
+        {
+          "seq_id": "Gallus_gallus_NM_001167752",
+          "strand": "+",
+          "orig_len": 794,
+          "exons_1based": [
+            [
+              73,
+              537
+            ]
+          ],
+          "cds_len": 462,
+          "aa_len": 154,
+          "n_exons": 1,
+          "has_stop": true
+        }
+      ]
+    }
+  ],
+  "tier3": [
+    {
+      "family": "fs_mod_1",
+      "tier": 3,
+      "table": 1,
+      "mode": "genomic",
+      "n_seqs": 8,
+      "mean_aa_id": 0.4974,
+      "has_exact_msa_truth": true,
+      "truth_genes": [
+        {
+          "seq_id": "taxon_1",
+          "strand": "+",
+          "orig_len": 799,
+          "exons_1based": [
+            [
+              149,
+              650
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 166
+        },
+        {
+          "seq_id": "taxon_2",
+          "strand": "+",
+          "orig_len": 879,
+          "exons_1based": [
+            [
+              192,
+              685
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 164
+        },
+        {
+          "seq_id": "taxon_3",
+          "strand": "+",
+          "orig_len": 903,
+          "exons_1based": [
+            [
+              174,
+              726
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 183
+        },
+        {
+          "seq_id": "taxon_4",
+          "strand": "-",
+          "orig_len": 772,
+          "exons_1based": [
+            [
+              134,
+              657
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 174
+        },
+        {
+          "seq_id": "taxon_5",
+          "strand": "-",
+          "orig_len": 814,
+          "exons_1based": [
+            [
+              130,
+              693
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 187
+        },
+        {
+          "seq_id": "taxon_6",
+          "strand": "+",
+          "orig_len": 879,
+          "exons_1based": [
+            [
+              185,
+              735
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 183
+        },
+        {
+          "seq_id": "taxon_7",
+          "strand": "-",
+          "orig_len": 879,
+          "exons_1based": [
+            [
+              204,
+              701
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 165
+        },
+        {
+          "seq_id": "taxon_8",
+          "strand": "+",
+          "orig_len": 771,
+          "exons_1based": [
+            [
+              116,
+              612
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 165
+        }
+      ]
+    },
+    {
+      "family": "fs_mod_2",
+      "tier": 3,
+      "table": 1,
+      "mode": "genomic",
+      "n_seqs": 8,
+      "mean_aa_id": 0.4752,
+      "has_exact_msa_truth": true,
+      "truth_genes": [
+        {
+          "seq_id": "taxon_1",
+          "strand": "-",
+          "orig_len": 1016,
+          "exons_1based": [
+            [
+              176,
+              869
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 230
+        },
+        {
+          "seq_id": "taxon_2",
+          "strand": "-",
+          "orig_len": 938,
+          "exons_1based": [
+            [
+              130,
+              804
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 224
+        },
+        {
+          "seq_id": "taxon_3",
+          "strand": "+",
+          "orig_len": 1109,
+          "exons_1based": [
+            [
+              223,
+              952
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 242
+        },
+        {
+          "seq_id": "taxon_4",
+          "strand": "-",
+          "orig_len": 1226,
+          "exons_1based": [
+            [
+              228,
+              993
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 254
+        },
+        {
+          "seq_id": "taxon_5",
+          "strand": "+",
+          "orig_len": 963,
+          "exons_1based": [
+            [
+              156,
+              800
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 214
+        },
+        {
+          "seq_id": "taxon_6",
+          "strand": "+",
+          "orig_len": 920,
+          "exons_1based": [
+            [
+              122,
+              768
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 215
+        },
+        {
+          "seq_id": "taxon_7",
+          "strand": "-",
+          "orig_len": 979,
+          "exons_1based": [
+            [
+              133,
+              802
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 222
+        },
+        {
+          "seq_id": "taxon_8",
+          "strand": "-",
+          "orig_len": 1034,
+          "exons_1based": [
+            [
+              219,
+              894
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 224
+        }
+      ]
+    },
+    {
+      "family": "fs_div_3",
+      "tier": 3,
+      "table": 1,
+      "mode": "genomic",
+      "n_seqs": 8,
+      "mean_aa_id": 0.3546,
+      "has_exact_msa_truth": true,
+      "truth_genes": [
+        {
+          "seq_id": "taxon_1",
+          "strand": "+",
+          "orig_len": 887,
+          "exons_1based": [
+            [
+              149,
+              744
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 198
+        },
+        {
+          "seq_id": "taxon_2",
+          "strand": "+",
+          "orig_len": 928,
+          "exons_1based": [
+            [
+              189,
+              767
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 192
+        },
+        {
+          "seq_id": "taxon_3",
+          "strand": "+",
+          "orig_len": 971,
+          "exons_1based": [
+            [
+              160,
+              835
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 224
+        },
+        {
+          "seq_id": "taxon_4",
+          "strand": "+",
+          "orig_len": 971,
+          "exons_1based": [
+            [
+              170,
+              842
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 223
+        },
+        {
+          "seq_id": "taxon_5",
+          "strand": "-",
+          "orig_len": 828,
+          "exons_1based": [
+            [
+              153,
+              702
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 182
+        },
+        {
+          "seq_id": "taxon_6",
+          "strand": "+",
+          "orig_len": 868,
+          "exons_1based": [
+            [
+              183,
+              725
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 180
+        },
+        {
+          "seq_id": "taxon_7",
+          "strand": "+",
+          "orig_len": 860,
+          "exons_1based": [
+            [
+              137,
+              670
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 177
+        },
+        {
+          "seq_id": "taxon_8",
+          "strand": "+",
+          "orig_len": 929,
+          "exons_1based": [
+            [
+              190,
+              749
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 186
+        }
+      ]
+    },
+    {
+      "family": "fs_div_4",
+      "tier": 3,
+      "table": 1,
+      "mode": "genomic",
+      "n_seqs": 10,
+      "mean_aa_id": 0.3756,
+      "has_exact_msa_truth": true,
+      "truth_genes": [
+        {
+          "seq_id": "taxon_1",
+          "strand": "+",
+          "orig_len": 1027,
+          "exons_1based": [
+            [
+              180,
+              895
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 238
+        },
+        {
+          "seq_id": "taxon_2",
+          "strand": "+",
+          "orig_len": 1036,
+          "exons_1based": [
+            [
+              180,
+              893
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 237
+        },
+        {
+          "seq_id": "taxon_3",
+          "strand": "+",
+          "orig_len": 1032,
+          "exons_1based": [
+            [
+              161,
+              866
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 234
+        },
+        {
+          "seq_id": "taxon_4",
+          "strand": "-",
+          "orig_len": 1045,
+          "exons_1based": [
+            [
+              154,
+              904
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 249
+        },
+        {
+          "seq_id": "taxon_5",
+          "strand": "+",
+          "orig_len": 980,
+          "exons_1based": [
+            [
+              177,
+              890
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 237
+        },
+        {
+          "seq_id": "taxon_6",
+          "strand": "+",
+          "orig_len": 888,
+          "exons_1based": [
+            [
+              172,
+              780
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 202
+        },
+        {
+          "seq_id": "taxon_7",
+          "strand": "+",
+          "orig_len": 895,
+          "exons_1based": [
+            [
+              139,
+              784
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 214
+        },
+        {
+          "seq_id": "taxon_8",
+          "strand": "-",
+          "orig_len": 967,
+          "exons_1based": [
+            [
+              168,
+              835
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 222
+        },
+        {
+          "seq_id": "taxon_9",
+          "strand": "+",
+          "orig_len": 931,
+          "exons_1based": [
+            [
+              163,
+              792
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 209
+        },
+        {
+          "seq_id": "taxon_10",
+          "strand": "+",
+          "orig_len": 886,
+          "exons_1based": [
+            [
+              141,
+              732
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 196
+        }
+      ]
+    },
+    {
+      "family": "partial_fs_5",
+      "tier": 3,
+      "table": 1,
+      "mode": "genomic",
+      "n_seqs": 8,
+      "mean_aa_id": 0.4795,
+      "has_exact_msa_truth": true,
+      "truth_genes": [
+        {
+          "seq_id": "taxon_1",
+          "strand": "-",
+          "orig_len": 531,
+          "exons_1based": [
+            [
+              1,
+              531
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 177
+        },
+        {
+          "seq_id": "taxon_2",
+          "strand": "-",
+          "orig_len": 549,
+          "exons_1based": [
+            [
+              1,
+              549
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 183
+        },
+        {
+          "seq_id": "taxon_3",
+          "strand": "+",
+          "orig_len": 600,
+          "exons_1based": [
+            [
+              1,
+              600
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 199
+        },
+        {
+          "seq_id": "taxon_4",
+          "strand": "+",
+          "orig_len": 546,
+          "exons_1based": [
+            [
+              1,
+              546
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 182
+        },
+        {
+          "seq_id": "taxon_5",
+          "strand": "+",
+          "orig_len": 480,
+          "exons_1based": [
+            [
+              1,
+              480
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 160
+        },
+        {
+          "seq_id": "taxon_6",
+          "strand": "+",
+          "orig_len": 588,
+          "exons_1based": [
+            [
+              1,
+              588
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 195
+        },
+        {
+          "seq_id": "taxon_7",
+          "strand": "-",
+          "orig_len": 600,
+          "exons_1based": [
+            [
+              1,
+              600
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 199
+        },
+        {
+          "seq_id": "taxon_8",
+          "strand": "+",
+          "orig_len": 611,
+          "exons_1based": [
+            [
+              1,
+              611
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 203
+        }
+      ]
+    },
+    {
+      "family": "partial_fs_6",
+      "tier": 3,
+      "table": 1,
+      "mode": "genomic",
+      "n_seqs": 8,
+      "mean_aa_id": 0.4204,
+      "has_exact_msa_truth": true,
+      "truth_genes": [
+        {
+          "seq_id": "taxon_1",
+          "strand": "+",
+          "orig_len": 817,
+          "exons_1based": [
+            [
+              73,
+              739
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 222
+        },
+        {
+          "seq_id": "taxon_2",
+          "strand": "-",
+          "orig_len": 887,
+          "exons_1based": [
+            [
+              62,
+              787
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 242
+        },
+        {
+          "seq_id": "taxon_3",
+          "strand": "-",
+          "orig_len": 819,
+          "exons_1based": [
+            [
+              83,
+              722
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 213
+        },
+        {
+          "seq_id": "taxon_4",
+          "strand": "+",
+          "orig_len": 892,
+          "exons_1based": [
+            [
+              70,
+              820
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 249
+        },
+        {
+          "seq_id": "taxon_5",
+          "strand": "-",
+          "orig_len": 858,
+          "exons_1based": [
+            [
+              69,
+              764
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 231
+        },
+        {
+          "seq_id": "taxon_6",
+          "strand": "-",
+          "orig_len": 878,
+          "exons_1based": [
+            [
+              69,
+              803
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 244
+        },
+        {
+          "seq_id": "taxon_7",
+          "strand": "+",
+          "orig_len": 810,
+          "exons_1based": [
+            [
+              87,
+              713
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 209
+        },
+        {
+          "seq_id": "taxon_8",
+          "strand": "+",
+          "orig_len": 936,
+          "exons_1based": [
+            [
+              85,
+              837
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 250
+        }
+      ]
+    },
+    {
+      "family": "partial_div_7",
+      "tier": 3,
+      "table": 1,
+      "mode": "genomic",
+      "n_seqs": 10,
+      "mean_aa_id": 0.3864,
+      "has_exact_msa_truth": true,
+      "truth_genes": [
+        {
+          "seq_id": "taxon_1",
+          "strand": "+",
+          "orig_len": 547,
+          "exons_1based": [
+            [
+              1,
+              547
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 181
+        },
+        {
+          "seq_id": "taxon_2",
+          "strand": "+",
+          "orig_len": 557,
+          "exons_1based": [
+            [
+              1,
+              557
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 185
+        },
+        {
+          "seq_id": "taxon_3",
+          "strand": "+",
+          "orig_len": 468,
+          "exons_1based": [
+            [
+              1,
+              468
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 155
+        },
+        {
+          "seq_id": "taxon_4",
+          "strand": "+",
+          "orig_len": 360,
+          "exons_1based": [
+            [
+              1,
+              360
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 120
+        },
+        {
+          "seq_id": "taxon_5",
+          "strand": "+",
+          "orig_len": 500,
+          "exons_1based": [
+            [
+              1,
+              500
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 166
+        },
+        {
+          "seq_id": "taxon_6",
+          "strand": "+",
+          "orig_len": 385,
+          "exons_1based": [
+            [
+              1,
+              385
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 128
+        },
+        {
+          "seq_id": "taxon_7",
+          "strand": "+",
+          "orig_len": 483,
+          "exons_1based": [
+            [
+              1,
+              483
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 160
+        },
+        {
+          "seq_id": "taxon_8",
+          "strand": "+",
+          "orig_len": 372,
+          "exons_1based": [
+            [
+              1,
+              372
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 124
+        },
+        {
+          "seq_id": "taxon_9",
+          "strand": "+",
+          "orig_len": 498,
+          "exons_1based": [
+            [
+              1,
+              498
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 166
+        },
+        {
+          "seq_id": "taxon_10",
+          "strand": "+",
+          "orig_len": 443,
+          "exons_1based": [
+            [
+              1,
+              443
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 147
+        }
+      ]
+    },
+    {
+      "family": "viral_fs_8",
+      "tier": 3,
+      "table": 1,
+      "mode": "genomic",
+      "n_seqs": 8,
+      "mean_aa_id": 0.5224,
+      "has_exact_msa_truth": true,
+      "truth_genes": [
+        {
+          "seq_id": "taxon_1",
+          "strand": "+",
+          "orig_len": 763,
+          "exons_1based": [
+            [
+              83,
+              650
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 189
+        },
+        {
+          "seq_id": "taxon_2",
+          "strand": "+",
+          "orig_len": 771,
+          "exons_1based": [
+            [
+              104,
+              677
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 190
+        },
+        {
+          "seq_id": "taxon_3",
+          "strand": "-",
+          "orig_len": 938,
+          "exons_1based": [
+            [
+              97,
+              815
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 239
+        },
+        {
+          "seq_id": "taxon_4",
+          "strand": "-",
+          "orig_len": 983,
+          "exons_1based": [
+            [
+              140,
+              857
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 238
+        },
+        {
+          "seq_id": "taxon_5",
+          "strand": "+",
+          "orig_len": 833,
+          "exons_1based": [
+            [
+              134,
+              743
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 202
+        },
+        {
+          "seq_id": "taxon_6",
+          "strand": "-",
+          "orig_len": 817,
+          "exons_1based": [
+            [
+              135,
+              731
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 198
+        },
+        {
+          "seq_id": "taxon_7",
+          "strand": "+",
+          "orig_len": 841,
+          "exons_1based": [
+            [
+              121,
+              701
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 193
+        },
+        {
+          "seq_id": "taxon_8",
+          "strand": "+",
+          "orig_len": 841,
+          "exons_1based": [
+            [
+              142,
+              716
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 192
+        }
+      ]
+    },
+    {
+      "family": "viral_div_9",
+      "tier": 3,
+      "table": 1,
+      "mode": "genomic",
+      "n_seqs": 8,
+      "mean_aa_id": 0.4098,
+      "has_exact_msa_truth": true,
+      "truth_genes": [
+        {
+          "seq_id": "taxon_1",
+          "strand": "-",
+          "orig_len": 741,
+          "exons_1based": [
+            [
+              148,
+              582
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 145
+        },
+        {
+          "seq_id": "taxon_2",
+          "strand": "-",
+          "orig_len": 788,
+          "exons_1based": [
+            [
+              149,
+              613
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 155
+        },
+        {
+          "seq_id": "taxon_3",
+          "strand": "-",
+          "orig_len": 883,
+          "exons_1based": [
+            [
+              137,
+              753
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 205
+        },
+        {
+          "seq_id": "taxon_4",
+          "strand": "+",
+          "orig_len": 947,
+          "exons_1based": [
+            [
+              149,
+              809
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 219
+        },
+        {
+          "seq_id": "taxon_5",
+          "strand": "-",
+          "orig_len": 837,
+          "exons_1based": [
+            [
+              128,
+              694
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 188
+        },
+        {
+          "seq_id": "taxon_6",
+          "strand": "+",
+          "orig_len": 907,
+          "exons_1based": [
+            [
+              146,
+              769
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 207
+        },
+        {
+          "seq_id": "taxon_7",
+          "strand": "+",
+          "orig_len": 901,
+          "exons_1based": [
+            [
+              168,
+              784
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 205
+        },
+        {
+          "seq_id": "taxon_8",
+          "strand": "-",
+          "orig_len": 984,
+          "exons_1based": [
+            [
+              168,
+              878
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 236
+        }
+      ]
+    },
+    {
+      "family": "contig_frag_10",
+      "tier": 3,
+      "table": 1,
+      "mode": "genomic",
+      "n_seqs": 10,
+      "mean_aa_id": 0.4474,
+      "has_exact_msa_truth": true,
+      "truth_genes": [
+        {
+          "seq_id": "taxon_1",
+          "strand": "+",
+          "orig_len": 984,
+          "exons_1based": [
+            [
+              183,
+              872
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 229
+        },
+        {
+          "seq_id": "taxon_2",
+          "strand": "+",
+          "orig_len": 856,
+          "exons_1based": [
+            [
+              107,
+              733
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 209
+        },
+        {
+          "seq_id": "taxon_3",
+          "strand": "+",
+          "orig_len": 998,
+          "exons_1based": [
+            [
+              171,
+              842
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 224
+        },
+        {
+          "seq_id": "taxon_4",
+          "strand": "+",
+          "orig_len": 1025,
+          "exons_1based": [
+            [
+              123,
+              848
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 241
+        },
+        {
+          "seq_id": "taxon_5",
+          "strand": "-",
+          "orig_len": 1047,
+          "exons_1based": [
+            [
+              187,
+              899
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 237
+        },
+        {
+          "seq_id": "taxon_6",
+          "strand": "-",
+          "orig_len": 1152,
+          "exons_1based": [
+            [
+              147,
+              1021
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 291
+        },
+        {
+          "seq_id": "taxon_7",
+          "strand": "-",
+          "orig_len": 1001,
+          "exons_1based": [
+            [
+              174,
+              867
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 231
+        },
+        {
+          "seq_id": "taxon_8",
+          "strand": "+",
+          "orig_len": 923,
+          "exons_1based": [
+            [
+              168,
+              810
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 214
+        },
+        {
+          "seq_id": "taxon_9",
+          "strand": "+",
+          "orig_len": 958,
+          "exons_1based": [
+            [
+              177,
+              839
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 221
+        },
+        {
+          "seq_id": "taxon_10",
+          "strand": "-",
+          "orig_len": 966,
+          "exons_1based": [
+            [
+              185,
+              863
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 1,
+          "aa_len": 226
+        }
+      ]
+    }
+  ],
+  "tier4": [
+    {
+      "family": "twilight_1",
+      "tier": 4,
+      "table": 1,
+      "mode": "clean_cds",
+      "n_seqs": 10,
+      "mean_aa_id": 0.2818,
+      "has_exact_msa_truth": true,
+      "truth_genes": [
+        {
+          "seq_id": "taxon_1",
+          "strand": "+",
+          "orig_len": 969,
+          "exons_1based": [
+            [
+              1,
+              969
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 322
+        },
+        {
+          "seq_id": "taxon_2",
+          "strand": "+",
+          "orig_len": 966,
+          "exons_1based": [
+            [
+              1,
+              966
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 321
+        },
+        {
+          "seq_id": "taxon_3",
+          "strand": "+",
+          "orig_len": 816,
+          "exons_1based": [
+            [
+              1,
+              816
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 271
+        },
+        {
+          "seq_id": "taxon_4",
+          "strand": "+",
+          "orig_len": 987,
+          "exons_1based": [
+            [
+              1,
+              987
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 328
+        },
+        {
+          "seq_id": "taxon_5",
+          "strand": "+",
+          "orig_len": 939,
+          "exons_1based": [
+            [
+              1,
+              939
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 312
+        },
+        {
+          "seq_id": "taxon_6",
+          "strand": "+",
+          "orig_len": 831,
+          "exons_1based": [
+            [
+              1,
+              831
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 276
+        },
+        {
+          "seq_id": "taxon_7",
+          "strand": "+",
+          "orig_len": 762,
+          "exons_1based": [
+            [
+              1,
+              762
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 253
+        },
+        {
+          "seq_id": "taxon_8",
+          "strand": "+",
+          "orig_len": 771,
+          "exons_1based": [
+            [
+              1,
+              771
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 256
+        },
+        {
+          "seq_id": "taxon_9",
+          "strand": "+",
+          "orig_len": 564,
+          "exons_1based": [
+            [
+              1,
+              564
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 187
+        },
+        {
+          "seq_id": "taxon_10",
+          "strand": "+",
+          "orig_len": 711,
+          "exons_1based": [
+            [
+              1,
+              711
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 236
+        }
+      ]
+    },
+    {
+      "family": "twilight_2",
+      "tier": 4,
+      "table": 1,
+      "mode": "clean_cds",
+      "n_seqs": 8,
+      "mean_aa_id": 0.2719,
+      "has_exact_msa_truth": true,
+      "truth_genes": [
+        {
+          "seq_id": "taxon_1",
+          "strand": "+",
+          "orig_len": 855,
+          "exons_1based": [
+            [
+              1,
+              855
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 284
+        },
+        {
+          "seq_id": "taxon_2",
+          "strand": "+",
+          "orig_len": 912,
+          "exons_1based": [
+            [
+              1,
+              912
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 303
+        },
+        {
+          "seq_id": "taxon_3",
+          "strand": "+",
+          "orig_len": 714,
+          "exons_1based": [
+            [
+              1,
+              714
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 237
+        },
+        {
+          "seq_id": "taxon_4",
+          "strand": "+",
+          "orig_len": 891,
+          "exons_1based": [
+            [
+              1,
+              891
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 296
+        },
+        {
+          "seq_id": "taxon_5",
+          "strand": "+",
+          "orig_len": 894,
+          "exons_1based": [
+            [
+              1,
+              894
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 297
+        },
+        {
+          "seq_id": "taxon_6",
+          "strand": "+",
+          "orig_len": 1023,
+          "exons_1based": [
+            [
+              1,
+              1023
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 340
+        },
+        {
+          "seq_id": "taxon_7",
+          "strand": "+",
+          "orig_len": 999,
+          "exons_1based": [
+            [
+              1,
+              999
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 332
+        },
+        {
+          "seq_id": "taxon_8",
+          "strand": "+",
+          "orig_len": 939,
+          "exons_1based": [
+            [
+              1,
+              939
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 312
+        }
+      ]
+    },
+    {
+      "family": "twilight_3",
+      "tier": 4,
+      "table": 1,
+      "mode": "clean_cds",
+      "n_seqs": 10,
+      "mean_aa_id": 0.2213,
+      "has_exact_msa_truth": true,
+      "truth_genes": [
+        {
+          "seq_id": "taxon_1",
+          "strand": "+",
+          "orig_len": 606,
+          "exons_1based": [
+            [
+              1,
+              606
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 201
+        },
+        {
+          "seq_id": "taxon_2",
+          "strand": "+",
+          "orig_len": 609,
+          "exons_1based": [
+            [
+              1,
+              609
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 202
+        },
+        {
+          "seq_id": "taxon_3",
+          "strand": "+",
+          "orig_len": 660,
+          "exons_1based": [
+            [
+              1,
+              660
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 219
+        },
+        {
+          "seq_id": "taxon_4",
+          "strand": "+",
+          "orig_len": 684,
+          "exons_1based": [
+            [
+              1,
+              684
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 227
+        },
+        {
+          "seq_id": "taxon_5",
+          "strand": "+",
+          "orig_len": 675,
+          "exons_1based": [
+            [
+              1,
+              675
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 224
+        },
+        {
+          "seq_id": "taxon_6",
+          "strand": "+",
+          "orig_len": 564,
+          "exons_1based": [
+            [
+              1,
+              564
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 187
+        },
+        {
+          "seq_id": "taxon_7",
+          "strand": "+",
+          "orig_len": 624,
+          "exons_1based": [
+            [
+              1,
+              624
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 207
+        },
+        {
+          "seq_id": "taxon_8",
+          "strand": "+",
+          "orig_len": 492,
+          "exons_1based": [
+            [
+              1,
+              492
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 163
+        },
+        {
+          "seq_id": "taxon_9",
+          "strand": "+",
+          "orig_len": 474,
+          "exons_1based": [
+            [
+              1,
+              474
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 157
+        },
+        {
+          "seq_id": "taxon_10",
+          "strand": "+",
+          "orig_len": 630,
+          "exons_1based": [
+            [
+              1,
+              630
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 209
+        }
+      ]
+    },
+    {
+      "family": "twilight_4",
+      "tier": 4,
+      "table": 1,
+      "mode": "clean_cds",
+      "n_seqs": 8,
+      "mean_aa_id": 0.2335,
+      "has_exact_msa_truth": true,
+      "truth_genes": [
+        {
+          "seq_id": "taxon_1",
+          "strand": "+",
+          "orig_len": 897,
+          "exons_1based": [
+            [
+              1,
+              897
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 298
+        },
+        {
+          "seq_id": "taxon_2",
+          "strand": "+",
+          "orig_len": 882,
+          "exons_1based": [
+            [
+              1,
+              882
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 293
+        },
+        {
+          "seq_id": "taxon_3",
+          "strand": "+",
+          "orig_len": 975,
+          "exons_1based": [
+            [
+              1,
+              975
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 324
+        },
+        {
+          "seq_id": "taxon_4",
+          "strand": "+",
+          "orig_len": 951,
+          "exons_1based": [
+            [
+              1,
+              951
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 316
+        },
+        {
+          "seq_id": "taxon_5",
+          "strand": "+",
+          "orig_len": 786,
+          "exons_1based": [
+            [
+              1,
+              786
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 261
+        },
+        {
+          "seq_id": "taxon_6",
+          "strand": "+",
+          "orig_len": 813,
+          "exons_1based": [
+            [
+              1,
+              813
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 270
+        },
+        {
+          "seq_id": "taxon_7",
+          "strand": "+",
+          "orig_len": 915,
+          "exons_1based": [
+            [
+              1,
+              915
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 304
+        },
+        {
+          "seq_id": "taxon_8",
+          "strand": "+",
+          "orig_len": 900,
+          "exons_1based": [
+            [
+              1,
+              900
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 299
+        }
+      ]
+    },
+    {
+      "family": "twilight_5",
+      "tier": 4,
+      "table": 1,
+      "mode": "clean_cds",
+      "n_seqs": 10,
+      "mean_aa_id": 0.226,
+      "has_exact_msa_truth": true,
+      "truth_genes": [
+        {
+          "seq_id": "taxon_1",
+          "strand": "+",
+          "orig_len": 780,
+          "exons_1based": [
+            [
+              1,
+              780
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 259
+        },
+        {
+          "seq_id": "taxon_2",
+          "strand": "+",
+          "orig_len": 912,
+          "exons_1based": [
+            [
+              1,
+              912
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 303
+        },
+        {
+          "seq_id": "taxon_3",
+          "strand": "+",
+          "orig_len": 804,
+          "exons_1based": [
+            [
+              1,
+              804
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 267
+        },
+        {
+          "seq_id": "taxon_4",
+          "strand": "+",
+          "orig_len": 882,
+          "exons_1based": [
+            [
+              1,
+              882
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 293
+        },
+        {
+          "seq_id": "taxon_5",
+          "strand": "+",
+          "orig_len": 822,
+          "exons_1based": [
+            [
+              1,
+              822
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 273
+        },
+        {
+          "seq_id": "taxon_6",
+          "strand": "+",
+          "orig_len": 1101,
+          "exons_1based": [
+            [
+              1,
+              1101
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 366
+        },
+        {
+          "seq_id": "taxon_7",
+          "strand": "+",
+          "orig_len": 1386,
+          "exons_1based": [
+            [
+              1,
+              1386
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 461
+        },
+        {
+          "seq_id": "taxon_8",
+          "strand": "+",
+          "orig_len": 1260,
+          "exons_1based": [
+            [
+              1,
+              1260
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 419
+        },
+        {
+          "seq_id": "taxon_9",
+          "strand": "+",
+          "orig_len": 1434,
+          "exons_1based": [
+            [
+              1,
+              1434
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 477
+        },
+        {
+          "seq_id": "taxon_10",
+          "strand": "+",
+          "orig_len": 1299,
+          "exons_1based": [
+            [
+              1,
+              1299
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 432
+        }
+      ]
+    },
+    {
+      "family": "moderate_1",
+      "tier": 4,
+      "table": 1,
+      "mode": "clean_cds",
+      "n_seqs": 8,
+      "mean_aa_id": 0.3865,
+      "has_exact_msa_truth": true,
+      "truth_genes": [
+        {
+          "seq_id": "taxon_1",
+          "strand": "+",
+          "orig_len": 540,
+          "exons_1based": [
+            [
+              1,
+              540
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 179
+        },
+        {
+          "seq_id": "taxon_2",
+          "strand": "+",
+          "orig_len": 540,
+          "exons_1based": [
+            [
+              1,
+              540
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 179
+        },
+        {
+          "seq_id": "taxon_3",
+          "strand": "+",
+          "orig_len": 675,
+          "exons_1based": [
+            [
+              1,
+              675
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 224
+        },
+        {
+          "seq_id": "taxon_4",
+          "strand": "+",
+          "orig_len": 609,
+          "exons_1based": [
+            [
+              1,
+              609
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 202
+        },
+        {
+          "seq_id": "taxon_5",
+          "strand": "+",
+          "orig_len": 768,
+          "exons_1based": [
+            [
+              1,
+              768
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 255
+        },
+        {
+          "seq_id": "taxon_6",
+          "strand": "+",
+          "orig_len": 828,
+          "exons_1based": [
+            [
+              1,
+              828
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 275
+        },
+        {
+          "seq_id": "taxon_7",
+          "strand": "+",
+          "orig_len": 807,
+          "exons_1based": [
+            [
+              1,
+              807
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 268
+        },
+        {
+          "seq_id": "taxon_8",
+          "strand": "+",
+          "orig_len": 861,
+          "exons_1based": [
+            [
+              1,
+              861
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 286
+        }
+      ]
+    },
+    {
+      "family": "moderate_2",
+      "tier": 4,
+      "table": 1,
+      "mode": "clean_cds",
+      "n_seqs": 10,
+      "mean_aa_id": 0.3231,
+      "has_exact_msa_truth": true,
+      "truth_genes": [
+        {
+          "seq_id": "taxon_1",
+          "strand": "+",
+          "orig_len": 720,
+          "exons_1based": [
+            [
+              1,
+              720
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 239
+        },
+        {
+          "seq_id": "taxon_2",
+          "strand": "+",
+          "orig_len": 852,
+          "exons_1based": [
+            [
+              1,
+              852
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 283
+        },
+        {
+          "seq_id": "taxon_3",
+          "strand": "+",
+          "orig_len": 927,
+          "exons_1based": [
+            [
+              1,
+              927
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 308
+        },
+        {
+          "seq_id": "taxon_4",
+          "strand": "+",
+          "orig_len": 684,
+          "exons_1based": [
+            [
+              1,
+              684
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 227
+        },
+        {
+          "seq_id": "taxon_5",
+          "strand": "+",
+          "orig_len": 690,
+          "exons_1based": [
+            [
+              1,
+              690
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 229
+        },
+        {
+          "seq_id": "taxon_6",
+          "strand": "+",
+          "orig_len": 615,
+          "exons_1based": [
+            [
+              1,
+              615
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 204
+        },
+        {
+          "seq_id": "taxon_7",
+          "strand": "+",
+          "orig_len": 747,
+          "exons_1based": [
+            [
+              1,
+              747
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 248
+        },
+        {
+          "seq_id": "taxon_8",
+          "strand": "+",
+          "orig_len": 741,
+          "exons_1based": [
+            [
+              1,
+              741
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 246
+        },
+        {
+          "seq_id": "taxon_9",
+          "strand": "+",
+          "orig_len": 705,
+          "exons_1based": [
+            [
+              1,
+              705
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 234
+        },
+        {
+          "seq_id": "taxon_10",
+          "strand": "+",
+          "orig_len": 642,
+          "exons_1based": [
+            [
+              1,
+              642
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 213
+        }
+      ]
+    },
+    {
+      "family": "moderate_3",
+      "tier": 4,
+      "table": 1,
+      "mode": "clean_cds",
+      "n_seqs": 8,
+      "mean_aa_id": 0.3508,
+      "has_exact_msa_truth": true,
+      "truth_genes": [
+        {
+          "seq_id": "taxon_1",
+          "strand": "+",
+          "orig_len": 624,
+          "exons_1based": [
+            [
+              1,
+              624
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 207
+        },
+        {
+          "seq_id": "taxon_2",
+          "strand": "+",
+          "orig_len": 675,
+          "exons_1based": [
+            [
+              1,
+              675
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 224
+        },
+        {
+          "seq_id": "taxon_3",
+          "strand": "+",
+          "orig_len": 699,
+          "exons_1based": [
+            [
+              1,
+              699
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 232
+        },
+        {
+          "seq_id": "taxon_4",
+          "strand": "+",
+          "orig_len": 699,
+          "exons_1based": [
+            [
+              1,
+              699
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 232
+        },
+        {
+          "seq_id": "taxon_5",
+          "strand": "+",
+          "orig_len": 510,
+          "exons_1based": [
+            [
+              1,
+              510
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 169
+        },
+        {
+          "seq_id": "taxon_6",
+          "strand": "+",
+          "orig_len": 519,
+          "exons_1based": [
+            [
+              1,
+              519
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 172
+        },
+        {
+          "seq_id": "taxon_7",
+          "strand": "+",
+          "orig_len": 630,
+          "exons_1based": [
+            [
+              1,
+              630
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 209
+        },
+        {
+          "seq_id": "taxon_8",
+          "strand": "+",
+          "orig_len": 636,
+          "exons_1based": [
+            [
+              1,
+              636
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 211
+        }
+      ]
+    },
+    {
+      "family": "moderate_4",
+      "tier": 4,
+      "table": 1,
+      "mode": "clean_cds",
+      "n_seqs": 10,
+      "mean_aa_id": 0.2597,
+      "has_exact_msa_truth": true,
+      "truth_genes": [
+        {
+          "seq_id": "taxon_1",
+          "strand": "+",
+          "orig_len": 720,
+          "exons_1based": [
+            [
+              1,
+              720
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 239
+        },
+        {
+          "seq_id": "taxon_2",
+          "strand": "+",
+          "orig_len": 738,
+          "exons_1based": [
+            [
+              1,
+              738
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 245
+        },
+        {
+          "seq_id": "taxon_3",
+          "strand": "+",
+          "orig_len": 756,
+          "exons_1based": [
+            [
+              1,
+              756
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 251
+        },
+        {
+          "seq_id": "taxon_4",
+          "strand": "+",
+          "orig_len": 711,
+          "exons_1based": [
+            [
+              1,
+              711
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 236
+        },
+        {
+          "seq_id": "taxon_5",
+          "strand": "+",
+          "orig_len": 690,
+          "exons_1based": [
+            [
+              1,
+              690
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 229
+        },
+        {
+          "seq_id": "taxon_6",
+          "strand": "+",
+          "orig_len": 858,
+          "exons_1based": [
+            [
+              1,
+              858
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 285
+        },
+        {
+          "seq_id": "taxon_7",
+          "strand": "+",
+          "orig_len": 906,
+          "exons_1based": [
+            [
+              1,
+              906
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 301
+        },
+        {
+          "seq_id": "taxon_8",
+          "strand": "+",
+          "orig_len": 864,
+          "exons_1based": [
+            [
+              1,
+              864
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 287
+        },
+        {
+          "seq_id": "taxon_9",
+          "strand": "+",
+          "orig_len": 846,
+          "exons_1based": [
+            [
+              1,
+              846
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 281
+        },
+        {
+          "seq_id": "taxon_10",
+          "strand": "+",
+          "orig_len": 801,
+          "exons_1based": [
+            [
+              1,
+              801
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 266
+        }
+      ]
+    },
+    {
+      "family": "repeat_oa_1",
+      "tier": 4,
+      "table": 1,
+      "mode": "clean_cds",
+      "n_seqs": 8,
+      "mean_aa_id": 0.5093,
+      "has_exact_msa_truth": true,
+      "truth_genes": [
+        {
+          "seq_id": "taxon_1",
+          "strand": "+",
+          "orig_len": 726,
+          "exons_1based": [
+            [
+              1,
+              726
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 241
+        },
+        {
+          "seq_id": "taxon_2",
+          "strand": "+",
+          "orig_len": 702,
+          "exons_1based": [
+            [
+              1,
+              702
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 233
+        },
+        {
+          "seq_id": "taxon_3",
+          "strand": "+",
+          "orig_len": 711,
+          "exons_1based": [
+            [
+              1,
+              711
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 236
+        },
+        {
+          "seq_id": "taxon_4",
+          "strand": "+",
+          "orig_len": 747,
+          "exons_1based": [
+            [
+              1,
+              747
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 248
+        },
+        {
+          "seq_id": "taxon_5",
+          "strand": "+",
+          "orig_len": 915,
+          "exons_1based": [
+            [
+              1,
+              915
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 304
+        },
+        {
+          "seq_id": "taxon_6",
+          "strand": "+",
+          "orig_len": 984,
+          "exons_1based": [
+            [
+              1,
+              984
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 327
+        },
+        {
+          "seq_id": "taxon_7",
+          "strand": "+",
+          "orig_len": 864,
+          "exons_1based": [
+            [
+              1,
+              864
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 287
+        },
+        {
+          "seq_id": "taxon_8",
+          "strand": "+",
+          "orig_len": 888,
+          "exons_1based": [
+            [
+              1,
+              888
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 295
+        }
+      ]
+    },
+    {
+      "family": "repeat_oa_2",
+      "tier": 4,
+      "table": 1,
+      "mode": "clean_cds",
+      "n_seqs": 8,
+      "mean_aa_id": 0.4257,
+      "has_exact_msa_truth": true,
+      "truth_genes": [
+        {
+          "seq_id": "taxon_1",
+          "strand": "+",
+          "orig_len": 813,
+          "exons_1based": [
+            [
+              1,
+              813
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 270
+        },
+        {
+          "seq_id": "taxon_2",
+          "strand": "+",
+          "orig_len": 735,
+          "exons_1based": [
+            [
+              1,
+              735
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 244
+        },
+        {
+          "seq_id": "taxon_3",
+          "strand": "+",
+          "orig_len": 837,
+          "exons_1based": [
+            [
+              1,
+              837
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 278
+        },
+        {
+          "seq_id": "taxon_4",
+          "strand": "+",
+          "orig_len": 885,
+          "exons_1based": [
+            [
+              1,
+              885
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 294
+        },
+        {
+          "seq_id": "taxon_5",
+          "strand": "+",
+          "orig_len": 897,
+          "exons_1based": [
+            [
+              1,
+              897
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 298
+        },
+        {
+          "seq_id": "taxon_6",
+          "strand": "+",
+          "orig_len": 837,
+          "exons_1based": [
+            [
+              1,
+              837
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 278
+        },
+        {
+          "seq_id": "taxon_7",
+          "strand": "+",
+          "orig_len": 774,
+          "exons_1based": [
+            [
+              1,
+              774
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 257
+        },
+        {
+          "seq_id": "taxon_8",
+          "strand": "+",
+          "orig_len": 846,
+          "exons_1based": [
+            [
+              1,
+              846
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 281
+        }
+      ]
+    },
+    {
+      "family": "repeat_oa_3",
+      "tier": 4,
+      "table": 1,
+      "mode": "clean_cds",
+      "n_seqs": 10,
+      "mean_aa_id": 0.5312,
+      "has_exact_msa_truth": true,
+      "truth_genes": [
+        {
+          "seq_id": "taxon_1",
+          "strand": "+",
+          "orig_len": 711,
+          "exons_1based": [
+            [
+              1,
+              711
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 236
+        },
+        {
+          "seq_id": "taxon_2",
+          "strand": "+",
+          "orig_len": 699,
+          "exons_1based": [
+            [
+              1,
+              699
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 232
+        },
+        {
+          "seq_id": "taxon_3",
+          "strand": "+",
+          "orig_len": 696,
+          "exons_1based": [
+            [
+              1,
+              696
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 231
+        },
+        {
+          "seq_id": "taxon_4",
+          "strand": "+",
+          "orig_len": 666,
+          "exons_1based": [
+            [
+              1,
+              666
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 221
+        },
+        {
+          "seq_id": "taxon_5",
+          "strand": "+",
+          "orig_len": 657,
+          "exons_1based": [
+            [
+              1,
+              657
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 218
+        },
+        {
+          "seq_id": "taxon_6",
+          "strand": "+",
+          "orig_len": 744,
+          "exons_1based": [
+            [
+              1,
+              744
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 247
+        },
+        {
+          "seq_id": "taxon_7",
+          "strand": "+",
+          "orig_len": 813,
+          "exons_1based": [
+            [
+              1,
+              813
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 270
+        },
+        {
+          "seq_id": "taxon_8",
+          "strand": "+",
+          "orig_len": 891,
+          "exons_1based": [
+            [
+              1,
+              891
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 296
+        },
+        {
+          "seq_id": "taxon_9",
+          "strand": "+",
+          "orig_len": 840,
+          "exons_1based": [
+            [
+              1,
+              840
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 279
+        },
+        {
+          "seq_id": "taxon_10",
+          "strand": "+",
+          "orig_len": 849,
+          "exons_1based": [
+            [
+              1,
+              849
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 282
+        }
+      ]
+    },
+    {
+      "family": "real_HBB",
+      "tier": 4,
+      "table": 1,
+      "mode": "clean_cds",
+      "n_seqs": 4,
+      "has_exact_msa_truth": false
+    },
+    {
+      "family": "real_SOD1",
+      "tier": 4,
+      "table": 1,
+      "mode": "clean_cds",
+      "n_seqs": 6,
+      "has_exact_msa_truth": false
+    },
+    {
+      "family": "real_CYCS",
+      "tier": 4,
+      "table": 1,
+      "mode": "clean_cds",
+      "n_seqs": 4,
+      "has_exact_msa_truth": false
+    },
+    {
+      "family": "real_LYZ",
+      "tier": 4,
+      "table": 1,
+      "mode": "clean_cds",
+      "n_seqs": 5,
+      "has_exact_msa_truth": false
+    }
+  ]
+}

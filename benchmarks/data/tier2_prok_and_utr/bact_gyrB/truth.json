@@ -1,0 +1,87 @@
+{
+  "family": "bact_gyrB",
+  "tier": 2,
+  "table": 11,
+  "mode": "transcript",
+  "n_seqs": 5,
+  "mean_seq_len": 3225.0,
+  "mean_exons": 1.0,
+  "mean_aa_len": 747.0,
+  "truth_genes": [
+    {
+      "seq_id": "Escherichia_coli_NC_000913_3877166_3880658",
+      "strand": "-",
+      "orig_len": 3493,
+      "exons_1based": [
+        [
+          540,
+          2954
+        ]
+      ],
+      "cds_len": 2412,
+      "aa_len": 804,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Pseudomonas_aeruginosa_NC_002516_3737_7233",
+      "strand": "+",
+      "orig_len": 3497,
+      "exons_1based": [
+        [
+          539,
+          2959
+        ]
+      ],
+      "cds_len": 2418,
+      "aa_len": 806,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Salmonella_enterica_NC_003197_4038472_4041689",
+      "strand": "+",
+      "orig_len": 3218,
+      "exons_1based": [
+        [
+          408,
+          2822
+        ]
+      ],
+      "cds_len": 2412,
+      "aa_len": 804,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Mycobacterium_tuberculosis_NC_000962_4703_7804",
+      "strand": "+",
+      "orig_len": 3102,
+      "exons_1based": [
+        [
+          538,
+          2565
+        ]
+      ],
+      "cds_len": 2025,
+      "aa_len": 675,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Listeria_monocytogenes_NC_003210_5593_8407",
+      "strand": "+",
+      "orig_len": 2815,
+      "exons_1based": [
+        [
+          438,
+          2378
+        ]
+      ],
+      "cds_len": 1938,
+      "aa_len": 646,
+      "n_exons": 1,
+      "has_stop": true
+    }
+  ]
+}

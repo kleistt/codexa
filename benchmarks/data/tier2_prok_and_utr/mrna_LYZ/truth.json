@@ -1,0 +1,102 @@
+{
+  "family": "mrna_LYZ",
+  "tier": 2,
+  "table": 1,
+  "mode": "transcript",
+  "n_seqs": 6,
+  "mean_seq_len": 1259.2,
+  "mean_exons": 1.0,
+  "mean_aa_len": 147.5,
+  "truth_genes": [
+    {
+      "seq_id": "Homo_sapiens_NM_000239",
+      "strand": "+",
+      "orig_len": 1490,
+      "exons_1based": [
+        [
+          29,
+          475
+        ]
+      ],
+      "cds_len": 444,
+      "aa_len": 148,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Mus_musculus_NM_013590",
+      "strand": "-",
+      "orig_len": 1282,
+      "exons_1based": [
+        [
+          806,
+          1252
+        ]
+      ],
+      "cds_len": 444,
+      "aa_len": 148,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Rattus_norvegicus_NM_012771",
+      "strand": "+",
+      "orig_len": 1219,
+      "exons_1based": [
+        [
+          31,
+          477
+        ]
+      ],
+      "cds_len": 444,
+      "aa_len": 148,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Bos_taurus_NM_001078159",
+      "strand": "+",
+      "orig_len": 1707,
+      "exons_1based": [
+        [
+          31,
+          477
+        ]
+      ],
+      "cds_len": 444,
+      "aa_len": 148,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Sus_scrofa_NM_214392",
+      "strand": "-",
+      "orig_len": 1269,
+      "exons_1based": [
+        [
+          765,
+          1205
+        ]
+      ],
+      "cds_len": 438,
+      "aa_len": 146,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Gallus_gallus_NM_205281",
+      "strand": "+",
+      "orig_len": 588,
+      "exons_1based": [
+        [
+          32,
+          475
+        ]
+      ],
+      "cds_len": 441,
+      "aa_len": 147,
+      "n_exons": 1,
+      "has_stop": true
+    }
+  ]
+}

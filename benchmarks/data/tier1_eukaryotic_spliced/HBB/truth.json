@@ -1,0 +1,150 @@
+{
+  "family": "HBB",
+  "tier": 1,
+  "table": 1,
+  "mode": "genomic",
+  "n_seqs": 6,
+  "mean_seq_len": 2225.7,
+  "mean_exons": 3.0,
+  "mean_aa_len": 146.7,
+  "truth_genes": [
+    {
+      "seq_id": "Homo_sapiens_NC_000011_5225072_5227463",
+      "strand": "-",
+      "orig_len": 2392,
+      "exons_1based": [
+        [
+          527,
+          655
+        ],
+        [
+          1506,
+          1728
+        ],
+        [
+          1859,
+          1950
+        ]
+      ],
+      "cds_len": 441,
+      "aa_len": 147,
+      "n_exons": 3,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Bos_taurus_NC_037342_48361946_48364404",
+      "strand": "-",
+      "orig_len": 2459,
+      "exons_1based": [
+        [
+          534,
+          662
+        ],
+        [
+          1563,
+          1785
+        ],
+        [
+          1914,
+          1999
+        ]
+      ],
+      "cds_len": 435,
+      "aa_len": 145,
+      "n_exons": 3,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Sus_scrofa_NC_139391_4631673_4633815",
+      "strand": "-",
+      "orig_len": 2143,
+      "exons_1based": [
+        [
+          445,
+          573
+        ],
+        [
+          1216,
+          1438
+        ],
+        [
+          1556,
+          1647
+        ]
+      ],
+      "cds_len": 441,
+      "aa_len": 147,
+      "n_exons": 3,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Equus_caballus_NC_091690_76380095_76381831",
+      "strand": "-",
+      "orig_len": 1737,
+      "exons_1based": [
+        [
+          271,
+          399
+        ],
+        [
+          1025,
+          1247
+        ],
+        [
+          1376,
+          1467
+        ]
+      ],
+      "cds_len": 441,
+      "aa_len": 147,
+      "n_exons": 3,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Macaca_mulatta_NC_133419_70415124_70417515",
+      "strand": "-",
+      "orig_len": 2392,
+      "exons_1based": [
+        [
+          485,
+          613
+        ],
+        [
+          1473,
+          1695
+        ],
+        [
+          1826,
+          1917
+        ]
+      ],
+      "cds_len": 441,
+      "aa_len": 147,
+      "n_exons": 3,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Pan_troglodytes_NC_072407_9356729_9358959",
+      "strand": "-",
+      "orig_len": 2231,
+      "exons_1based": [
+        [
+          441,
+          569
+        ],
+        [
+          1420,
+          1642
+        ],
+        [
+          1773,
+          1864
+        ]
+      ],
+      "cds_len": 441,
+      "aa_len": 147,
+      "n_exons": 3,
+      "has_stop": true
+    }
+  ]
+}

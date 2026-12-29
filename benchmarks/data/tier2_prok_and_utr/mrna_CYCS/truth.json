@@ -1,0 +1,117 @@
+{
+  "family": "mrna_CYCS",
+  "tier": 2,
+  "table": 1,
+  "mode": "transcript",
+  "n_seqs": 7,
+  "mean_seq_len": 2128.0,
+  "mean_exons": 1.0,
+  "mean_aa_len": 105.0,
+  "truth_genes": [
+    {
+      "seq_id": "Homo_sapiens_NM_018947",
+      "strand": "+",
+      "orig_len": 5432,
+      "exons_1based": [
+        [
+          70,
+          387
+        ]
+      ],
+      "cds_len": 315,
+      "aa_len": 105,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Mus_musculus_NM_007808",
+      "strand": "-",
+      "orig_len": 3154,
+      "exons_1based": [
+        [
+          2675,
+          2992
+        ]
+      ],
+      "cds_len": 315,
+      "aa_len": 105,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Rattus_norvegicus_NM_012839",
+      "strand": "+",
+      "orig_len": 1228,
+      "exons_1based": [
+        [
+          76,
+          393
+        ]
+      ],
+      "cds_len": 315,
+      "aa_len": 105,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Bos_taurus_NM_001046061",
+      "strand": "+",
+      "orig_len": 990,
+      "exons_1based": [
+        [
+          130,
+          447
+        ]
+      ],
+      "cds_len": 315,
+      "aa_len": 105,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Canis_lupus_NM_001197045",
+      "strand": "-",
+      "orig_len": 1330,
+      "exons_1based": [
+        [
+          879,
+          1196
+        ]
+      ],
+      "cds_len": 315,
+      "aa_len": 105,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Sus_scrofa_NM_001129970",
+      "strand": "+",
+      "orig_len": 1327,
+      "exons_1based": [
+        [
+          88,
+          405
+        ]
+      ],
+      "cds_len": 315,
+      "aa_len": 105,
+      "n_exons": 1,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Gallus_gallus_NM_001398298",
+      "strand": "+",
+      "orig_len": 1435,
+      "exons_1based": [
+        [
+          69,
+          386
+        ]
+      ],
+      "cds_len": 315,
+      "aa_len": 105,
+      "n_exons": 1,
+      "has_stop": true
+    }
+  ]
+}

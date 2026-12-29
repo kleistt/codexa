@@ -1,0 +1,150 @@
+{
+  "family": "MB",
+  "tier": 1,
+  "table": 1,
+  "mode": "genomic",
+  "n_seqs": 6,
+  "mean_seq_len": 9022.8,
+  "mean_exons": 3.0,
+  "mean_aa_len": 152.8,
+  "truth_genes": [
+    {
+      "seq_id": "Rattus_norvegicus_NC_086025_110640098_110648155",
+      "strand": "-",
+      "orig_len": 8058,
+      "exons_1based": [
+        [
+          869,
+          1015
+        ],
+        [
+          2469,
+          2691
+        ],
+        [
+          7524,
+          7618
+        ]
+      ],
+      "cds_len": 462,
+      "aa_len": 154,
+      "n_exons": 3,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Bos_taurus_NC_037332_73813700_73825416",
+      "strand": "+",
+      "orig_len": 11717,
+      "exons_1based": [
+        [
+          535,
+          629
+        ],
+        [
+          5974,
+          6196
+        ],
+        [
+          10561,
+          10707
+        ]
+      ],
+      "cds_len": 462,
+      "aa_len": 154,
+      "n_exons": 3,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Canis_lupus_NC_144002_31021282_31031430",
+      "strand": "+",
+      "orig_len": 10149,
+      "exons_1based": [
+        [
+          387,
+          481
+        ],
+        [
+          5364,
+          5586
+        ],
+        [
+          9151,
+          9297
+        ]
+      ],
+      "cds_len": 462,
+      "aa_len": 154,
+      "n_exons": 3,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Sus_scrofa_NC_139387_11941291_11953060",
+      "strand": "+",
+      "orig_len": 11770,
+      "exons_1based": [
+        [
+          400,
+          494
+        ],
+        [
+          6236,
+          6458
+        ],
+        [
+          10698,
+          10844
+        ]
+      ],
+      "cds_len": 462,
+      "aa_len": 154,
+      "n_exons": 3,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Gallus_gallus_NC_052532_52046272_52050520",
+      "strand": "-",
+      "orig_len": 4249,
+      "exons_1based": [
+        [
+          523,
+          669
+        ],
+        [
+          1580,
+          1802
+        ],
+        [
+          3818,
+          3912
+        ]
+      ],
+      "cds_len": 462,
+      "aa_len": 154,
+      "n_exons": 3,
+      "has_stop": true
+    },
+    {
+      "seq_id": "Danio_rerio_NC_141021_57851489_57859682",
+      "strand": "+",
+      "orig_len": 8194,
+      "exons_1based": [
+        [
+          3497,
+          3579
+        ],
+        [
+          4216,
+          4435
+        ],
+        [
+          6795,
+          6935
+        ]
+      ],
+      "cds_len": 441,
+      "aa_len": 147,
+      "n_exons": 3,
+      "has_stop": true
+    }
+  ]
+}

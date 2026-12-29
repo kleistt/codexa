@@ -1,0 +1,8 @@
+{
+  "family": "real_HBB",
+  "tier": 4,
+  "table": 1,
+  "mode": "clean_cds",
+  "n_seqs": 4,
+  "has_exact_msa_truth": false
+}
