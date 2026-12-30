@@ -1,0 +1,21 @@
+##gff-version 3
+pair_euk_t1	CODEXA_TRUTH	gene	616	3515	.	+	.	ID=gene_1;Name=pair_euk_t1;partial_5p=false;partial_3p=false
+pair_euk_t1	CODEXA_TRUTH	mRNA	616	3515	.	+	.	ID=mrna_1;Parent=gene_1;codons=239;exons=3;introns=2;frameshifts=0;stop_codon_included=true
+pair_euk_t1	CODEXA_TRUTH	exon	616	855	.	+	.	ID=mrna_1.exon1;Parent=mrna_1
+pair_euk_t1	CODEXA_TRUTH	CDS	616	855	.	+	0	ID=mrna_1.cds1;Parent=mrna_1
+pair_euk_t1	CODEXA_TRUTH	exon	1919	2163	.	+	.	ID=mrna_1.exon2;Parent=mrna_1
+pair_euk_t1	CODEXA_TRUTH	CDS	1919	2163	.	+	0	ID=mrna_1.cds2;Parent=mrna_1
+pair_euk_t1	CODEXA_TRUTH	exon	3281	3515	.	+	.	ID=mrna_1.exon3;Parent=mrna_1
+pair_euk_t1	CODEXA_TRUTH	CDS	3281	3515	.	+	1	ID=mrna_1.cds3;Parent=mrna_1
+pair_euk_t1	CODEXA_TRUTH	intron	856	1918	.	+	.	ID=mrna_1.intron1;Parent=mrna_1;phase=0;splice_class=U2GtAg;donor=GT;acceptor=AG
+pair_euk_t1	CODEXA_TRUTH	intron	2164	3280	.	+	.	ID=mrna_1.intron2;Parent=mrna_1;phase=2;splice_class=U2GtAg;donor=GT;acceptor=AG
+pair_euk_t2	CODEXA_TRUTH	gene	707	3849	.	-	.	ID=gene_2;Name=pair_euk_t2;partial_5p=false;partial_3p=false
+pair_euk_t2	CODEXA_TRUTH	mRNA	707	3849	.	-	.	ID=mrna_2;Parent=gene_2;codons=240;exons=3;introns=2;frameshifts=0;stop_codon_included=true
+pair_euk_t2	CODEXA_TRUTH	exon	3610	3849	.	-	.	ID=mrna_2.exon1;Parent=mrna_2
+pair_euk_t2	CODEXA_TRUTH	CDS	3610	3849	.	-	0	ID=mrna_2.cds1;Parent=mrna_2
+pair_euk_t2	CODEXA_TRUTH	exon	2020	2261	.	-	.	ID=mrna_2.exon2;Parent=mrna_2
+pair_euk_t2	CODEXA_TRUTH	CDS	2020	2261	.	-	0	ID=mrna_2.cds2;Parent=mrna_2
+pair_euk_t2	CODEXA_TRUTH	exon	707	947	.	-	.	ID=mrna_2.exon3;Parent=mrna_2
+pair_euk_t2	CODEXA_TRUTH	CDS	707	947	.	-	1	ID=mrna_2.cds3;Parent=mrna_2
+pair_euk_t2	CODEXA_TRUTH	intron	2262	3609	.	-	.	ID=mrna_2.intron1;Parent=mrna_2;phase=0;splice_class=U2GtAg;donor=GT;acceptor=AG
+pair_euk_t2	CODEXA_TRUTH	intron	948	2019	.	-	.	ID=mrna_2.intron2;Parent=mrna_2;phase=2;splice_class=U2GtAg;donor=GT;acceptor=AG

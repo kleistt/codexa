@@ -1,0 +1,132 @@
+{
+  "family": "stress_znf_repeats",
+  "tier": 5,
+  "table": 1,
+  "mode": "genomic",
+  "description": "N=6 genomic loci encoding a 12-copy C2H2 zinc-finger tandem repeat protein (C-X2-C-X12-H-X3-H)",
+  "n_seqs": 6,
+  "mean_seq_len": 4524.5,
+  "mean_exons": 2.0,
+  "mean_aa_len": 362.0,
+  "mean_aa_id": 0.6434,
+  "has_exact_msa_truth": true,
+  "has_truth_gff": true,
+  "total_frameshifts": 0,
+  "truth_genes": [
+    {
+      "seq_id": "znf12_t1",
+      "strand": "+",
+      "orig_len": 4815,
+      "exons_1based": [
+        [
+          715,
+          792
+        ],
+        [
+          2893,
+          3909
+        ]
+      ],
+      "n_exons": 2,
+      "n_fs": 0,
+      "aa_len": 364,
+      "has_stop": true
+    },
+    {
+      "seq_id": "znf12_t2",
+      "strand": "+",
+      "orig_len": 4164,
+      "exons_1based": [
+        [
+          732,
+          809
+        ],
+        [
+          2486,
+          3496
+        ]
+      ],
+      "n_exons": 2,
+      "n_fs": 0,
+      "aa_len": 362,
+      "has_stop": true
+    },
+    {
+      "seq_id": "znf12_t3",
+      "strand": "-",
+      "orig_len": 4322,
+      "exons_1based": [
+        [
+          3568,
+          3645
+        ],
+        [
+          939,
+          1946
+        ]
+      ],
+      "n_exons": 2,
+      "n_fs": 0,
+      "aa_len": 361,
+      "has_stop": true
+    },
+    {
+      "seq_id": "znf12_t4",
+      "strand": "-",
+      "orig_len": 4516,
+      "exons_1based": [
+        [
+          3684,
+          3761
+        ],
+        [
+          823,
+          1830
+        ]
+      ],
+      "n_exons": 2,
+      "n_fs": 0,
+      "aa_len": 361,
+      "has_stop": true
+    },
+    {
+      "seq_id": "znf12_t5",
+      "strand": "+",
+      "orig_len": 4585,
+      "exons_1based": [
+        [
+          843,
+          920
+        ],
+        [
+          2587,
+          3597
+        ]
+      ],
+      "n_exons": 2,
+      "n_fs": 0,
+      "aa_len": 362,
+      "has_stop": true
+    },
+    {
+      "seq_id": "znf12_t6",
+      "strand": "-",
+      "orig_len": 4745,
+      "exons_1based": [
+        [
+          3750,
+          3827
+        ],
+        [
+          690,
+          1700
+        ]
+      ],
+      "n_exons": 2,
+      "n_fs": 0,
+      "aa_len": 362,
+      "has_stop": true
+    }
+  ],
+  "znf_copies": 12
+}

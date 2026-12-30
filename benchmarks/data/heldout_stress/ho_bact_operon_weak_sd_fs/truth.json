@@ -1,0 +1,107 @@
+{
+  "family": "ho_bact_operon_weak_sd_fs",
+  "tier": 5,
+  "table": 11,
+  "mode": "genomic",
+  "description": "Held-out N=6 Table-11 3-gene operon with weak/variable Shine-Dalgarno RBS and 1 planted -1 deletion frameshift",
+  "n_seqs": 6,
+  "mean_seq_len": 1793.7,
+  "mean_exons": 1.0,
+  "mean_aa_len": 210.2,
+  "mean_aa_id": 0.693,
+  "has_exact_msa_truth": true,
+  "has_truth_gff": true,
+  "total_frameshifts": 1,
+  "truth_genes": [
+    {
+      "seq_id": "hoop_t1",
+      "strand": "+",
+      "orig_len": 1792,
+      "exons_1based": [
+        [
+          585,
+          1217
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 210,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hoop_t2",
+      "strand": "-",
+      "orig_len": 1795,
+      "exons_1based": [
+        [
+          576,
+          1207
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 1,
+      "aa_len": 210,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hoop_t3",
+      "strand": "+",
+      "orig_len": 1795,
+      "exons_1based": [
+        [
+          588,
+          1220
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 210,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hoop_t4",
+      "strand": "+",
+      "orig_len": 1797,
+      "exons_1based": [
+        [
+          587,
+          1222
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 211,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hoop_t5",
+      "strand": "-",
+      "orig_len": 1789,
+      "exons_1based": [
+        [
+          576,
+          1208
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 210,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hoop_t6",
+      "strand": "-",
+      "orig_len": 1794,
+      "exons_1based": [
+        [
+          576,
+          1208
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 210,
+      "has_stop": true
+    }
+  ]
+}

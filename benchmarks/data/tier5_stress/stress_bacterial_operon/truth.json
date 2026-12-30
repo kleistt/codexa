@@ -1,0 +1,110 @@
+{
+  "family": "stress_bacterial_operon",
+  "tier": 5,
+  "table": 11,
+  "mode": "genomic",
+  "description": "N=6 Table 11 bacterial loci with longer upstream decoy ORF, GTG alt start + AGGAGG RBS, and ATGA/GTGA operon overlaps",
+  "n_seqs": 6,
+  "mean_seq_len": 2473.3,
+  "mean_exons": 1.0,
+  "mean_aa_len": 200.7,
+  "mean_aa_id": 0.6202,
+  "has_exact_msa_truth": true,
+  "has_truth_gff": true,
+  "total_frameshifts": 0,
+  "truth_genes": [
+    {
+      "seq_id": "operon_t1",
+      "strand": "+",
+      "orig_len": 2457,
+      "exons_1based": [
+        [
+          1142,
+          1744
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 200,
+      "has_stop": true
+    },
+    {
+      "seq_id": "operon_t2",
+      "strand": "-",
+      "orig_len": 2444,
+      "exons_1based": [
+        [
+          789,
+          1391
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 200,
+      "has_stop": true
+    },
+    {
+      "seq_id": "operon_t3",
+      "strand": "+",
+      "orig_len": 2457,
+      "exons_1based": [
+        [
+          1141,
+          1749
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 202,
+      "has_stop": true
+    },
+    {
+      "seq_id": "operon_t4",
+      "strand": "-",
+      "orig_len": 2523,
+      "exons_1based": [
+        [
+          817,
+          1425
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 202,
+      "has_stop": true
+    },
+    {
+      "seq_id": "operon_t5",
+      "strand": "+",
+      "orig_len": 2501,
+      "exons_1based": [
+        [
+          1137,
+          1739
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 200,
+      "has_stop": true
+    },
+    {
+      "seq_id": "operon_t6",
+      "strand": "-",
+      "orig_len": 2458,
+      "exons_1based": [
+        [
+          741,
+          1343
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 200,
+      "has_stop": true
+    }
+  ],
+  "alt_start": "GTG",
+  "rbs_motif": "AGGAGG",
+  "overlap_motif": "ATGA"
+}

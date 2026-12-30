@@ -11,17 +11,58 @@ pub struct FastaRecord {
     pub seq: Vec<u8>,
 }
 
-/// Reads FASTA records, uppercasing nucleotides and converting RNA 'U' to 'T'.
-pub fn read_fasta(path: &Path) -> Result<Vec<FastaRecord>, String> {
+fn is_valid_raw_iupac_nt(u: u8) -> bool {
+    matches!(
+        u,
+        b'A' | b'C'
+            | b'G'
+            | b'T'
+            | b'U'
+            | b'N'
+            | b'R'
+            | b'Y'
+            | b'S'
+            | b'W'
+            | b'K'
+            | b'M'
+            | b'B'
+            | b'D'
+            | b'H'
+            | b'V'
+    )
+}
+
+fn is_valid_aligned_char(u: u8) -> bool {
+    is_valid_raw_iupac_nt(u)
+        || matches!(
+            u,
+            b'-' | b'!'
+                | b'*'
+                | b'.'
+                | b'X'
+                | b'E'
+                | b'F'
+                | b'I'
+                | b'L'
+                | b'P'
+                | b'Q'
+                | b'Z'
+                | b'J'
+                | b'O'
+        )
+}
+
+fn read_fasta_internal(path: &Path, allow_aligned_chars: bool) -> Result<Vec<FastaRecord>, String> {
     let file =
         File::open(path).map_err(|e| format!("Failed to open '{}': {}", path.display(), e))?;
     let reader = BufReader::new(file);
     let mut records = Vec::new();
+    let mut seen_ids = std::collections::BTreeSet::new();
     let mut cur_id: Option<String> = None;
     let mut cur_desc = String::new();
     let mut cur_seq = Vec::new();
 
-    for line_res in reader.lines() {
+    for (line_no, line_res) in reader.lines().enumerate() {
         let line = line_res.map_err(|e| format!("Read error in '{}': {}", path.display(), e))?;
         let trimmed = line.trim();
         if trimmed.is_empty() {
@@ -36,17 +77,56 @@ pub fn read_fasta(path: &Path) -> Result<Vec<FastaRecord>, String> {
                 });
             }
             let mut parts = rest.split_whitespace();
-            let id = parts.next().unwrap_or("seq").to_string();
+            let id = parts
+                .next()
+                .filter(|s| !s.is_empty())
+                .ok_or_else(|| {
+                    format!(
+                        "Empty FASTA sequence header at {}:{}",
+                        path.display(),
+                        line_no + 1
+                    )
+                })?
+                .to_string();
+            if !seen_ids.insert(id.clone()) {
+                return Err(format!(
+                    "Duplicate FASTA sequence ID '{}' in '{}' (line {})",
+                    id,
+                    path.display(),
+                    line_no + 1
+                ));
+            }
             cur_desc = rest.to_string();
             cur_id = Some(id);
-        } else if cur_id.is_some() {
+        } else if let Some(ref active_id) = cur_id {
             for &b in trimmed.as_bytes() {
                 if b.is_ascii_whitespace() {
                     continue;
                 }
                 let u = b.to_ascii_uppercase();
+                let valid = if allow_aligned_chars {
+                    is_valid_aligned_char(u)
+                } else {
+                    is_valid_raw_iupac_nt(u)
+                };
+                if !valid {
+                    return Err(format!(
+                        "Invalid character '{}' (0x{:02x}) in sequence '{}' at {}:{}",
+                        if b.is_ascii_graphic() { b as char } else { '?' },
+                        b,
+                        active_id,
+                        path.display(),
+                        line_no + 1
+                    ));
+                }
                 cur_seq.push(if u == b'U' { b'T' } else { u });
             }
+        } else {
+            return Err(format!(
+                "Unexpected sequence data before first '>' FASTA header at {}:{}",
+                path.display(),
+                line_no + 1
+            ));
         }
     }
     if let Some(id) = cur_id.take() {
@@ -62,9 +142,15 @@ pub fn read_fasta(path: &Path) -> Result<Vec<FastaRecord>, String> {
     Ok(records)
 }
 
-/// Reads an aligned FASTA file preserving '-' gap characters.
+/// Reads raw nucleotide FASTA records, uppercasing nucleotides, converting RNA 'U' to 'T',
+/// and strictly rejecting duplicate sequence IDs and non-IUPAC characters.
+pub fn read_fasta(path: &Path) -> Result<Vec<FastaRecord>, String> {
+    read_fasta_internal(path, false)
+}
+
+/// Reads an aligned FASTA file preserving '-' gap and '!' frameshift pad characters.
 pub fn read_aligned_fasta(path: &Path) -> Result<Vec<(String, Vec<u8>)>, String> {
-    let recs = read_fasta(path)?;
+    let recs = read_fasta_internal(path, true)?;
     let aln_len = recs[0].seq.len();
     for r in &recs {
         if r.seq.len() != aln_len {
@@ -197,10 +283,27 @@ pub fn write_gff3(path: &Path, genes: &[DiscoveredGene]) -> Result<(), String> {
         )
         .map_err(|e| e.to_string())?;
 
+        let stop_incl = g.terminal_stop.is_some();
+        let alt_start_attr = match g.alt_start_codon() {
+            Some(c) => format!(";alt_start={}", c),
+            None => String::new(),
+        };
         writeln!(
             w,
-            "{}\tCODEXA\tmRNA\t{}\t{}\t{:.2}\t{}\t.\tID={};Parent={};codons={};exons={};introns={};frameshifts={}",
-            g.seq_id, gs, ge, g.total_score, st, tid, gid, g.codons.len(), g.exons.len(), g.introns.len(), g.frameshifts.len()
+            "{}\tCODEXA\tmRNA\t{}\t{}\t{:.2}\t{}\t.\tID={};Parent={};codons={};exons={};introns={};frameshifts={};stop_codon_included={}{}",
+            g.seq_id,
+            gs,
+            ge,
+            g.total_score,
+            st,
+            tid,
+            gid,
+            g.codons.len(),
+            g.exons.len(),
+            g.introns.len(),
+            g.frameshifts.len(),
+            stop_incl,
+            alt_start_attr
         )
         .map_err(|e| e.to_string())?;
 
@@ -245,24 +348,192 @@ pub fn write_gff3(path: &Path, genes: &[DiscoveredGene]) -> Result<(), String> {
             let (is, ie) = g.to_gff_coords(intr.start, intr.end);
             writeln!(
                 w,
-                "{}\tCODEXA\tintron\t{}\t{}\t{:.2}\t{}\t.\tID={}.intron{};Parent={};phase={};donor={};acceptor={}",
-                g.seq_id, is, ie, intr.score, st, tid, ii + 1, tid, intr.phase, intr.donor, intr.acceptor
+                "{}\tCODEXA\tintron\t{}\t{}\t{:.2}\t{}\t.\tID={}.intron{};Parent={};phase={};splice_class={};donor={};acceptor={}",
+                g.seq_id,
+                is,
+                ie,
+                intr.score,
+                st,
+                tid,
+                ii + 1,
+                tid,
+                intr.phase,
+                intr.splice_class.as_str(),
+                intr.donor,
+                intr.acceptor
             )
             .map_err(|e| e.to_string())?;
         }
 
         for (fi, fs) in g.frameshifts.iter().enumerate() {
-            let span = if fs.shift > 0 { fs.shift as usize } else { 1 };
+            let span = match fs.kind {
+                crate::genetic_code::FrameshiftKind::Ins1 => 1usize,
+                crate::genetic_code::FrameshiftKind::Ins2 => 2usize,
+                crate::genetic_code::FrameshiftKind::Del1 => 2usize,
+                crate::genetic_code::FrameshiftKind::Del2 => 1usize,
+            };
             let (fps, fpe) = g.to_gff_coords(fs.position, (fs.position + span).min(g.orig_len));
+            let pm_str = format!(
+                "{}{}{}",
+                (fs.pad_mask >> 0) & 1,
+                (fs.pad_mask >> 1) & 1,
+                (fs.pad_mask >> 2) & 1
+            );
             writeln!(
                 w,
-                "{}\tCODEXA\tframeshift\t{}\t{}\t.\t{}\t.\tID={}.fs{};Parent={};shift={};codon_index={}",
-                g.seq_id, fps, fpe, st, tid, fi + 1, tid, fs.shift, fs.codon_index
+                "{}\tCODEXA\tframeshift\t{}\t{}\t.\t{}\t.\tID={}.fs{};Parent={};shift={};codon_index={};real_nt={};missing_nt={};pad_mask={};ambiguous_slot={}",
+                g.seq_id,
+                fps,
+                fpe,
+                st,
+                tid,
+                fi + 1,
+                tid,
+                fs.shift,
+                fs.codon_index,
+                fs.real_nt,
+                fs.missing_nt,
+                pm_str,
+                fs.ambiguous_slot
             )
             .map_err(|e| e.to_string())?;
         }
     }
     w.flush().map_err(|e| e.to_string())
+}
+
+#[derive(Clone, Debug)]
+pub struct ParsedGffFrameshift {
+    pub start_1b: usize,
+    pub end_1b: usize,
+    pub shift: i8,
+    pub codon_index: usize,
+    pub real_nt: u8,
+    pub missing_nt: u8,
+    pub pad_mask: u8,
+    pub ambiguous_slot: bool,
+}
+
+#[derive(Clone, Debug)]
+pub struct ParsedGffGene {
+    pub seq_id: String,
+    pub strand: crate::genetic_code::Strand,
+    /// 1-based inclusive CDS intervals sorted ascending on original sequence.
+    pub cds_exons_1b: Vec<(usize, usize)>,
+    /// 1-based inclusive intron intervals sorted ascending on original sequence.
+    pub introns_1b: Vec<(usize, usize)>,
+    pub frameshifts: Vec<ParsedGffFrameshift>,
+    pub stop_codon_included: Option<bool>,
+}
+
+/// Parses a GFF3 file into per-sequence gene structures (supporting both CODEXA v0.1/v0.2 and standard RefSeq GFF3).
+pub fn parse_gff3(path: &Path) -> Result<std::collections::BTreeMap<String, ParsedGffGene>, String> {
+    let file =
+        File::open(path).map_err(|e| format!("Failed to open GFF3 '{}': {}", path.display(), e))?;
+    let reader = BufReader::new(file);
+    let mut map: std::collections::BTreeMap<String, ParsedGffGene> = std::collections::BTreeMap::new();
+
+    for line_res in reader.lines() {
+        let line = line_res.map_err(|e| e.to_string())?;
+        let trimmed = line.trim();
+        if trimmed.is_empty() || trimmed.starts_with('#') {
+            continue;
+        }
+        let parts: Vec<&str> = trimmed.split('\t').collect();
+        if parts.len() < 9 {
+            continue;
+        }
+        let sid = parts[0].to_string();
+        let ftype = parts[2];
+        let s1: usize = parts[3]
+            .parse()
+            .map_err(|_| format!("Invalid GFF3 start '{}' in '{}'", parts[3], path.display()))?;
+        let e1: usize = parts[4]
+            .parse()
+            .map_err(|_| format!("Invalid GFF3 end '{}' in '{}'", parts[4], path.display()))?;
+        let strand = if parts[6] == "-" {
+            crate::genetic_code::Strand::Minus
+        } else {
+            crate::genetic_code::Strand::Plus
+        };
+        let attrs = parts[8];
+
+        let entry = map.entry(sid.clone()).or_insert_with(|| ParsedGffGene {
+            seq_id: sid,
+            strand,
+            cds_exons_1b: Vec::new(),
+            introns_1b: Vec::new(),
+            frameshifts: Vec::new(),
+            stop_codon_included: None,
+        });
+
+        let mut kv: std::collections::BTreeMap<&str, &str> = std::collections::BTreeMap::new();
+        for item in attrs.split(';') {
+            if let Some((k, v)) = item.split_once('=') {
+                kv.insert(k.trim(), v.trim());
+            }
+        }
+
+        match ftype {
+            "gene" => {
+                entry.strand = strand;
+            }
+            "mRNA" => {
+                entry.strand = strand;
+                if let Some(&v) = kv.get("stop_codon_included") {
+                    entry.stop_codon_included = Some(v == "true");
+                }
+            }
+            "CDS" => {
+                entry.strand = strand;
+                entry.cds_exons_1b.push((s1, e1));
+            }
+            "intron" => {
+                entry.introns_1b.push((s1, e1));
+            }
+            "frameshift" => {
+                let shift: i8 = kv.get("shift").and_then(|v| v.parse().ok()).unwrap_or(0);
+                let codon_index: usize = kv.get("codon_index").and_then(|v| v.parse().ok()).unwrap_or(0);
+                let kind = crate::genetic_code::FrameshiftKind::from_shift(shift);
+                let real_nt: u8 = kv.get("real_nt").and_then(|v| v.parse().ok()).unwrap_or(kind.real_nt());
+                let missing_nt: u8 = kv.get("missing_nt").and_then(|v| v.parse().ok()).unwrap_or(kind.missing_nt());
+                let pad_mask: u8 = kv.get("pad_mask").map(|s| {
+                    let b = s.as_bytes();
+                    if b.len() == 3 {
+                        ((b[0] == b'1') as u8) | (((b[1] == b'1') as u8) << 1) | (((b[2] == b'1') as u8) << 2)
+                    } else {
+                        s.parse::<u8>().unwrap_or(if shift == -1 { 0b100 } else if shift == -2 { 0b110 } else { 0 })
+                    }
+                }).unwrap_or(if shift == -1 { 0b100 } else if shift == -2 { 0b110 } else { 0 });
+                let ambiguous_slot = kv.get("ambiguous_slot").map(|&v| v == "true").unwrap_or(false);
+                entry.frameshifts.push(ParsedGffFrameshift {
+                    start_1b: s1,
+                    end_1b: e1,
+                    shift,
+                    codon_index,
+                    real_nt,
+                    missing_nt,
+                    pad_mask,
+                    ambiguous_slot,
+                });
+            }
+            _ => {}
+        }
+    }
+
+    for g in map.values_mut() {
+        g.cds_exons_1b.sort_unstable();
+        g.introns_1b.sort_unstable();
+        // If introns were not explicitly listed in RefSeq GFF3, infer from consecutive sorted CDS intervals.
+        if g.introns_1b.is_empty() && g.cds_exons_1b.len() >= 2 {
+            for w in g.cds_exons_1b.windows(2) {
+                if w[1].0 > w[0].1 + 1 {
+                    g.introns_1b.push((w[0].1 + 1, w[1].0 - 1));
+                }
+            }
+        }
+    }
+    Ok(map)
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -277,6 +548,18 @@ pub struct DiagnosticReport {
     pub discovery_ms: u64,
     pub alignment_ms: u64,
     pub global_expected_accuracy: f64,
+    #[serde(default)]
+    pub scaling_tier: String,
+    #[serde(default)]
+    pub n_pairs_computed: usize,
+    #[serde(default)]
+    pub kappa: f64,
+    #[serde(default)]
+    pub omega: f64,
+    #[serde(default)]
+    pub f_ns: f64,
+    #[serde(default)]
+    pub n_clusters: usize,
     pub genes: Vec<GeneSummary>,
 }
 

@@ -2,4 +2,5 @@
 __pycache__/
 *.pyc
 benchmarks/results/family_cache.json
+benchmarks/results/ref_msa_cache/
 *.tmp

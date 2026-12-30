@@ -1,0 +1,156 @@
+{
+  "family": "stress_extreme_gc3",
+  "tier": 5,
+  "table": 1,
+  "mode": "genomic",
+  "description": "N=6 spliced genomic loci with shared extreme GC3~0.90 compositional bias",
+  "n_seqs": 6,
+  "mean_seq_len": 3998.0,
+  "mean_exons": 3.0,
+  "mean_aa_len": 240.3,
+  "mean_aa_id": 0.3945,
+  "has_exact_msa_truth": true,
+  "has_truth_gff": true,
+  "total_frameshifts": 0,
+  "truth_genes": [
+    {
+      "seq_id": "gc3_90_t1",
+      "strand": "+",
+      "orig_len": 3935,
+      "exons_1based": [
+        [
+          569,
+          808
+        ],
+        [
+          1644,
+          1884
+        ],
+        [
+          2861,
+          3102
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 240,
+      "has_stop": true
+    },
+    {
+      "seq_id": "gc3_90_t2",
+      "strand": "-",
+      "orig_len": 4066,
+      "exons_1based": [
+        [
+          3202,
+          3441
+        ],
+        [
+          2144,
+          2384
+        ],
+        [
+          898,
+          1139
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 240,
+      "has_stop": true
+    },
+    {
+      "seq_id": "gc3_90_t3",
+      "strand": "-",
+      "orig_len": 3850,
+      "exons_1based": [
+        [
+          2815,
+          3054
+        ],
+        [
+          1507,
+          1750
+        ],
+        [
+          542,
+          783
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 241,
+      "has_stop": true
+    },
+    {
+      "seq_id": "gc3_90_t4",
+      "strand": "+",
+      "orig_len": 3994,
+      "exons_1based": [
+        [
+          896,
+          1135
+        ],
+        [
+          1837,
+          2080
+        ],
+        [
+          2951,
+          3192
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 241,
+      "has_stop": true
+    },
+    {
+      "seq_id": "gc3_90_t5",
+      "strand": "+",
+      "orig_len": 4481,
+      "exons_1based": [
+        [
+          684,
+          923
+        ],
+        [
+          2019,
+          2259
+        ],
+        [
+          3432,
+          3673
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 240,
+      "has_stop": true
+    },
+    {
+      "seq_id": "gc3_90_t6",
+      "strand": "-",
+      "orig_len": 3662,
+      "exons_1based": [
+        [
+          2808,
+          3047
+        ],
+        [
+          1612,
+          1852
+        ],
+        [
+          565,
+          806
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 240,
+      "has_stop": true
+    }
+  ],
+  "mean_gc3": 0.9216
+}

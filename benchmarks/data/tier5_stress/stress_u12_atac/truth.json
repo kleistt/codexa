@@ -1,0 +1,156 @@
+{
+  "family": "stress_u12_atac",
+  "tier": 5,
+  "table": 1,
+  "mode": "genomic",
+  "description": "N=6 eukaryotic loci with U12 AT-AC intron (ATATCCTT donor, TTCCTTRAY BPS -14bp, YAC acceptor) + U2 intron",
+  "n_seqs": 6,
+  "mean_seq_len": 4919.8,
+  "mean_exons": 3.0,
+  "mean_aa_len": 220.7,
+  "mean_aa_id": 0.5747,
+  "has_exact_msa_truth": true,
+  "has_truth_gff": true,
+  "total_frameshifts": 0,
+  "truth_genes": [
+    {
+      "seq_id": "u12_t1",
+      "strand": "+",
+      "orig_len": 4384,
+      "exons_1based": [
+        [
+          608,
+          820
+        ],
+        [
+          1986,
+          2227
+        ],
+        [
+          3455,
+          3665
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 221,
+      "has_stop": true
+    },
+    {
+      "seq_id": "u12_t2",
+      "strand": "+",
+      "orig_len": 5214,
+      "exons_1based": [
+        [
+          673,
+          885
+        ],
+        [
+          2318,
+          2559
+        ],
+        [
+          4091,
+          4301
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 221,
+      "has_stop": true
+    },
+    {
+      "seq_id": "u12_t3",
+      "strand": "-",
+      "orig_len": 5195,
+      "exons_1based": [
+        [
+          4185,
+          4397
+        ],
+        [
+          2842,
+          3083
+        ],
+        [
+          969,
+          1179
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 221,
+      "has_stop": true
+    },
+    {
+      "seq_id": "u12_t4",
+      "strand": "-",
+      "orig_len": 5166,
+      "exons_1based": [
+        [
+          4029,
+          4241
+        ],
+        [
+          2364,
+          2605
+        ],
+        [
+          693,
+          903
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 221,
+      "has_stop": true
+    },
+    {
+      "seq_id": "u12_t5",
+      "strand": "+",
+      "orig_len": 5163,
+      "exons_1based": [
+        [
+          919,
+          1128
+        ],
+        [
+          2221,
+          2462
+        ],
+        [
+          4140,
+          4350
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 220,
+      "has_stop": true
+    },
+    {
+      "seq_id": "u12_t6",
+      "strand": "-",
+      "orig_len": 4397,
+      "exons_1based": [
+        [
+          3369,
+          3578
+        ],
+        [
+          2095,
+          2336
+        ],
+        [
+          865,
+          1075
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 220,
+      "has_stop": true
+    }
+  ],
+  "has_u12_atac": true
+}

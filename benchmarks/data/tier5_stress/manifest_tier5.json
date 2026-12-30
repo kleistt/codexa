@@ -1,0 +1,6097 @@
+{
+  "schema_version": "tier5-stress-v2",
+  "seed": 20260220,
+  "n_families": 14,
+  "tier5": [
+    {
+      "family": "stress_50kb_microexon",
+      "tier": 5,
+      "table": 1,
+      "mode": "genomic",
+      "description": "N=6 ~50kb eukaryotic loci with 4 exons including planted 6-bp Phase-1 micro-exon and U2 GT-AG introns",
+      "n_seqs": 6,
+      "mean_seq_len": 50919.3,
+      "mean_exons": 4.0,
+      "mean_aa_len": 211.5,
+      "mean_aa_id": 0.5978,
+      "has_exact_msa_truth": true,
+      "has_truth_gff": true,
+      "total_frameshifts": 0,
+      "truth_genes": [
+        {
+          "seq_id": "micro50k_t1",
+          "strand": "+",
+          "orig_len": 50268,
+          "exons_1based": [
+            [
+              1426,
+              1597
+            ],
+            [
+              18187,
+              18192
+            ],
+            [
+              33715,
+              33947
+            ],
+            [
+              48596,
+              48811
+            ]
+          ],
+          "n_exons": 4,
+          "n_fs": 0,
+          "aa_len": 208,
+          "has_stop": true
+        },
+        {
+          "seq_id": "micro50k_t2",
+          "strand": "-",
+          "orig_len": 52654,
+          "exons_1based": [
+            [
+              50679,
+              50859
+            ],
+            [
+              34426,
+              34431
+            ],
+            [
+              17447,
+              17682
+            ],
+            [
+              1351,
+              1566
+            ]
+          ],
+          "n_exons": 4,
+          "n_fs": 0,
+          "aa_len": 212,
+          "has_stop": true
+        },
+        {
+          "seq_id": "micro50k_t3",
+          "strand": "+",
+          "orig_len": 51057,
+          "exons_1based": [
+            [
+              1359,
+              1539
+            ],
+            [
+              18025,
+              18030
+            ],
+            [
+              33799,
+              34034
+            ],
+            [
+              49361,
+              49576
+            ]
+          ],
+          "n_exons": 4,
+          "n_fs": 0,
+          "aa_len": 212,
+          "has_stop": true
+        },
+        {
+          "seq_id": "micro50k_t4",
+          "strand": "-",
+          "orig_len": 49902,
+          "exons_1based": [
+            [
+              48416,
+              48596
+            ],
+            [
+              33177,
+              33182
+            ],
+            [
+              16879,
+              17114
+            ],
+            [
+              1465,
+              1680
+            ]
+          ],
+          "n_exons": 4,
+          "n_fs": 0,
+          "aa_len": 212,
+          "has_stop": true
+        },
+        {
+          "seq_id": "micro50k_t5",
+          "strand": "+",
+          "orig_len": 50957,
+          "exons_1based": [
+            [
+              1500,
+              1689
+            ],
+            [
+              18245,
+              18250
+            ],
+            [
+              33541,
+              33773
+            ],
+            [
+              49274,
+              49489
+            ]
+          ],
+          "n_exons": 4,
+          "n_fs": 0,
+          "aa_len": 214,
+          "has_stop": true
+        },
+        {
+          "seq_id": "micro50k_t6",
+          "strand": "-",
+          "orig_len": 50678,
+          "exons_1based": [
+            [
+              48864,
+              49044
+            ],
+            [
+              32453,
+              32458
+            ],
+            [
+              16239,
+              16471
+            ],
+            [
+              1437,
+              1652
+            ]
+          ],
+          "n_exons": 4,
+          "n_fs": 0,
+          "aa_len": 211,
+          "has_stop": true
+        }
+      ],
+      "micro_exon_bp": 6,
+      "micro_exon_phase": 1
+    },
+    {
+      "family": "stress_u12_atac",
+      "tier": 5,
+      "table": 1,
+      "mode": "genomic",
+      "description": "N=6 eukaryotic loci with U12 AT-AC intron (ATATCCTT donor, TTCCTTRAY BPS -14bp, YAC acceptor) + U2 intron",
+      "n_seqs": 6,
+      "mean_seq_len": 4919.8,
+      "mean_exons": 3.0,
+      "mean_aa_len": 220.7,
+      "mean_aa_id": 0.5747,
+      "has_exact_msa_truth": true,
+      "has_truth_gff": true,
+      "total_frameshifts": 0,
+      "truth_genes": [
+        {
+          "seq_id": "u12_t1",
+          "strand": "+",
+          "orig_len": 4384,
+          "exons_1based": [
+            [
+              608,
+              820
+            ],
+            [
+              1986,
+              2227
+            ],
+            [
+              3455,
+              3665
+            ]
+          ],
+          "n_exons": 3,
+          "n_fs": 0,
+          "aa_len": 221,
+          "has_stop": true
+        },
+        {
+          "seq_id": "u12_t2",
+          "strand": "+",
+          "orig_len": 5214,
+          "exons_1based": [
+            [
+              673,
+              885
+            ],
+            [
+              2318,
+              2559
+            ],
+            [
+              4091,
+              4301
+            ]
+          ],
+          "n_exons": 3,
+          "n_fs": 0,
+          "aa_len": 221,
+          "has_stop": true
+        },
+        {
+          "seq_id": "u12_t3",
+          "strand": "-",
+          "orig_len": 5195,
+          "exons_1based": [
+            [
+              4185,
+              4397
+            ],
+            [
+              2842,
+              3083
+            ],
+            [
+              969,
+              1179
+            ]
+          ],
+          "n_exons": 3,
+          "n_fs": 0,
+          "aa_len": 221,
+          "has_stop": true
+        },
+        {
+          "seq_id": "u12_t4",
+          "strand": "-",
+          "orig_len": 5166,
+          "exons_1based": [
+            [
+              4029,
+              4241
+            ],
+            [
+              2364,
+              2605
+            ],
+            [
+              693,
+              903
+            ]
+          ],
+          "n_exons": 3,
+          "n_fs": 0,
+          "aa_len": 221,
+          "has_stop": true
+        },
+        {
+          "seq_id": "u12_t5",
+          "strand": "+",
+          "orig_len": 5163,
+          "exons_1based": [
+            [
+              919,
+              1128
+            ],
+            [
+              2221,
+              2462
+            ],
+            [
+              4140,
+              4350
+            ]
+          ],
+          "n_exons": 3,
+          "n_fs": 0,
+          "aa_len": 220,
+          "has_stop": true
+        },
+        {
+          "seq_id": "u12_t6",
+          "strand": "-",
+          "orig_len": 4397,
+          "exons_1based": [
+            [
+              3369,
+              3578
+            ],
+            [
+              2095,
+              2336
+            ],
+            [
+              865,
+              1075
+            ]
+          ],
+          "n_exons": 3,
+          "n_fs": 0,
+          "aa_len": 220,
+          "has_stop": true
+        }
+      ],
+      "has_u12_atac": true
+    },
+    {
+      "family": "stress_ciliate_table6",
+      "tier": 5,
+      "table": 6,
+      "mode": "genomic",
+      "description": "N=6 NCBI Table 6 ciliate nuclear loci with internal/split TAA/TAG Gln codons, TGA stop, and 18-22 bp introns",
+      "n_seqs": 6,
+      "mean_seq_len": 1697.3,
+      "mean_exons": 5.0,
+      "mean_aa_len": 211.0,
+      "mean_aa_id": 0.6283,
+      "has_exact_msa_truth": true,
+      "has_truth_gff": true,
+      "total_frameshifts": 0,
+      "truth_genes": [
+        {
+          "seq_id": "ciliate_t1",
+          "strand": "+",
+          "orig_len": 1674,
+          "exons_1based": [
+            [
+              545,
+              665
+            ],
+            [
+              688,
+              821
+            ],
+            [
+              840,
+              982
+            ],
+            [
+              1001,
+              1118
+            ],
+            [
+              1139,
+              1261
+            ]
+          ],
+          "n_exons": 5,
+          "n_fs": 0,
+          "aa_len": 212,
+          "has_stop": true
+        },
+        {
+          "seq_id": "ciliate_t2",
+          "strand": "-",
+          "orig_len": 1888,
+          "exons_1based": [
+            [
+              1178,
+              1298
+            ],
+            [
+              1023,
+              1156
+            ],
+            [
+              867,
+              1000
+            ],
+            [
+              727,
+              844
+            ],
+            [
+              579,
+              707
+            ]
+          ],
+          "n_exons": 5,
+          "n_fs": 0,
+          "aa_len": 211,
+          "has_stop": true
+        },
+        {
+          "seq_id": "ciliate_t3",
+          "strand": "+",
+          "orig_len": 1749,
+          "exons_1based": [
+            [
+              490,
+              610
+            ],
+            [
+              629,
+              762
+            ],
+            [
+              782,
+              924
+            ],
+            [
+              943,
+              1060
+            ],
+            [
+              1082,
+              1204
+            ]
+          ],
+          "n_exons": 5,
+          "n_fs": 0,
+          "aa_len": 212,
+          "has_stop": true
+        },
+        {
+          "seq_id": "ciliate_t4",
+          "strand": "-",
+          "orig_len": 1682,
+          "exons_1based": [
+            [
+              1058,
+              1178
+            ],
+            [
+              905,
+              1038
+            ],
+            [
+              740,
+              882
+            ],
+            [
+              601,
+              718
+            ],
+            [
+              460,
+              582
+            ]
+          ],
+          "n_exons": 5,
+          "n_fs": 0,
+          "aa_len": 212,
+          "has_stop": true
+        },
+        {
+          "seq_id": "ciliate_t5",
+          "strand": "-",
+          "orig_len": 1654,
+          "exons_1based": [
+            [
+              1001,
+              1121
+            ],
+            [
+              849,
+              982
+            ],
+            [
+              693,
+              826
+            ],
+            [
+              557,
+              674
+            ],
+            [
+              415,
+              537
+            ]
+          ],
+          "n_exons": 5,
+          "n_fs": 0,
+          "aa_len": 209,
+          "has_stop": true
+        },
+        {
+          "seq_id": "ciliate_t6",
+          "strand": "+",
+          "orig_len": 1537,
+          "exons_1based": [
+            [
+              434,
+              554
+            ],
+            [
+              575,
+              708
+            ],
+            [
+              727,
+              863
+            ],
+            [
+              882,
+              999
+            ],
+            [
+              1019,
+              1141
+            ]
+          ],
+          "n_exons": 5,
+          "n_fs": 0,
+          "aa_len": 210,
+          "has_stop": true
+        }
+      ],
+      "tiny_intron_range_bp": [
+        18,
+        22
+      ]
+    },
+    {
+      "family": "stress_mtdna_table2",
+      "tier": 5,
+      "table": 2,
+      "mode": "genomic",
+      "description": "N=6 NCBI Table 2 vertebrate mtDNA loci with kappa=15, TGA->W, ATA->M, AGA/AGG stops and non-coding flanks",
+      "n_seqs": 6,
+      "mean_seq_len": 2095.7,
+      "mean_exons": 1.0,
+      "mean_aa_len": 280.8,
+      "mean_aa_id": 0.6434,
+      "has_exact_msa_truth": true,
+      "has_truth_gff": true,
+      "total_frameshifts": 0,
+      "truth_genes": [
+        {
+          "seq_id": "mtdna_t1",
+          "strand": "+",
+          "orig_len": 2122,
+          "exons_1based": [
+            [
+              549,
+              1400
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 283,
+          "has_stop": true
+        },
+        {
+          "seq_id": "mtdna_t2",
+          "strand": "-",
+          "orig_len": 1983,
+          "exons_1based": [
+            [
+              651,
+              1502
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 283,
+          "has_stop": true
+        },
+        {
+          "seq_id": "mtdna_t3",
+          "strand": "+",
+          "orig_len": 2155,
+          "exons_1based": [
+            [
+              655,
+              1497
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 280,
+          "has_stop": true
+        },
+        {
+          "seq_id": "mtdna_t4",
+          "strand": "+",
+          "orig_len": 1897,
+          "exons_1based": [
+            [
+              508,
+              1353
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 281,
+          "has_stop": true
+        },
+        {
+          "seq_id": "mtdna_t5",
+          "strand": "-",
+          "orig_len": 2140,
+          "exons_1based": [
+            [
+              714,
+              1553
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 279,
+          "has_stop": true
+        },
+        {
+          "seq_id": "mtdna_t6",
+          "strand": "-",
+          "orig_len": 2277,
+          "exons_1based": [
+            [
+              736,
+              1575
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 279,
+          "has_stop": true
+        }
+      ],
+      "kappa": 15.0,
+      "omega": 0.08
+    },
+    {
+      "family": "stress_extreme_gc3",
+      "tier": 5,
+      "table": 1,
+      "mode": "genomic",
+      "description": "N=6 spliced genomic loci with shared extreme GC3~0.90 compositional bias",
+      "n_seqs": 6,
+      "mean_seq_len": 3998.0,
+      "mean_exons": 3.0,
+      "mean_aa_len": 240.3,
+      "mean_aa_id": 0.3945,
+      "has_exact_msa_truth": true,
+      "has_truth_gff": true,
+      "total_frameshifts": 0,
+      "truth_genes": [
+        {
+          "seq_id": "gc3_90_t1",
+          "strand": "+",
+          "orig_len": 3935,
+          "exons_1based": [
+            [
+              569,
+              808
+            ],
+            [
+              1644,
+              1884
+            ],
+            [
+              2861,
+              3102
+            ]
+          ],
+          "n_exons": 3,
+          "n_fs": 0,
+          "aa_len": 240,
+          "has_stop": true
+        },
+        {
+          "seq_id": "gc3_90_t2",
+          "strand": "-",
+          "orig_len": 4066,
+          "exons_1based": [
+            [
+              3202,
+              3441
+            ],
+            [
+              2144,
+              2384
+            ],
+            [
+              898,
+              1139
+            ]
+          ],
+          "n_exons": 3,
+          "n_fs": 0,
+          "aa_len": 240,
+          "has_stop": true
+        },
+        {
+          "seq_id": "gc3_90_t3",
+          "strand": "-",
+          "orig_len": 3850,
+          "exons_1based": [
+            [
+              2815,
+              3054
+            ],
+            [
+              1507,
+              1750
+            ],
+            [
+              542,
+              783
+            ]
+          ],
+          "n_exons": 3,
+          "n_fs": 0,
+          "aa_len": 241,
+          "has_stop": true
+        },
+        {
+          "seq_id": "gc3_90_t4",
+          "strand": "+",
+          "orig_len": 3994,
+          "exons_1based": [
+            [
+              896,
+              1135
+            ],
+            [
+              1837,
+              2080
+            ],
+            [
+              2951,
+              3192
+            ]
+          ],
+          "n_exons": 3,
+          "n_fs": 0,
+          "aa_len": 241,
+          "has_stop": true
+        },
+        {
+          "seq_id": "gc3_90_t5",
+          "strand": "+",
+          "orig_len": 4481,
+          "exons_1based": [
+            [
+              684,
+              923
+            ],
+            [
+              2019,
+              2259
+            ],
+            [
+              3432,
+              3673
+            ]
+          ],
+          "n_exons": 3,
+          "n_fs": 0,
+          "aa_len": 240,
+          "has_stop": true
+        },
+        {
+          "seq_id": "gc3_90_t6",
+          "strand": "-",
+          "orig_len": 3662,
+          "exons_1based": [
+            [
+              2808,
+              3047
+            ],
+            [
+              1612,
+              1852
+            ],
+            [
+              565,
+              806
+            ]
+          ],
+          "n_exons": 3,
+          "n_fs": 0,
+          "aa_len": 240,
+          "has_stop": true
+        }
+      ],
+      "mean_gc3": 0.9216
+    },
+    {
+      "family": "stress_znf_repeats",
+      "tier": 5,
+      "table": 1,
+      "mode": "genomic",
+      "description": "N=6 genomic loci encoding a 12-copy C2H2 zinc-finger tandem repeat protein (C-X2-C-X12-H-X3-H)",
+      "n_seqs": 6,
+      "mean_seq_len": 4524.5,
+      "mean_exons": 2.0,
+      "mean_aa_len": 362.0,
+      "mean_aa_id": 0.6434,
+      "has_exact_msa_truth": true,
+      "has_truth_gff": true,
+      "total_frameshifts": 0,
+      "truth_genes": [
+        {
+          "seq_id": "znf12_t1",
+          "strand": "+",
+          "orig_len": 4815,
+          "exons_1based": [
+            [
+              715,
+              792
+            ],
+            [
+              2893,
+              3909
+            ]
+          ],
+          "n_exons": 2,
+          "n_fs": 0,
+          "aa_len": 364,
+          "has_stop": true
+        },
+        {
+          "seq_id": "znf12_t2",
+          "strand": "+",
+          "orig_len": 4164,
+          "exons_1based": [
+            [
+              732,
+              809
+            ],
+            [
+              2486,
+              3496
+            ]
+          ],
+          "n_exons": 2,
+          "n_fs": 0,
+          "aa_len": 362,
+          "has_stop": true
+        },
+        {
+          "seq_id": "znf12_t3",
+          "strand": "-",
+          "orig_len": 4322,
+          "exons_1based": [
+            [
+              3568,
+              3645
+            ],
+            [
+              939,
+              1946
+            ]
+          ],
+          "n_exons": 2,
+          "n_fs": 0,
+          "aa_len": 361,
+          "has_stop": true
+        },
+        {
+          "seq_id": "znf12_t4",
+          "strand": "-",
+          "orig_len": 4516,
+          "exons_1based": [
+            [
+              3684,
+              3761
+            ],
+            [
+              823,
+              1830
+            ]
+          ],
+          "n_exons": 2,
+          "n_fs": 0,
+          "aa_len": 361,
+          "has_stop": true
+        },
+        {
+          "seq_id": "znf12_t5",
+          "strand": "+",
+          "orig_len": 4585,
+          "exons_1based": [
+            [
+              843,
+              920
+            ],
+            [
+              2587,
+              3597
+            ]
+          ],
+          "n_exons": 2,
+          "n_fs": 0,
+          "aa_len": 362,
+          "has_stop": true
+        },
+        {
+          "seq_id": "znf12_t6",
+          "strand": "-",
+          "orig_len": 4745,
+          "exons_1based": [
+            [
+              3750,
+              3827
+            ],
+            [
+              690,
+              1700
+            ]
+          ],
+          "n_exons": 2,
+          "n_fs": 0,
+          "aa_len": 362,
+          "has_stop": true
+        }
+      ],
+      "znf_copies": 12
+    },
+    {
+      "family": "stress_bacterial_operon",
+      "tier": 5,
+      "table": 11,
+      "mode": "genomic",
+      "description": "N=6 Table 11 bacterial loci with longer upstream decoy ORF, GTG alt start + AGGAGG RBS, and ATGA/GTGA operon overlaps",
+      "n_seqs": 6,
+      "mean_seq_len": 2473.3,
+      "mean_exons": 1.0,
+      "mean_aa_len": 200.7,
+      "mean_aa_id": 0.6202,
+      "has_exact_msa_truth": true,
+      "has_truth_gff": true,
+      "total_frameshifts": 0,
+      "truth_genes": [
+        {
+          "seq_id": "operon_t1",
+          "strand": "+",
+          "orig_len": 2457,
+          "exons_1based": [
+            [
+              1142,
+              1744
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 200,
+          "has_stop": true
+        },
+        {
+          "seq_id": "operon_t2",
+          "strand": "-",
+          "orig_len": 2444,
+          "exons_1based": [
+            [
+              789,
+              1391
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 200,
+          "has_stop": true
+        },
+        {
+          "seq_id": "operon_t3",
+          "strand": "+",
+          "orig_len": 2457,
+          "exons_1based": [
+            [
+              1141,
+              1749
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 202,
+          "has_stop": true
+        },
+        {
+          "seq_id": "operon_t4",
+          "strand": "-",
+          "orig_len": 2523,
+          "exons_1based": [
+            [
+              817,
+              1425
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 202,
+          "has_stop": true
+        },
+        {
+          "seq_id": "operon_t5",
+          "strand": "+",
+          "orig_len": 2501,
+          "exons_1based": [
+            [
+              1137,
+              1739
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 200,
+          "has_stop": true
+        },
+        {
+          "seq_id": "operon_t6",
+          "strand": "-",
+          "orig_len": 2458,
+          "exons_1based": [
+            [
+              741,
+              1343
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 200,
+          "has_stop": true
+        }
+      ],
+      "alt_start": "GTG",
+      "rbs_motif": "AGGAGG",
+      "overlap_motif": "ATGA"
+    },
+    {
+      "family": "stress_tandem_paralog",
+      "tier": 5,
+      "table": 1,
+      "mode": "genomic",
+      "description": "N=6 ~10kb eukaryotic genomic loci with a diverged 3-exon tandem paralog decoy upstream of the true ortholog",
+      "n_seqs": 6,
+      "mean_seq_len": 9241.8,
+      "mean_exons": 3.0,
+      "mean_aa_len": 210.0,
+      "mean_aa_id": 0.7241,
+      "has_exact_msa_truth": true,
+      "has_truth_gff": true,
+      "total_frameshifts": 0,
+      "truth_genes": [
+        {
+          "seq_id": "paralog_t1",
+          "strand": "+",
+          "orig_len": 9806,
+          "exons_1based": [
+            [
+              5542,
+              5751
+            ],
+            [
+              7034,
+              7244
+            ],
+            [
+              8639,
+              8850
+            ]
+          ],
+          "n_exons": 3,
+          "n_fs": 0,
+          "aa_len": 210,
+          "has_stop": true
+        },
+        {
+          "seq_id": "paralog_t2",
+          "strand": "-",
+          "orig_len": 8780,
+          "exons_1based": [
+            [
+              3615,
+              3824
+            ],
+            [
+              2466,
+              2676
+            ],
+            [
+              884,
+              1095
+            ]
+          ],
+          "n_exons": 3,
+          "n_fs": 0,
+          "aa_len": 210,
+          "has_stop": true
+        },
+        {
+          "seq_id": "paralog_t3",
+          "strand": "+",
+          "orig_len": 9734,
+          "exons_1based": [
+            [
+              5353,
+              5562
+            ],
+            [
+              6763,
+              6973
+            ],
+            [
+              8348,
+              8559
+            ]
+          ],
+          "n_exons": 3,
+          "n_fs": 0,
+          "aa_len": 210,
+          "has_stop": true
+        },
+        {
+          "seq_id": "paralog_t4",
+          "strand": "-",
+          "orig_len": 9215,
+          "exons_1based": [
+            [
+              3613,
+              3822
+            ],
+            [
+              2347,
+              2557
+            ],
+            [
+              990,
+              1201
+            ]
+          ],
+          "n_exons": 3,
+          "n_fs": 0,
+          "aa_len": 210,
+          "has_stop": true
+        },
+        {
+          "seq_id": "paralog_t5",
+          "strand": "+",
+          "orig_len": 8698,
+          "exons_1based": [
+            [
+              5192,
+              5401
+            ],
+            [
+              6420,
+              6630
+            ],
+            [
+              7672,
+              7883
+            ]
+          ],
+          "n_exons": 3,
+          "n_fs": 0,
+          "aa_len": 210,
+          "has_stop": true
+        },
+        {
+          "seq_id": "paralog_t6",
+          "strand": "-",
+          "orig_len": 9218,
+          "exons_1based": [
+            [
+              3876,
+              4085
+            ],
+            [
+              2318,
+              2528
+            ],
+            [
+              1195,
+              1406
+            ]
+          ],
+          "n_exons": 3,
+          "n_fs": 0,
+          "aa_len": 210,
+          "has_stop": true
+        }
+      ],
+      "has_tandem_paralog_decoy": true
+    },
+    {
+      "family": "stress_viral_positive_sel",
+      "tier": 5,
+      "table": 1,
+      "mode": "genomic",
+      "description": "N=6 fast-evolving viral coding loci under positive selection (omega=1.5, kappa=5.0) with viral UTR flanks",
+      "n_seqs": 6,
+      "mean_seq_len": 2003.0,
+      "mean_exons": 1.0,
+      "mean_aa_len": 250.0,
+      "mean_aa_id": 0.3551,
+      "has_exact_msa_truth": true,
+      "has_truth_gff": true,
+      "total_frameshifts": 0,
+      "truth_genes": [
+        {
+          "seq_id": "viral_pos_t1",
+          "strand": "+",
+          "orig_len": 1970,
+          "exons_1based": [
+            [
+              488,
+              1240
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 250,
+          "has_stop": true
+        },
+        {
+          "seq_id": "viral_pos_t2",
+          "strand": "+",
+          "orig_len": 1965,
+          "exons_1based": [
+            [
+              740,
+              1492
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 250,
+          "has_stop": true
+        },
+        {
+          "seq_id": "viral_pos_t3",
+          "strand": "-",
+          "orig_len": 1946,
+          "exons_1based": [
+            [
+              719,
+              1471
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 250,
+          "has_stop": true
+        },
+        {
+          "seq_id": "viral_pos_t4",
+          "strand": "+",
+          "orig_len": 1969,
+          "exons_1based": [
+            [
+              648,
+              1400
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 250,
+          "has_stop": true
+        },
+        {
+          "seq_id": "viral_pos_t5",
+          "strand": "-",
+          "orig_len": 2189,
+          "exons_1based": [
+            [
+              695,
+              1447
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 250,
+          "has_stop": true
+        },
+        {
+          "seq_id": "viral_pos_t6",
+          "strand": "-",
+          "orig_len": 1979,
+          "exons_1based": [
+            [
+              478,
+              1230
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 250,
+          "has_stop": true
+        }
+      ],
+      "omega": 1.5,
+      "kappa": 5.0
+    },
+    {
+      "family": "stress_fs_4class",
+      "tier": 5,
+      "table": 1,
+      "mode": "genomic",
+      "description": "N=6 spliced genomic loci with planted +1, +2, -1, -2 frameshifts and exact pad_mask annotations in truth.gff3",
+      "n_seqs": 6,
+      "mean_seq_len": 2635.7,
+      "mean_exons": 2.0,
+      "mean_aa_len": 240.3,
+      "mean_aa_id": 0.6103,
+      "has_exact_msa_truth": true,
+      "has_truth_gff": true,
+      "total_frameshifts": 6,
+      "truth_genes": [
+        {
+          "seq_id": "fs4c_t1",
+          "strand": "+",
+          "orig_len": 2613,
+          "exons_1based": [
+            [
+              502,
+              862
+            ],
+            [
+              1764,
+              2126
+            ]
+          ],
+          "n_exons": 2,
+          "n_fs": 1,
+          "aa_len": 240,
+          "has_stop": true
+        },
+        {
+          "seq_id": "fs4c_t2",
+          "strand": "-",
+          "orig_len": 2585,
+          "exons_1based": [
+            [
+              1650,
+              2011
+            ],
+            [
+              503,
+              865
+            ]
+          ],
+          "n_exons": 2,
+          "n_fs": 1,
+          "aa_len": 240,
+          "has_stop": true
+        },
+        {
+          "seq_id": "fs4c_t3",
+          "strand": "+",
+          "orig_len": 2847,
+          "exons_1based": [
+            [
+              630,
+              989
+            ],
+            [
+              1918,
+              2279
+            ]
+          ],
+          "n_exons": 2,
+          "n_fs": 1,
+          "aa_len": 240,
+          "has_stop": true
+        },
+        {
+          "seq_id": "fs4c_t4",
+          "strand": "-",
+          "orig_len": 2666,
+          "exons_1based": [
+            [
+              1605,
+              1964
+            ],
+            [
+              534,
+              894
+            ]
+          ],
+          "n_exons": 2,
+          "n_fs": 1,
+          "aa_len": 240,
+          "has_stop": true
+        },
+        {
+          "seq_id": "fs4c_t5",
+          "strand": "+",
+          "orig_len": 2695,
+          "exons_1based": [
+            [
+              657,
+              1023
+            ],
+            [
+              1759,
+              2120
+            ]
+          ],
+          "n_exons": 2,
+          "n_fs": 2,
+          "aa_len": 242,
+          "has_stop": true
+        },
+        {
+          "seq_id": "fs4c_t6",
+          "strand": "-",
+          "orig_len": 2408,
+          "exons_1based": [
+            [
+              1513,
+              1872
+            ],
+            [
+              472,
+              834
+            ]
+          ],
+          "n_exons": 2,
+          "n_fs": 0,
+          "aa_len": 240,
+          "has_stop": true
+        }
+      ],
+      "fs_classes_planted": [
+        1,
+        2,
+        -1,
+        -2
+      ]
+    },
+    {
+      "family": "scale_n1_single",
+      "tier": 5,
+      "table": 1,
+      "mode": "genomic",
+      "description": "N=1 single eukaryotic 3-exon spliced locus testing single-sequence discovery & Stage-3 short-circuit",
+      "n_seqs": 1,
+      "mean_seq_len": 4599.0,
+      "mean_exons": 3.0,
+      "mean_aa_len": 240.0,
+      "mean_aa_id": 1.0,
+      "has_exact_msa_truth": true,
+      "has_truth_gff": true,
+      "total_frameshifts": 0,
+      "truth_genes": [
+        {
+          "seq_id": "single_euk_1",
+          "strand": "+",
+          "orig_len": 4599,
+          "exons_1based": [
+            [
+              707,
+              946
+            ],
+            [
+              2097,
+              2337
+            ],
+            [
+              3658,
+              3899
+            ]
+          ],
+          "n_exons": 3,
+          "n_fs": 0,
+          "aa_len": 240,
+          "has_stop": true
+        }
+      ]
+    },
+    {
+      "family": "scale_n2_pair",
+      "tier": 5,
+      "table": 1,
+      "mode": "genomic",
+      "description": "N=2 divergent eukaryotic 3-exon spliced pair on opposite strands testing N=2 discovery & alignment",
+      "n_seqs": 2,
+      "mean_seq_len": 4385.0,
+      "mean_exons": 3.0,
+      "mean_aa_len": 239.5,
+      "mean_aa_id": 0.4916,
+      "has_exact_msa_truth": true,
+      "has_truth_gff": true,
+      "total_frameshifts": 0,
+      "truth_genes": [
+        {
+          "seq_id": "pair_euk_t1",
+          "strand": "+",
+          "orig_len": 4212,
+          "exons_1based": [
+            [
+              616,
+              855
+            ],
+            [
+              1919,
+              2163
+            ],
+            [
+              3281,
+              3515
+            ]
+          ],
+          "n_exons": 3,
+          "n_fs": 0,
+          "aa_len": 239,
+          "has_stop": true
+        },
+        {
+          "seq_id": "pair_euk_t2",
+          "strand": "-",
+          "orig_len": 4558,
+          "exons_1based": [
+            [
+              3610,
+              3849
+            ],
+            [
+              2020,
+              2261
+            ],
+            [
+              707,
+              947
+            ]
+          ],
+          "n_exons": 3,
+          "n_fs": 0,
+          "aa_len": 240,
+          "has_stop": true
+        }
+      ]
+    },
+    {
+      "family": "scale_n100_cds",
+      "tier": 5,
+      "table": 1,
+      "mode": "clean_cds",
+      "description": "N=100 clean coding sequences (~450 nt) testing Tier C Medoid Backbone scaling & peak RSS",
+      "n_seqs": 100,
+      "mean_seq_len": 454.2,
+      "mean_exons": 1.0,
+      "mean_aa_len": 150.4,
+      "mean_aa_id": 0.5163,
+      "has_exact_msa_truth": true,
+      "has_truth_gff": true,
+      "total_frameshifts": 0,
+      "truth_genes": [
+        {
+          "seq_id": "scale_n100_cds_t001",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t002",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t003",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t004",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t005",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t006",
+          "strand": "+",
+          "orig_len": 468,
+          "exons_1based": [
+            [
+              1,
+              468
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 155,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t007",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t008",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t009",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t010",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t011",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t012",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t013",
+          "strand": "+",
+          "orig_len": 459,
+          "exons_1based": [
+            [
+              1,
+              459
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 152,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t014",
+          "strand": "+",
+          "orig_len": 459,
+          "exons_1based": [
+            [
+              1,
+              459
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 152,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t015",
+          "strand": "+",
+          "orig_len": 459,
+          "exons_1based": [
+            [
+              1,
+              459
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 152,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t016",
+          "strand": "+",
+          "orig_len": 459,
+          "exons_1based": [
+            [
+              1,
+              459
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 152,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t017",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t018",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t019",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t020",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t021",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t022",
+          "strand": "+",
+          "orig_len": 465,
+          "exons_1based": [
+            [
+              1,
+              465
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 154,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t023",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t024",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t025",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t026",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t027",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t028",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t029",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t030",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t031",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t032",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t033",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t034",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t035",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t036",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t037",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t038",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t039",
+          "strand": "+",
+          "orig_len": 459,
+          "exons_1based": [
+            [
+              1,
+              459
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 152,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t040",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t041",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t042",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t043",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t044",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t045",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t046",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t047",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t048",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t049",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t050",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t051",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t052",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t053",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t054",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t055",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t056",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t057",
+          "strand": "+",
+          "orig_len": 447,
+          "exons_1based": [
+            [
+              1,
+              447
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 148,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t058",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t059",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t060",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t061",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t062",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t063",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t064",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t065",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t066",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t067",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t068",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t069",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t070",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t071",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t072",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t073",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t074",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t075",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t076",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t077",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t078",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t079",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t080",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t081",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t082",
+          "strand": "+",
+          "orig_len": 444,
+          "exons_1based": [
+            [
+              1,
+              444
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 147,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t083",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t084",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t085",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t086",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t087",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t088",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t089",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t090",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t091",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t092",
+          "strand": "+",
+          "orig_len": 447,
+          "exons_1based": [
+            [
+              1,
+              447
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 148,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t093",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t094",
+          "strand": "+",
+          "orig_len": 441,
+          "exons_1based": [
+            [
+              1,
+              441
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 146,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t095",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t096",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t097",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t098",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t099",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n100_cds_t100",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        }
+      ]
+    },
+    {
+      "family": "scale_n200_cds",
+      "tier": 5,
+      "table": 1,
+      "mode": "clean_cds",
+      "description": "N=200 clean coding sequences (~450 nt) testing Tier C Medoid Backbone scaling & peak RSS",
+      "n_seqs": 200,
+      "mean_seq_len": 451.3,
+      "mean_exons": 1.0,
+      "mean_aa_len": 149.4,
+      "mean_aa_id": 0.4675,
+      "has_exact_msa_truth": true,
+      "has_truth_gff": true,
+      "total_frameshifts": 0,
+      "truth_genes": [
+        {
+          "seq_id": "scale_n200_cds_t001",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t002",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t003",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t004",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t005",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t006",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t007",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t008",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t009",
+          "strand": "+",
+          "orig_len": 447,
+          "exons_1based": [
+            [
+              1,
+              447
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 148,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t010",
+          "strand": "+",
+          "orig_len": 447,
+          "exons_1based": [
+            [
+              1,
+              447
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 148,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t011",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t012",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t013",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t014",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t015",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t016",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t017",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t018",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t019",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t020",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t021",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t022",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t023",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t024",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t025",
+          "strand": "+",
+          "orig_len": 459,
+          "exons_1based": [
+            [
+              1,
+              459
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 152,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t026",
+          "strand": "+",
+          "orig_len": 459,
+          "exons_1based": [
+            [
+              1,
+              459
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 152,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t027",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t028",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t029",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t030",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t031",
+          "strand": "+",
+          "orig_len": 447,
+          "exons_1based": [
+            [
+              1,
+              447
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 148,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t032",
+          "strand": "+",
+          "orig_len": 459,
+          "exons_1based": [
+            [
+              1,
+              459
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 152,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t033",
+          "strand": "+",
+          "orig_len": 441,
+          "exons_1based": [
+            [
+              1,
+              441
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 146,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t034",
+          "strand": "+",
+          "orig_len": 444,
+          "exons_1based": [
+            [
+              1,
+              444
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 147,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t035",
+          "strand": "+",
+          "orig_len": 444,
+          "exons_1based": [
+            [
+              1,
+              444
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 147,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t036",
+          "strand": "+",
+          "orig_len": 444,
+          "exons_1based": [
+            [
+              1,
+              444
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 147,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t037",
+          "strand": "+",
+          "orig_len": 441,
+          "exons_1based": [
+            [
+              1,
+              441
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 146,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t038",
+          "strand": "+",
+          "orig_len": 441,
+          "exons_1based": [
+            [
+              1,
+              441
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 146,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t039",
+          "strand": "+",
+          "orig_len": 447,
+          "exons_1based": [
+            [
+              1,
+              447
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 148,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t040",
+          "strand": "+",
+          "orig_len": 447,
+          "exons_1based": [
+            [
+              1,
+              447
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 148,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t041",
+          "strand": "+",
+          "orig_len": 441,
+          "exons_1based": [
+            [
+              1,
+              441
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 146,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t042",
+          "strand": "+",
+          "orig_len": 438,
+          "exons_1based": [
+            [
+              1,
+              438
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 145,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t043",
+          "strand": "+",
+          "orig_len": 441,
+          "exons_1based": [
+            [
+              1,
+              441
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 146,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t044",
+          "strand": "+",
+          "orig_len": 441,
+          "exons_1based": [
+            [
+              1,
+              441
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 146,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t045",
+          "strand": "+",
+          "orig_len": 441,
+          "exons_1based": [
+            [
+              1,
+              441
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 146,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t046",
+          "strand": "+",
+          "orig_len": 441,
+          "exons_1based": [
+            [
+              1,
+              441
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 146,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t047",
+          "strand": "+",
+          "orig_len": 441,
+          "exons_1based": [
+            [
+              1,
+              441
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 146,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t048",
+          "strand": "+",
+          "orig_len": 441,
+          "exons_1based": [
+            [
+              1,
+              441
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 146,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t049",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t050",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t051",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t052",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t053",
+          "strand": "+",
+          "orig_len": 444,
+          "exons_1based": [
+            [
+              1,
+              444
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 147,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t054",
+          "strand": "+",
+          "orig_len": 447,
+          "exons_1based": [
+            [
+              1,
+              447
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 148,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t055",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t056",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t057",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t058",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t059",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t060",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t061",
+          "strand": "+",
+          "orig_len": 444,
+          "exons_1based": [
+            [
+              1,
+              444
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 147,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t062",
+          "strand": "+",
+          "orig_len": 444,
+          "exons_1based": [
+            [
+              1,
+              444
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 147,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t063",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t064",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t065",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t066",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t067",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t068",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t069",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t070",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t071",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t072",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t073",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t074",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t075",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t076",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t077",
+          "strand": "+",
+          "orig_len": 447,
+          "exons_1based": [
+            [
+              1,
+              447
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 148,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t078",
+          "strand": "+",
+          "orig_len": 447,
+          "exons_1based": [
+            [
+              1,
+              447
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 148,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t079",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t080",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t081",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t082",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t083",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t084",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t085",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t086",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t087",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t088",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t089",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t090",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t091",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t092",
+          "strand": "+",
+          "orig_len": 447,
+          "exons_1based": [
+            [
+              1,
+              447
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 148,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t093",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t094",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t095",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t096",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t097",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t098",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t099",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t100",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t101",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t102",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t103",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t104",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t105",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t106",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t107",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t108",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t109",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t110",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t111",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t112",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t113",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t114",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t115",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t116",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t117",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t118",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t119",
+          "strand": "+",
+          "orig_len": 459,
+          "exons_1based": [
+            [
+              1,
+              459
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 152,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t120",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t121",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t122",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t123",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t124",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t125",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t126",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t127",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t128",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t129",
+          "strand": "+",
+          "orig_len": 462,
+          "exons_1based": [
+            [
+              1,
+              462
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 153,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t130",
+          "strand": "+",
+          "orig_len": 462,
+          "exons_1based": [
+            [
+              1,
+              462
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 153,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t131",
+          "strand": "+",
+          "orig_len": 462,
+          "exons_1based": [
+            [
+              1,
+              462
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 153,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t132",
+          "strand": "+",
+          "orig_len": 462,
+          "exons_1based": [
+            [
+              1,
+              462
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 153,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t133",
+          "strand": "+",
+          "orig_len": 462,
+          "exons_1based": [
+            [
+              1,
+              462
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 153,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t134",
+          "strand": "+",
+          "orig_len": 462,
+          "exons_1based": [
+            [
+              1,
+              462
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 153,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t135",
+          "strand": "+",
+          "orig_len": 462,
+          "exons_1based": [
+            [
+              1,
+              462
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 153,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t136",
+          "strand": "+",
+          "orig_len": 462,
+          "exons_1based": [
+            [
+              1,
+              462
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 153,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t137",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t138",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t139",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t140",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t141",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t142",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t143",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t144",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t145",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t146",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t147",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t148",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t149",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t150",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t151",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t152",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t153",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t154",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t155",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t156",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t157",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t158",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t159",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t160",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t161",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t162",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t163",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t164",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t165",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t166",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t167",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t168",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t169",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t170",
+          "strand": "+",
+          "orig_len": 447,
+          "exons_1based": [
+            [
+              1,
+              447
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 148,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t171",
+          "strand": "+",
+          "orig_len": 447,
+          "exons_1based": [
+            [
+              1,
+              447
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 148,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t172",
+          "strand": "+",
+          "orig_len": 447,
+          "exons_1based": [
+            [
+              1,
+              447
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 148,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t173",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t174",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t175",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t176",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t177",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t178",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t179",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t180",
+          "strand": "+",
+          "orig_len": 456,
+          "exons_1based": [
+            [
+              1,
+              456
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 151,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t181",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t182",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t183",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t184",
+          "strand": "+",
+          "orig_len": 450,
+          "exons_1based": [
+            [
+              1,
+              450
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 149,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t185",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t186",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t187",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t188",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t189",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t190",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t191",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t192",
+          "strand": "+",
+          "orig_len": 459,
+          "exons_1based": [
+            [
+              1,
+              459
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 152,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t193",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t194",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t195",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t196",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t197",
+          "strand": "+",
+          "orig_len": 444,
+          "exons_1based": [
+            [
+              1,
+              444
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 147,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t198",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t199",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        },
+        {
+          "seq_id": "scale_n200_cds_t200",
+          "strand": "+",
+          "orig_len": 453,
+          "exons_1based": [
+            [
+              1,
+              453
+            ]
+          ],
+          "n_exons": 1,
+          "n_fs": 0,
+          "aa_len": 150,
+          "has_stop": true
+        }
+      ]
+    }
+  ]
+}

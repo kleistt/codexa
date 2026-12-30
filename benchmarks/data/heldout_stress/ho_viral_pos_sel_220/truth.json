@@ -1,0 +1,107 @@
+{
+  "family": "ho_viral_pos_sel_220",
+  "tier": 5,
+  "table": 1,
+  "mode": "genomic",
+  "description": "Held-out N=6 220-codon single-exon viral gene under positive selection (omega=1.6) with mixed strands",
+  "n_seqs": 6,
+  "mean_seq_len": 1257.8,
+  "mean_exons": 1.0,
+  "mean_aa_len": 220.0,
+  "mean_aa_id": 0.3176,
+  "has_exact_msa_truth": true,
+  "has_truth_gff": true,
+  "total_frameshifts": 0,
+  "truth_genes": [
+    {
+      "seq_id": "hovir_t1",
+      "strand": "+",
+      "orig_len": 1331,
+      "exons_1based": [
+        [
+          334,
+          996
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 220,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hovir_t2",
+      "strand": "-",
+      "orig_len": 1241,
+      "exons_1based": [
+        [
+          239,
+          901
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 220,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hovir_t3",
+      "strand": "+",
+      "orig_len": 1080,
+      "exons_1based": [
+        [
+          212,
+          874
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 220,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hovir_t4",
+      "strand": "-",
+      "orig_len": 1252,
+      "exons_1based": [
+        [
+          348,
+          1010
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 220,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hovir_t5",
+      "strand": "+",
+      "orig_len": 1384,
+      "exons_1based": [
+        [
+          351,
+          1013
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 220,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hovir_t6",
+      "strand": "-",
+      "orig_len": 1259,
+      "exons_1based": [
+        [
+          282,
+          944
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 220,
+      "has_stop": true
+    }
+  ]
+}

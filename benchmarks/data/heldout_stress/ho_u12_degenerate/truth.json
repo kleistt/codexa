@@ -1,0 +1,155 @@
+{
+  "family": "ho_u12_degenerate",
+  "tier": 5,
+  "table": 1,
+  "mode": "genomic",
+  "description": "Held-out N=6 3-exon locus with biologically degenerate U12 AT-AC (variable BPS -11..-15) and degenerate U2 PPT",
+  "n_seqs": 6,
+  "mean_seq_len": 4162.5,
+  "mean_exons": 3.0,
+  "mean_aa_len": 229.7,
+  "mean_aa_id": 0.6019,
+  "has_exact_msa_truth": true,
+  "has_truth_gff": true,
+  "total_frameshifts": 0,
+  "truth_genes": [
+    {
+      "seq_id": "hou12_t1",
+      "strand": "+",
+      "orig_len": 4255,
+      "exons_1based": [
+        [
+          728,
+          953
+        ],
+        [
+          2094,
+          2334
+        ],
+        [
+          3514,
+          3739
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 230,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hou12_t2",
+      "strand": "-",
+      "orig_len": 3824,
+      "exons_1based": [
+        [
+          2990,
+          3215
+        ],
+        [
+          1666,
+          1906
+        ],
+        [
+          544,
+          769
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 230,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hou12_t3",
+      "strand": "+",
+      "orig_len": 3877,
+      "exons_1based": [
+        [
+          505,
+          730
+        ],
+        [
+          1805,
+          2042
+        ],
+        [
+          3043,
+          3268
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 229,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hou12_t4",
+      "strand": "-",
+      "orig_len": 4357,
+      "exons_1based": [
+        [
+          3580,
+          3805
+        ],
+        [
+          2065,
+          2302
+        ],
+        [
+          565,
+          790
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 229,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hou12_t5",
+      "strand": "-",
+      "orig_len": 4175,
+      "exons_1based": [
+        [
+          3241,
+          3466
+        ],
+        [
+          1845,
+          2085
+        ],
+        [
+          599,
+          824
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 230,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hou12_t6",
+      "strand": "+",
+      "orig_len": 4487,
+      "exons_1based": [
+        [
+          571,
+          796
+        ],
+        [
+          2114,
+          2354
+        ],
+        [
+          3552,
+          3777
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 230,
+      "has_stop": true
+    }
+  ]
+}

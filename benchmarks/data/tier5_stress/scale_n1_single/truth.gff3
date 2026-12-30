@@ -1,0 +1,11 @@
+##gff-version 3
+single_euk_1	CODEXA_TRUTH	gene	707	3899	.	+	.	ID=gene_1;Name=single_euk_1;partial_5p=false;partial_3p=false
+single_euk_1	CODEXA_TRUTH	mRNA	707	3899	.	+	.	ID=mrna_1;Parent=gene_1;codons=240;exons=3;introns=2;frameshifts=0;stop_codon_included=true
+single_euk_1	CODEXA_TRUTH	exon	707	946	.	+	.	ID=mrna_1.exon1;Parent=mrna_1
+single_euk_1	CODEXA_TRUTH	CDS	707	946	.	+	0	ID=mrna_1.cds1;Parent=mrna_1
+single_euk_1	CODEXA_TRUTH	exon	2097	2337	.	+	.	ID=mrna_1.exon2;Parent=mrna_1
+single_euk_1	CODEXA_TRUTH	CDS	2097	2337	.	+	0	ID=mrna_1.cds2;Parent=mrna_1
+single_euk_1	CODEXA_TRUTH	exon	3658	3899	.	+	.	ID=mrna_1.exon3;Parent=mrna_1
+single_euk_1	CODEXA_TRUTH	CDS	3658	3899	.	+	2	ID=mrna_1.cds3;Parent=mrna_1
+single_euk_1	CODEXA_TRUTH	intron	947	2096	.	+	.	ID=mrna_1.intron1;Parent=mrna_1;phase=0;splice_class=U2GtAg;donor=GT;acceptor=AG
+single_euk_1	CODEXA_TRUTH	intron	2338	3657	.	+	.	ID=mrna_1.intron2;Parent=mrna_1;phase=1;splice_class=U2GtAg;donor=GT;acceptor=AG

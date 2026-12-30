@@ -1,0 +1,25 @@
+##gff-version 3
+viral_pos_t1	CODEXA_TRUTH	gene	488	1240	.	+	.	ID=gene_1;Name=viral_pos_t1;partial_5p=false;partial_3p=false
+viral_pos_t1	CODEXA_TRUTH	mRNA	488	1240	.	+	.	ID=mrna_1;Parent=gene_1;codons=250;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+viral_pos_t1	CODEXA_TRUTH	exon	488	1240	.	+	.	ID=mrna_1.exon1;Parent=mrna_1
+viral_pos_t1	CODEXA_TRUTH	CDS	488	1240	.	+	0	ID=mrna_1.cds1;Parent=mrna_1
+viral_pos_t2	CODEXA_TRUTH	gene	740	1492	.	+	.	ID=gene_2;Name=viral_pos_t2;partial_5p=false;partial_3p=false
+viral_pos_t2	CODEXA_TRUTH	mRNA	740	1492	.	+	.	ID=mrna_2;Parent=gene_2;codons=250;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+viral_pos_t2	CODEXA_TRUTH	exon	740	1492	.	+	.	ID=mrna_2.exon1;Parent=mrna_2
+viral_pos_t2	CODEXA_TRUTH	CDS	740	1492	.	+	0	ID=mrna_2.cds1;Parent=mrna_2
+viral_pos_t3	CODEXA_TRUTH	gene	719	1471	.	-	.	ID=gene_3;Name=viral_pos_t3;partial_5p=false;partial_3p=false
+viral_pos_t3	CODEXA_TRUTH	mRNA	719	1471	.	-	.	ID=mrna_3;Parent=gene_3;codons=250;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+viral_pos_t3	CODEXA_TRUTH	exon	719	1471	.	-	.	ID=mrna_3.exon1;Parent=mrna_3
+viral_pos_t3	CODEXA_TRUTH	CDS	719	1471	.	-	0	ID=mrna_3.cds1;Parent=mrna_3
+viral_pos_t4	CODEXA_TRUTH	gene	648	1400	.	+	.	ID=gene_4;Name=viral_pos_t4;partial_5p=false;partial_3p=false
+viral_pos_t4	CODEXA_TRUTH	mRNA	648	1400	.	+	.	ID=mrna_4;Parent=gene_4;codons=250;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+viral_pos_t4	CODEXA_TRUTH	exon	648	1400	.	+	.	ID=mrna_4.exon1;Parent=mrna_4
+viral_pos_t4	CODEXA_TRUTH	CDS	648	1400	.	+	0	ID=mrna_4.cds1;Parent=mrna_4
+viral_pos_t5	CODEXA_TRUTH	gene	695	1447	.	-	.	ID=gene_5;Name=viral_pos_t5;partial_5p=false;partial_3p=false
+viral_pos_t5	CODEXA_TRUTH	mRNA	695	1447	.	-	.	ID=mrna_5;Parent=gene_5;codons=250;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+viral_pos_t5	CODEXA_TRUTH	exon	695	1447	.	-	.	ID=mrna_5.exon1;Parent=mrna_5
+viral_pos_t5	CODEXA_TRUTH	CDS	695	1447	.	-	0	ID=mrna_5.cds1;Parent=mrna_5
+viral_pos_t6	CODEXA_TRUTH	gene	478	1230	.	-	.	ID=gene_6;Name=viral_pos_t6;partial_5p=false;partial_3p=false
+viral_pos_t6	CODEXA_TRUTH	mRNA	478	1230	.	-	.	ID=mrna_6;Parent=gene_6;codons=250;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+viral_pos_t6	CODEXA_TRUTH	exon	478	1230	.	-	.	ID=mrna_6.exon1;Parent=mrna_6
+viral_pos_t6	CODEXA_TRUTH	CDS	478	1230	.	-	0	ID=mrna_6.cds1;Parent=mrna_6

@@ -1,0 +1,155 @@
+{
+  "family": "ho_long_intron_35kb",
+  "tier": 5,
+  "table": 1,
+  "mode": "genomic",
+  "description": "Held-out N=6 ~35 kb 3-exon locus with 15 kb degenerate U2 introns and split-codon phases 1 and 2",
+  "n_seqs": 6,
+  "mean_seq_len": 34363.8,
+  "mean_exons": 3.0,
+  "mean_aa_len": 224.7,
+  "mean_aa_id": 0.614,
+  "has_exact_msa_truth": true,
+  "has_truth_gff": true,
+  "total_frameshifts": 0,
+  "truth_genes": [
+    {
+      "seq_id": "holong_t1",
+      "strand": "+",
+      "orig_len": 35151,
+      "exons_1based": [
+        [
+          1462,
+          1687
+        ],
+        [
+          17178,
+          17403
+        ],
+        [
+          33382,
+          33607
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 225,
+      "has_stop": true
+    },
+    {
+      "seq_id": "holong_t2",
+      "strand": "-",
+      "orig_len": 33608,
+      "exons_1based": [
+        [
+          31840,
+          32065
+        ],
+        [
+          16608,
+          16833
+        ],
+        [
+          1731,
+          1956
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 225,
+      "has_stop": true
+    },
+    {
+      "seq_id": "holong_t3",
+      "strand": "+",
+      "orig_len": 33740,
+      "exons_1based": [
+        [
+          1382,
+          1607
+        ],
+        [
+          16170,
+          16395
+        ],
+        [
+          31785,
+          32010
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 225,
+      "has_stop": true
+    },
+    {
+      "seq_id": "holong_t4",
+      "strand": "-",
+      "orig_len": 33822,
+      "exons_1based": [
+        [
+          32172,
+          32397
+        ],
+        [
+          17378,
+          17603
+        ],
+        [
+          1628,
+          1853
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 225,
+      "has_stop": true
+    },
+    {
+      "seq_id": "holong_t5",
+      "strand": "+",
+      "orig_len": 35246,
+      "exons_1based": [
+        [
+          1726,
+          1951
+        ],
+        [
+          17769,
+          17994
+        ],
+        [
+          33347,
+          33572
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 225,
+      "has_stop": true
+    },
+    {
+      "seq_id": "holong_t6",
+      "strand": "-",
+      "orig_len": 34616,
+      "exons_1based": [
+        [
+          32870,
+          33089
+        ],
+        [
+          16953,
+          17178
+        ],
+        [
+          1597,
+          1822
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 223,
+      "has_stop": true
+    }
+  ]
+}

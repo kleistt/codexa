@@ -1,0 +1,26 @@
+##gff-version 3
+hoop_t1	CODEXA_TRUTH	gene	585	1217	.	+	.	ID=gene_1;Name=hoop_t1;partial_5p=false;partial_3p=false
+hoop_t1	CODEXA_TRUTH	mRNA	585	1217	.	+	.	ID=mrna_1;Parent=gene_1;codons=210;exons=1;introns=0;frameshifts=0;stop_codon_included=true;alt_start=GTG
+hoop_t1	CODEXA_TRUTH	exon	585	1217	.	+	.	ID=mrna_1.exon1;Parent=mrna_1
+hoop_t1	CODEXA_TRUTH	CDS	585	1217	.	+	0	ID=mrna_1.cds1;Parent=mrna_1
+hoop_t2	CODEXA_TRUTH	gene	576	1207	.	-	.	ID=gene_2;Name=hoop_t2;partial_5p=false;partial_3p=false
+hoop_t2	CODEXA_TRUTH	mRNA	576	1207	.	-	.	ID=mrna_2;Parent=gene_2;codons=210;exons=1;introns=0;frameshifts=1;stop_codon_included=true
+hoop_t2	CODEXA_TRUTH	exon	576	1207	.	-	.	ID=mrna_2.exon1;Parent=mrna_2
+hoop_t2	CODEXA_TRUTH	CDS	576	1207	.	-	0	ID=mrna_2.cds1;Parent=mrna_2
+hoop_t2	CODEXA_TRUTH	frameshift	921	922	.	-	.	ID=mrna_2.fs1;Parent=mrna_2;shift=-1;codon_index=95;real_nt=2;missing_nt=1;pad_mask=001;ambiguous_slot=false
+hoop_t3	CODEXA_TRUTH	gene	588	1220	.	+	.	ID=gene_3;Name=hoop_t3;partial_5p=false;partial_3p=false
+hoop_t3	CODEXA_TRUTH	mRNA	588	1220	.	+	.	ID=mrna_3;Parent=gene_3;codons=210;exons=1;introns=0;frameshifts=0;stop_codon_included=true;alt_start=GTG
+hoop_t3	CODEXA_TRUTH	exon	588	1220	.	+	.	ID=mrna_3.exon1;Parent=mrna_3
+hoop_t3	CODEXA_TRUTH	CDS	588	1220	.	+	0	ID=mrna_3.cds1;Parent=mrna_3
+hoop_t4	CODEXA_TRUTH	gene	587	1222	.	+	.	ID=gene_4;Name=hoop_t4;partial_5p=false;partial_3p=false
+hoop_t4	CODEXA_TRUTH	mRNA	587	1222	.	+	.	ID=mrna_4;Parent=gene_4;codons=211;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+hoop_t4	CODEXA_TRUTH	exon	587	1222	.	+	.	ID=mrna_4.exon1;Parent=mrna_4
+hoop_t4	CODEXA_TRUTH	CDS	587	1222	.	+	0	ID=mrna_4.cds1;Parent=mrna_4
+hoop_t5	CODEXA_TRUTH	gene	576	1208	.	-	.	ID=gene_5;Name=hoop_t5;partial_5p=false;partial_3p=false
+hoop_t5	CODEXA_TRUTH	mRNA	576	1208	.	-	.	ID=mrna_5;Parent=gene_5;codons=210;exons=1;introns=0;frameshifts=0;stop_codon_included=true;alt_start=GTG
+hoop_t5	CODEXA_TRUTH	exon	576	1208	.	-	.	ID=mrna_5.exon1;Parent=mrna_5
+hoop_t5	CODEXA_TRUTH	CDS	576	1208	.	-	0	ID=mrna_5.cds1;Parent=mrna_5
+hoop_t6	CODEXA_TRUTH	gene	576	1208	.	-	.	ID=gene_6;Name=hoop_t6;partial_5p=false;partial_3p=false
+hoop_t6	CODEXA_TRUTH	mRNA	576	1208	.	-	.	ID=mrna_6;Parent=gene_6;codons=210;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+hoop_t6	CODEXA_TRUTH	exon	576	1208	.	-	.	ID=mrna_6.exon1;Parent=mrna_6
+hoop_t6	CODEXA_TRUTH	CDS	576	1208	.	-	0	ID=mrna_6.cds1;Parent=mrna_6
