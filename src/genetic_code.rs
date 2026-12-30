@@ -420,9 +420,43 @@ impl GeneticCode {
         }
         true
     }
+
+    /// Genetic-code-adaptive default splicing flag (disabled on animal mtDNA and prokaryotes).
+    pub fn default_splicing_enabled(&self) -> bool {
+        !matches!(self.id, 2 | 5 | 9 | 11)
+    }
+
+    /// Genetic-code-adaptive default minimum intron length (bp).
+    /// Table 6 Ciliates have 15-25 bp introns; Table 4 fungal mtDNA introns are >= 100 bp.
+    pub fn default_min_intron(&self) -> usize {
+        match self.id {
+            6 => 15,
+            4 => 100,
+            _ => 30,
+        }
+    }
+
+    /// Genetic-code-adaptive optimal intron length where short-intron ramp finishes (bp).
+    pub fn default_opt_intron(&self) -> usize {
+        match self.id {
+            6 => 24,
+            4 => 250,
+            _ => 65,
+        }
+    }
+
+    /// Translates a slice of CodonSpan tokens to an amino-acid string, honoring `is_start_codon`
+    /// (`GTG`/`TTG` -> 'M' in Table 11) and `fs_char` rendering for partial frameshift codons.
+    pub fn translate_cds_tokens(&self, tokens: &[CodonSpan], fs_char: FsChar) -> String {
+        let mut out = String::with_capacity(tokens.len());
+        for tok in tokens {
+            out.push(tok.render_aa_char(self, fs_char));
+        }
+        out
+    }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Strand {
     Plus,
     Minus,
@@ -435,24 +469,388 @@ impl Strand {
             Strand::Minus => '-',
         }
     }
+
+    pub fn flipped(self) -> Self {
+        match self {
+            Strand::Plus => Strand::Minus,
+            Strand::Minus => Strand::Plus,
+        }
+    }
 }
 
-/// Exact coordinate projection record for a single translated codon inside a discovered gene.
+/// Spliceosome class and canonical dinucleotide pair.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum SpliceClass {
+    U2GtAg,
+    U2GcAg,
+    U12AtAc,
+    U12GtAg,
+}
+
+impl Default for SpliceClass {
+    fn default() -> Self {
+        SpliceClass::U2GtAg
+    }
+}
+
+impl SpliceClass {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            SpliceClass::U2GtAg => "U2GtAg",
+            SpliceClass::U2GcAg => "U2GcAg",
+            SpliceClass::U12AtAc => "U12AtAc",
+            SpliceClass::U12GtAg => "U12GtAg",
+        }
+    }
+}
+
+/// Complete 4-event frameshift algebra (+1, +2, -1, -2).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum FrameshiftKind {
+    Ins1,
+    Ins2,
+    Del1,
+    Del2,
+}
+
+impl FrameshiftKind {
+    pub fn from_shift(shift: i8) -> Self {
+        match shift {
+            1 => FrameshiftKind::Ins1,
+            2 => FrameshiftKind::Ins2,
+            -2 => FrameshiftKind::Del2,
+            _ => FrameshiftKind::Del1,
+        }
+    }
+
+    pub fn shift(self) -> i8 {
+        match self {
+            FrameshiftKind::Ins1 => 1,
+            FrameshiftKind::Ins2 => 2,
+            FrameshiftKind::Del1 => -1,
+            FrameshiftKind::Del2 => -2,
+        }
+    }
+
+    pub fn real_nt(self) -> u8 {
+        match self {
+            FrameshiftKind::Ins1 | FrameshiftKind::Ins2 => 0,
+            FrameshiftKind::Del1 => 2,
+            FrameshiftKind::Del2 => 1,
+        }
+    }
+
+    pub fn missing_nt(self) -> u8 {
+        match self {
+            FrameshiftKind::Ins1 | FrameshiftKind::Ins2 => 0,
+            FrameshiftKind::Del1 => 1,
+            FrameshiftKind::Del2 => 2,
+        }
+    }
+}
+
+/// Rendering character for deleted slots of -1/-2 partial codons in MSA outputs.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum FsChar {
+    /// Standard IUPAC unknown 'N' (100% IQ-TREE / PAML / HyPhy compatible; default).
+    IupacN,
+    /// MACSE-compatible explicit frameshift pad '!'.
+    MacseBang,
+}
+
+impl Default for FsChar {
+    fn default() -> Self {
+        FsChar::IupacN
+    }
+}
+
+impl FsChar {
+    pub fn pad_byte(self) -> u8 {
+        match self {
+            FsChar::IupacN => b'N',
+            FsChar::MacseBang => b'!',
+        }
+    }
+}
+
+/// Boundary classification for 5' and 3' gene termini.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum BoundaryKind {
+    Complete,
+    ContigEdge,
+    InternalHardBrk,
+    InternalSoft,
+}
+
+impl Default for BoundaryKind {
+    fn default() -> Self {
+        BoundaryKind::Complete
+    }
+}
+
+/// Pure probabilistic observation view consumed by `src/models/` CTMC likelihoods.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum CodonObs {
+    /// Unambiguous sense codon index `0..n_sense` (O(1) fast path).
+    Exact(u8),
+    /// Degenerate 3-nt IUPAC codon bases (ASCII uppercase).
+    Iupac([u8; 3]),
+    /// -1 deletion frameshift: 2 observed real bases + optional resolved missing slot (0, 1, or 2).
+    PartialDel1 {
+        bases: [u8; 2],
+        missing_slot: Option<u8>,
+    },
+    /// -2 deletion frameshift: 1 observed real base + optional resolved surviving slot (0, 1, or 2).
+    PartialDel2 {
+        base: u8,
+        surviving_slot: Option<u8>,
+    },
+    /// Fully unknown (`NNN`) or internal premature stop (`*`) — exact neutral 0.0 log-odds.
+    Unknown,
+}
+
+/// Exact non-fabricating coordinate projection record for a single translated codon.
+/// Invariants:
+///  - For slots where `(real_mask & (1 << s)) != 0`, `bases[s]` equals the verbatim genomic base
+///    at `oriented_positions[s]`.
+///  - For missing slots (`real_mask & (1 << s) == 0`), `bases[s]` is `b'N'` (never fabricated A/C/G/T).
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct CodonSpan {
     pub bases: [u8; 3],
     pub aa: u8,
-    /// Sense codon index (0..n_sense) or None if ambiguous/unknown.
+    /// Sense codon index (0..n_sense) or None if ambiguous/partial/stop.
     pub sense_idx: Option<u8>,
-    /// 0-based nucleotide positions on the oriented (sense) sequence.
+    /// 0-based nucleotide positions on the oriented (sense) sequence (valid only where real_mask bit is 1).
     pub oriented_positions: [usize; 3],
+    /// 3-bit mask of real genomic bases: 0b111 intact, 2 bits set for PartialDel1, 1 bit set for PartialDel2.
+    pub real_mask: u8,
+    /// True if the deleted/surviving slot of a partial codon is uncertain (triggers uniform 1/3 marginalization).
+    pub ambiguous_slot: bool,
+    /// True iff this is codon 0 of a complete gene (allows Table-11 GTG/TTG -> 'M' display while keeping exact CTMC codon).
+    pub is_start_codon: bool,
     /// Index of the exon containing the majority/last base of this codon.
     pub exon_index: u16,
-    /// True if an intron splits this codon between base 0 and base 1 (phase 1)
-    /// or between base 1 and base 2 (phase 2).
+    /// True if an intron splits this codon across phase 1 or phase 2.
     pub split_by_intron: bool,
-    /// Frameshift adjustment occurring immediately before this codon (e.g. +1, +2, -1, -2 nt).
+    /// Frameshift adjustment occurring immediately before/at this codon (+1, +2, -1, -2 nt).
     pub frameshift_before: i8,
+}
+
+impl CodonSpan {
+    /// Constructs a complete 3-nt codon span.
+    #[allow(clippy::too_many_arguments)]
+    pub fn complete(
+        bases: [u8; 3],
+        positions: [usize; 3],
+        gcode: &GeneticCode,
+        exon_index: u16,
+        split_by_intron: bool,
+        frameshift_before: i8,
+        is_start_codon: bool,
+    ) -> Self {
+        Self {
+            bases,
+            aa: gcode.translate_codon(bases[0], bases[1], bases[2]),
+            sense_idx: gcode.translate_sense_idx(bases[0], bases[1], bases[2]),
+            oriented_positions: positions,
+            real_mask: 0b111,
+            ambiguous_slot: false,
+            is_start_codon,
+            exon_index,
+            split_by_intron,
+            frameshift_before,
+        }
+    }
+
+    /// Constructs a non-fabricating `-1` deletion partial codon (2 real contiguous bases + 1 missing slot).
+    pub fn partial_del1(
+        real_bases: [u8; 2],
+        real_positions: [usize; 2],
+        missing_slot: Option<u8>,
+        gcode: &GeneticCode,
+        exon_index: u16,
+    ) -> Self {
+        let slot = missing_slot.unwrap_or(2).min(2);
+        let (bases, positions, real_mask) = match slot {
+            0 => (
+                [b'N', real_bases[0], real_bases[1]],
+                [real_positions[0], real_positions[0], real_positions[1]],
+                0b110,
+            ),
+            1 => (
+                [real_bases[0], b'N', real_bases[1]],
+                [real_positions[0], real_positions[0], real_positions[1]],
+                0b101,
+            ),
+            _ => (
+                [real_bases[0], real_bases[1], b'N'],
+                [real_positions[0], real_positions[1], real_positions[1]],
+                0b011,
+            ),
+        };
+        let aa = if missing_slot.is_some() {
+            let t = gcode.translate_codon(bases[0], bases[1], bases[2]);
+            if t < 20 { t } else { AA_UNKNOWN }
+        } else {
+            AA_UNKNOWN
+        };
+        Self {
+            bases,
+            aa,
+            sense_idx: None,
+            oriented_positions: positions,
+            real_mask,
+            ambiguous_slot: missing_slot.is_none(),
+            is_start_codon: false,
+            exon_index,
+            split_by_intron: false,
+            frameshift_before: -1,
+        }
+    }
+
+    /// Constructs a non-fabricating `-2` deletion partial codon (1 real base + 2 missing slots).
+    pub fn partial_del2(
+        real_base: u8,
+        real_pos: usize,
+        surviving_slot: Option<u8>,
+        exon_index: u16,
+    ) -> Self {
+        let slot = surviving_slot.unwrap_or(0).min(2);
+        let mut bases = [b'N'; 3];
+        bases[slot as usize] = real_base;
+        let real_mask = 1u8 << slot;
+        Self {
+            bases,
+            aa: AA_UNKNOWN,
+            sense_idx: None,
+            oriented_positions: [real_pos, real_pos, real_pos],
+            real_mask,
+            ambiguous_slot: surviving_slot.is_none(),
+            is_start_codon: false,
+            exon_index,
+            split_by_intron: false,
+            frameshift_before: -2,
+        }
+    }
+
+    #[inline]
+    pub fn pad_mask(&self) -> u8 {
+        (!self.real_mask) & 0b111
+    }
+
+    #[inline]
+    pub fn is_partial(&self) -> bool {
+        self.real_mask != 0b111
+    }
+
+    /// Converts this CodonSpan into the exact probabilistic `CodonObs` for CTMC & Felsenstein scoring.
+    /// Keeps exact sense codon for alt starts (`GTG`/`TTG`) and maps premature stops `*` to `Unknown`.
+    pub fn to_codon_obs(&self, gcode: &GeneticCode) -> CodonObs {
+        let n_real = (self.real_mask & 0b111).count_ones();
+        match n_real {
+            3 => {
+                if let Some(s) = self.sense_idx {
+                    CodonObs::Exact(s)
+                } else if self.aa == AA_STOP {
+                    CodonObs::Unknown
+                } else if self.bases == [b'N', b'N', b'N'] {
+                    CodonObs::Unknown
+                } else {
+                    // Check if at least one sense codon is compatible
+                    let m0 = iupac_mask(self.bases[0]);
+                    let m1 = iupac_mask(self.bases[1]);
+                    let m2 = iupac_mask(self.bases[2]);
+                    let mut any_sense = false;
+                    for i0 in 0..4u8 {
+                        if (m0 & (1 << i0)) == 0 { continue; }
+                        for i1 in 0..4u8 {
+                            if (m1 & (1 << i1)) == 0 { continue; }
+                            for i2 in 0..4u8 {
+                                if (m2 & (1 << i2)) == 0 { continue; }
+                                let c64 = (i0 << 4) | (i1 << 2) | i2;
+                                if gcode.codon64_to_sense[c64 as usize] >= 0 {
+                                    any_sense = true;
+                                    break;
+                                }
+                            }
+                            if any_sense { break; }
+                        }
+                        if any_sense { break; }
+                    }
+                    if any_sense {
+                        CodonObs::Iupac(self.bases)
+                    } else {
+                        CodonObs::Unknown
+                    }
+                }
+            }
+            2 => {
+                let mut obs = [b'N'; 2];
+                let mut k = 0usize;
+                let mut missing = 2u8;
+                for s in 0..3u8 {
+                    if (self.real_mask & (1 << s)) != 0 {
+                        obs[k] = self.bases[s as usize];
+                        k += 1;
+                    } else {
+                        missing = s;
+                    }
+                }
+                CodonObs::PartialDel1 {
+                    bases: obs,
+                    missing_slot: if self.ambiguous_slot { None } else { Some(missing) },
+                }
+            }
+            1 => {
+                let mut surv = 0u8;
+                let mut b = b'N';
+                for s in 0..3u8 {
+                    if (self.real_mask & (1 << s)) != 0 {
+                        surv = s;
+                        b = self.bases[s as usize];
+                        break;
+                    }
+                }
+                CodonObs::PartialDel2 {
+                    base: b,
+                    surviving_slot: if self.ambiguous_slot { None } else { Some(surv) },
+                }
+            }
+            _ => CodonObs::Unknown,
+        }
+    }
+
+    /// Renders 3 nucleotide characters for `--out-codon`, replacing missing pad slots with `fs_char`.
+    pub fn render_codon(&self, fs_char: FsChar) -> [u8; 3] {
+        let pad = fs_char.pad_byte();
+        let mut out = self.bases;
+        for s in 0..3u8 {
+            if (self.real_mask & (1 << s)) == 0 {
+                out[s as usize] = pad;
+            }
+        }
+        out
+    }
+
+    /// Renders the single protein character for `--out-aa` under Patch U1 contract.
+    pub fn render_aa_char(&self, gcode: &GeneticCode, fs_char: FsChar) -> char {
+        if self.is_partial() {
+            if fs_char == FsChar::MacseBang {
+                return '!';
+            }
+            if !self.ambiguous_slot {
+                let t = gcode.translate_codon(self.bases[0], self.bases[1], self.bases[2]);
+                if t < 20 {
+                    return aa_to_char(t) as char;
+                }
+            }
+            return 'X';
+        }
+        if self.is_start_codon {
+            return 'M';
+        }
+        aa_to_char(self.aa) as char
+    }
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -473,6 +871,7 @@ pub struct IntronSpan {
     pub end: usize,
     /// Phase of the intron: 0 (between codons), 1 (after 1st base), 2 (after 2nd base).
     pub phase: u8,
+    pub splice_class: SpliceClass,
     pub donor: String,
     pub acceptor: String,
     pub score: f32,
@@ -481,11 +880,53 @@ pub struct IntronSpan {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct FrameshiftEvent {
     /// 0-based position on the oriented sequence where the frameshift occurs.
+    /// For Ins1/Ins2: start of skipped insertion; for Del1/Del2: start of partial codon.
     pub position: usize,
     /// Shift in nt: +1/+2 (inserted extra bases skipped) or -1/-2 (missing bases compensated).
     pub shift: i8,
-    /// Codon index after the frameshift.
+    pub kind: FrameshiftKind,
+    /// Codon index after (for Ins1/Ins2) or at (for Del1/Del2) the frameshift.
     pub codon_index: usize,
+    pub real_nt: u8,
+    pub missing_nt: u8,
+    /// 3-bit pad mask of missing slot(s) for Del1/Del2 (0 for Ins1/Ins2).
+    pub pad_mask: u8,
+    pub ambiguous_slot: bool,
+}
+
+impl FrameshiftEvent {
+    pub fn insertion(position: usize, shift: i8, codon_index: usize) -> Self {
+        let kind = FrameshiftKind::from_shift(shift);
+        Self {
+            position,
+            shift,
+            kind,
+            codon_index,
+            real_nt: 0,
+            missing_nt: 0,
+            pad_mask: 0,
+            ambiguous_slot: false,
+        }
+    }
+
+    pub fn deletion(
+        position: usize,
+        kind: FrameshiftKind,
+        codon_index: usize,
+        pad_mask: u8,
+        ambiguous_slot: bool,
+    ) -> Self {
+        Self {
+            position,
+            shift: kind.shift(),
+            kind,
+            codon_index,
+            real_nt: kind.real_nt(),
+            missing_nt: kind.missing_nt(),
+            pad_mask,
+            ambiguous_slot,
+        }
+    }
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -502,6 +943,8 @@ pub struct DiscoveredGene {
     pub terminal_stop: Option<(usize, usize)>,
     pub partial_5p: bool,
     pub partial_3p: bool,
+    pub boundary_5p: BoundaryKind,
+    pub boundary_3p: BoundaryKind,
     pub total_score: f32,
     pub pass_used: u8,
 }
@@ -514,25 +957,48 @@ impl DiscoveredGene {
     pub fn aa_string(&self) -> String {
         self.codons
             .iter()
-            .map(|c| aa_to_char(c.aa) as char)
+            .map(|c| {
+                if c.is_start_codon && !c.is_partial() {
+                    'M'
+                } else {
+                    aa_to_char(c.aa) as char
+                }
+            })
             .collect()
     }
 
+    pub fn aa_string_with_mode(&self, gcode: &GeneticCode, fs_char: FsChar) -> String {
+        gcode.translate_cds_tokens(&self.codons, fs_char)
+    }
+
     pub fn cds_string(&self) -> String {
+        self.cds_string_with_mode(FsChar::IupacN)
+    }
+
+    pub fn cds_string_with_mode(&self, fs_char: FsChar) -> String {
         let mut s = String::with_capacity(self.codons.len() * 3);
         for c in &self.codons {
-            for &b in &c.bases {
+            for &b in &c.render_codon(fs_char) {
                 s.push(b as char);
             }
         }
         s
     }
 
+    pub fn alt_start_codon(&self) -> Option<String> {
+        let first = self.codons.first()?;
+        if first.is_start_codon && !first.is_partial() && !GeneticCode::is_canonical_atg(first.bases[0], first.bases[1], first.bases[2]) {
+            Some(String::from_utf8_lossy(&first.bases).to_string())
+        } else {
+            None
+        }
+    }
+
     pub fn gc3(&self) -> f64 {
         let mut gc = 0usize;
         let mut tot = 0usize;
         for c in &self.codons {
-            if c.aa < 20 {
+            if !c.is_partial() && c.aa < 20 {
                 let b2 = c.bases[2];
                 if b2 == b'G' || b2 == b'C' {
                     gc += 1;

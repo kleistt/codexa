@@ -1,0 +1,25 @@
+##gff-version 3
+mtdna_t1	CODEXA_TRUTH	gene	549	1400	.	+	.	ID=gene_1;Name=mtdna_t1;partial_5p=false;partial_3p=false
+mtdna_t1	CODEXA_TRUTH	mRNA	549	1400	.	+	.	ID=mrna_1;Parent=gene_1;codons=283;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+mtdna_t1	CODEXA_TRUTH	exon	549	1400	.	+	.	ID=mrna_1.exon1;Parent=mrna_1
+mtdna_t1	CODEXA_TRUTH	CDS	549	1400	.	+	0	ID=mrna_1.cds1;Parent=mrna_1
+mtdna_t2	CODEXA_TRUTH	gene	651	1502	.	-	.	ID=gene_2;Name=mtdna_t2;partial_5p=false;partial_3p=false
+mtdna_t2	CODEXA_TRUTH	mRNA	651	1502	.	-	.	ID=mrna_2;Parent=gene_2;codons=283;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+mtdna_t2	CODEXA_TRUTH	exon	651	1502	.	-	.	ID=mrna_2.exon1;Parent=mrna_2
+mtdna_t2	CODEXA_TRUTH	CDS	651	1502	.	-	0	ID=mrna_2.cds1;Parent=mrna_2
+mtdna_t3	CODEXA_TRUTH	gene	655	1497	.	+	.	ID=gene_3;Name=mtdna_t3;partial_5p=false;partial_3p=false
+mtdna_t3	CODEXA_TRUTH	mRNA	655	1497	.	+	.	ID=mrna_3;Parent=gene_3;codons=280;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+mtdna_t3	CODEXA_TRUTH	exon	655	1497	.	+	.	ID=mrna_3.exon1;Parent=mrna_3
+mtdna_t3	CODEXA_TRUTH	CDS	655	1497	.	+	0	ID=mrna_3.cds1;Parent=mrna_3
+mtdna_t4	CODEXA_TRUTH	gene	508	1353	.	+	.	ID=gene_4;Name=mtdna_t4;partial_5p=false;partial_3p=false
+mtdna_t4	CODEXA_TRUTH	mRNA	508	1353	.	+	.	ID=mrna_4;Parent=gene_4;codons=281;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+mtdna_t4	CODEXA_TRUTH	exon	508	1353	.	+	.	ID=mrna_4.exon1;Parent=mrna_4
+mtdna_t4	CODEXA_TRUTH	CDS	508	1353	.	+	0	ID=mrna_4.cds1;Parent=mrna_4
+mtdna_t5	CODEXA_TRUTH	gene	714	1553	.	-	.	ID=gene_5;Name=mtdna_t5;partial_5p=false;partial_3p=false
+mtdna_t5	CODEXA_TRUTH	mRNA	714	1553	.	-	.	ID=mrna_5;Parent=gene_5;codons=279;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+mtdna_t5	CODEXA_TRUTH	exon	714	1553	.	-	.	ID=mrna_5.exon1;Parent=mrna_5
+mtdna_t5	CODEXA_TRUTH	CDS	714	1553	.	-	0	ID=mrna_5.cds1;Parent=mrna_5
+mtdna_t6	CODEXA_TRUTH	gene	736	1575	.	-	.	ID=gene_6;Name=mtdna_t6;partial_5p=false;partial_3p=false
+mtdna_t6	CODEXA_TRUTH	mRNA	736	1575	.	-	.	ID=mrna_6;Parent=gene_6;codons=279;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+mtdna_t6	CODEXA_TRUTH	exon	736	1575	.	-	.	ID=mrna_6.exon1;Parent=mrna_6
+mtdna_t6	CODEXA_TRUTH	CDS	736	1575	.	-	0	ID=mrna_6.cds1;Parent=mrna_6

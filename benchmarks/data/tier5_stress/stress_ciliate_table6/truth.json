@@ -1,0 +1,207 @@
+{
+  "family": "stress_ciliate_table6",
+  "tier": 5,
+  "table": 6,
+  "mode": "genomic",
+  "description": "N=6 NCBI Table 6 ciliate nuclear loci with internal/split TAA/TAG Gln codons, TGA stop, and 18-22 bp introns",
+  "n_seqs": 6,
+  "mean_seq_len": 1697.3,
+  "mean_exons": 5.0,
+  "mean_aa_len": 211.0,
+  "mean_aa_id": 0.6283,
+  "has_exact_msa_truth": true,
+  "has_truth_gff": true,
+  "total_frameshifts": 0,
+  "truth_genes": [
+    {
+      "seq_id": "ciliate_t1",
+      "strand": "+",
+      "orig_len": 1674,
+      "exons_1based": [
+        [
+          545,
+          665
+        ],
+        [
+          688,
+          821
+        ],
+        [
+          840,
+          982
+        ],
+        [
+          1001,
+          1118
+        ],
+        [
+          1139,
+          1261
+        ]
+      ],
+      "n_exons": 5,
+      "n_fs": 0,
+      "aa_len": 212,
+      "has_stop": true
+    },
+    {
+      "seq_id": "ciliate_t2",
+      "strand": "-",
+      "orig_len": 1888,
+      "exons_1based": [
+        [
+          1178,
+          1298
+        ],
+        [
+          1023,
+          1156
+        ],
+        [
+          867,
+          1000
+        ],
+        [
+          727,
+          844
+        ],
+        [
+          579,
+          707
+        ]
+      ],
+      "n_exons": 5,
+      "n_fs": 0,
+      "aa_len": 211,
+      "has_stop": true
+    },
+    {
+      "seq_id": "ciliate_t3",
+      "strand": "+",
+      "orig_len": 1749,
+      "exons_1based": [
+        [
+          490,
+          610
+        ],
+        [
+          629,
+          762
+        ],
+        [
+          782,
+          924
+        ],
+        [
+          943,
+          1060
+        ],
+        [
+          1082,
+          1204
+        ]
+      ],
+      "n_exons": 5,
+      "n_fs": 0,
+      "aa_len": 212,
+      "has_stop": true
+    },
+    {
+      "seq_id": "ciliate_t4",
+      "strand": "-",
+      "orig_len": 1682,
+      "exons_1based": [
+        [
+          1058,
+          1178
+        ],
+        [
+          905,
+          1038
+        ],
+        [
+          740,
+          882
+        ],
+        [
+          601,
+          718
+        ],
+        [
+          460,
+          582
+        ]
+      ],
+      "n_exons": 5,
+      "n_fs": 0,
+      "aa_len": 212,
+      "has_stop": true
+    },
+    {
+      "seq_id": "ciliate_t5",
+      "strand": "-",
+      "orig_len": 1654,
+      "exons_1based": [
+        [
+          1001,
+          1121
+        ],
+        [
+          849,
+          982
+        ],
+        [
+          693,
+          826
+        ],
+        [
+          557,
+          674
+        ],
+        [
+          415,
+          537
+        ]
+      ],
+      "n_exons": 5,
+      "n_fs": 0,
+      "aa_len": 209,
+      "has_stop": true
+    },
+    {
+      "seq_id": "ciliate_t6",
+      "strand": "+",
+      "orig_len": 1537,
+      "exons_1based": [
+        [
+          434,
+          554
+        ],
+        [
+          575,
+          708
+        ],
+        [
+          727,
+          863
+        ],
+        [
+          882,
+          999
+        ],
+        [
+          1019,
+          1141
+        ]
+      ],
+      "n_exons": 5,
+      "n_fs": 0,
+      "aa_len": 210,
+      "has_stop": true
+    }
+  ],
+  "tiny_intron_range_bp": [
+    18,
+    22
+  ]
+}

@@ -70,8 +70,15 @@ pub fn lg_exchangeability() -> [f64; NUM_AA * NUM_AA] {
 
 /// Builds the exact normalized LG continuous-time amino-acid Markov model.
 pub fn build_lg_ctmc() -> ReversibleCtmc {
+    build_lg_ctmc_with_pi(&LG_PI)
+}
+
+/// Builds the exact normalized LG continuous-time amino-acid Markov model parameterized
+/// with a family-specific equilibrium amino-acid distribution `pi` (for Felsenstein
+/// profile likelihoods preserving exact null calibration E[exp(S_Fels)] == 1).
+pub fn build_lg_ctmc_with_pi(pi: &[f64; NUM_AA]) -> ReversibleCtmc {
     let r = lg_exchangeability();
-    ReversibleCtmc::from_exchangeability(&r, &LG_PI, NUM_AA)
+    ReversibleCtmc::from_exchangeability(&r, pi, NUM_AA)
 }
 
 /// Returns a fast 22x22 amino-acid substitution matrix (in natural-log-odds scaled to half-bits

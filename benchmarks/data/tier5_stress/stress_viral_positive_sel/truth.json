@@ -1,0 +1,109 @@
+{
+  "family": "stress_viral_positive_sel",
+  "tier": 5,
+  "table": 1,
+  "mode": "genomic",
+  "description": "N=6 fast-evolving viral coding loci under positive selection (omega=1.5, kappa=5.0) with viral UTR flanks",
+  "n_seqs": 6,
+  "mean_seq_len": 2003.0,
+  "mean_exons": 1.0,
+  "mean_aa_len": 250.0,
+  "mean_aa_id": 0.3551,
+  "has_exact_msa_truth": true,
+  "has_truth_gff": true,
+  "total_frameshifts": 0,
+  "truth_genes": [
+    {
+      "seq_id": "viral_pos_t1",
+      "strand": "+",
+      "orig_len": 1970,
+      "exons_1based": [
+        [
+          488,
+          1240
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 250,
+      "has_stop": true
+    },
+    {
+      "seq_id": "viral_pos_t2",
+      "strand": "+",
+      "orig_len": 1965,
+      "exons_1based": [
+        [
+          740,
+          1492
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 250,
+      "has_stop": true
+    },
+    {
+      "seq_id": "viral_pos_t3",
+      "strand": "-",
+      "orig_len": 1946,
+      "exons_1based": [
+        [
+          719,
+          1471
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 250,
+      "has_stop": true
+    },
+    {
+      "seq_id": "viral_pos_t4",
+      "strand": "+",
+      "orig_len": 1969,
+      "exons_1based": [
+        [
+          648,
+          1400
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 250,
+      "has_stop": true
+    },
+    {
+      "seq_id": "viral_pos_t5",
+      "strand": "-",
+      "orig_len": 2189,
+      "exons_1based": [
+        [
+          695,
+          1447
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 250,
+      "has_stop": true
+    },
+    {
+      "seq_id": "viral_pos_t6",
+      "strand": "-",
+      "orig_len": 1979,
+      "exons_1based": [
+        [
+          478,
+          1230
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 250,
+      "has_stop": true
+    }
+  ],
+  "omega": 1.5,
+  "kappa": 5.0
+}

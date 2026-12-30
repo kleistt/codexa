@@ -1,0 +1,109 @@
+{
+  "family": "stress_mtdna_table2",
+  "tier": 5,
+  "table": 2,
+  "mode": "genomic",
+  "description": "N=6 NCBI Table 2 vertebrate mtDNA loci with kappa=15, TGA->W, ATA->M, AGA/AGG stops and non-coding flanks",
+  "n_seqs": 6,
+  "mean_seq_len": 2095.7,
+  "mean_exons": 1.0,
+  "mean_aa_len": 280.8,
+  "mean_aa_id": 0.6434,
+  "has_exact_msa_truth": true,
+  "has_truth_gff": true,
+  "total_frameshifts": 0,
+  "truth_genes": [
+    {
+      "seq_id": "mtdna_t1",
+      "strand": "+",
+      "orig_len": 2122,
+      "exons_1based": [
+        [
+          549,
+          1400
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 283,
+      "has_stop": true
+    },
+    {
+      "seq_id": "mtdna_t2",
+      "strand": "-",
+      "orig_len": 1983,
+      "exons_1based": [
+        [
+          651,
+          1502
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 283,
+      "has_stop": true
+    },
+    {
+      "seq_id": "mtdna_t3",
+      "strand": "+",
+      "orig_len": 2155,
+      "exons_1based": [
+        [
+          655,
+          1497
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 280,
+      "has_stop": true
+    },
+    {
+      "seq_id": "mtdna_t4",
+      "strand": "+",
+      "orig_len": 1897,
+      "exons_1based": [
+        [
+          508,
+          1353
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 281,
+      "has_stop": true
+    },
+    {
+      "seq_id": "mtdna_t5",
+      "strand": "-",
+      "orig_len": 2140,
+      "exons_1based": [
+        [
+          714,
+          1553
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 279,
+      "has_stop": true
+    },
+    {
+      "seq_id": "mtdna_t6",
+      "strand": "-",
+      "orig_len": 2277,
+      "exons_1based": [
+        [
+          736,
+          1575
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 279,
+      "has_stop": true
+    }
+  ],
+  "kappa": 15.0,
+  "omega": 0.08
+}

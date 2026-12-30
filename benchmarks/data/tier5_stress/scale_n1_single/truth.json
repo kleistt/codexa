@@ -1,0 +1,40 @@
+{
+  "family": "scale_n1_single",
+  "tier": 5,
+  "table": 1,
+  "mode": "genomic",
+  "description": "N=1 single eukaryotic 3-exon spliced locus testing single-sequence discovery & Stage-3 short-circuit",
+  "n_seqs": 1,
+  "mean_seq_len": 4599.0,
+  "mean_exons": 3.0,
+  "mean_aa_len": 240.0,
+  "mean_aa_id": 1.0,
+  "has_exact_msa_truth": true,
+  "has_truth_gff": true,
+  "total_frameshifts": 0,
+  "truth_genes": [
+    {
+      "seq_id": "single_euk_1",
+      "strand": "+",
+      "orig_len": 4599,
+      "exons_1based": [
+        [
+          707,
+          946
+        ],
+        [
+          2097,
+          2337
+        ],
+        [
+          3658,
+          3899
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 240,
+      "has_stop": true
+    }
+  ]
+}

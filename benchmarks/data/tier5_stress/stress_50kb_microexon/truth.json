@@ -1,0 +1,181 @@
+{
+  "family": "stress_50kb_microexon",
+  "tier": 5,
+  "table": 1,
+  "mode": "genomic",
+  "description": "N=6 ~50kb eukaryotic loci with 4 exons including planted 6-bp Phase-1 micro-exon and U2 GT-AG introns",
+  "n_seqs": 6,
+  "mean_seq_len": 50919.3,
+  "mean_exons": 4.0,
+  "mean_aa_len": 211.5,
+  "mean_aa_id": 0.5978,
+  "has_exact_msa_truth": true,
+  "has_truth_gff": true,
+  "total_frameshifts": 0,
+  "truth_genes": [
+    {
+      "seq_id": "micro50k_t1",
+      "strand": "+",
+      "orig_len": 50268,
+      "exons_1based": [
+        [
+          1426,
+          1597
+        ],
+        [
+          18187,
+          18192
+        ],
+        [
+          33715,
+          33947
+        ],
+        [
+          48596,
+          48811
+        ]
+      ],
+      "n_exons": 4,
+      "n_fs": 0,
+      "aa_len": 208,
+      "has_stop": true
+    },
+    {
+      "seq_id": "micro50k_t2",
+      "strand": "-",
+      "orig_len": 52654,
+      "exons_1based": [
+        [
+          50679,
+          50859
+        ],
+        [
+          34426,
+          34431
+        ],
+        [
+          17447,
+          17682
+        ],
+        [
+          1351,
+          1566
+        ]
+      ],
+      "n_exons": 4,
+      "n_fs": 0,
+      "aa_len": 212,
+      "has_stop": true
+    },
+    {
+      "seq_id": "micro50k_t3",
+      "strand": "+",
+      "orig_len": 51057,
+      "exons_1based": [
+        [
+          1359,
+          1539
+        ],
+        [
+          18025,
+          18030
+        ],
+        [
+          33799,
+          34034
+        ],
+        [
+          49361,
+          49576
+        ]
+      ],
+      "n_exons": 4,
+      "n_fs": 0,
+      "aa_len": 212,
+      "has_stop": true
+    },
+    {
+      "seq_id": "micro50k_t4",
+      "strand": "-",
+      "orig_len": 49902,
+      "exons_1based": [
+        [
+          48416,
+          48596
+        ],
+        [
+          33177,
+          33182
+        ],
+        [
+          16879,
+          17114
+        ],
+        [
+          1465,
+          1680
+        ]
+      ],
+      "n_exons": 4,
+      "n_fs": 0,
+      "aa_len": 212,
+      "has_stop": true
+    },
+    {
+      "seq_id": "micro50k_t5",
+      "strand": "+",
+      "orig_len": 50957,
+      "exons_1based": [
+        [
+          1500,
+          1689
+        ],
+        [
+          18245,
+          18250
+        ],
+        [
+          33541,
+          33773
+        ],
+        [
+          49274,
+          49489
+        ]
+      ],
+      "n_exons": 4,
+      "n_fs": 0,
+      "aa_len": 214,
+      "has_stop": true
+    },
+    {
+      "seq_id": "micro50k_t6",
+      "strand": "-",
+      "orig_len": 50678,
+      "exons_1based": [
+        [
+          48864,
+          49044
+        ],
+        [
+          32453,
+          32458
+        ],
+        [
+          16239,
+          16471
+        ],
+        [
+          1437,
+          1652
+        ]
+      ],
+      "n_exons": 4,
+      "n_fs": 0,
+      "aa_len": 211,
+      "has_stop": true
+    }
+  ],
+  "micro_exon_bp": 6,
+  "micro_exon_phase": 1
+}

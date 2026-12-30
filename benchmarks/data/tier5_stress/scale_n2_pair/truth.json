@@ -1,0 +1,63 @@
+{
+  "family": "scale_n2_pair",
+  "tier": 5,
+  "table": 1,
+  "mode": "genomic",
+  "description": "N=2 divergent eukaryotic 3-exon spliced pair on opposite strands testing N=2 discovery & alignment",
+  "n_seqs": 2,
+  "mean_seq_len": 4385.0,
+  "mean_exons": 3.0,
+  "mean_aa_len": 239.5,
+  "mean_aa_id": 0.4916,
+  "has_exact_msa_truth": true,
+  "has_truth_gff": true,
+  "total_frameshifts": 0,
+  "truth_genes": [
+    {
+      "seq_id": "pair_euk_t1",
+      "strand": "+",
+      "orig_len": 4212,
+      "exons_1based": [
+        [
+          616,
+          855
+        ],
+        [
+          1919,
+          2163
+        ],
+        [
+          3281,
+          3515
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 239,
+      "has_stop": true
+    },
+    {
+      "seq_id": "pair_euk_t2",
+      "strand": "-",
+      "orig_len": 4558,
+      "exons_1based": [
+        [
+          3610,
+          3849
+        ],
+        [
+          2020,
+          2261
+        ],
+        [
+          707,
+          947
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 240,
+      "has_stop": true
+    }
+  ]
+}

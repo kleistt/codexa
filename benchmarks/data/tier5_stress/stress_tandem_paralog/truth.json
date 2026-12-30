@@ -1,0 +1,156 @@
+{
+  "family": "stress_tandem_paralog",
+  "tier": 5,
+  "table": 1,
+  "mode": "genomic",
+  "description": "N=6 ~10kb eukaryotic genomic loci with a diverged 3-exon tandem paralog decoy upstream of the true ortholog",
+  "n_seqs": 6,
+  "mean_seq_len": 9241.8,
+  "mean_exons": 3.0,
+  "mean_aa_len": 210.0,
+  "mean_aa_id": 0.7241,
+  "has_exact_msa_truth": true,
+  "has_truth_gff": true,
+  "total_frameshifts": 0,
+  "truth_genes": [
+    {
+      "seq_id": "paralog_t1",
+      "strand": "+",
+      "orig_len": 9806,
+      "exons_1based": [
+        [
+          5542,
+          5751
+        ],
+        [
+          7034,
+          7244
+        ],
+        [
+          8639,
+          8850
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 210,
+      "has_stop": true
+    },
+    {
+      "seq_id": "paralog_t2",
+      "strand": "-",
+      "orig_len": 8780,
+      "exons_1based": [
+        [
+          3615,
+          3824
+        ],
+        [
+          2466,
+          2676
+        ],
+        [
+          884,
+          1095
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 210,
+      "has_stop": true
+    },
+    {
+      "seq_id": "paralog_t3",
+      "strand": "+",
+      "orig_len": 9734,
+      "exons_1based": [
+        [
+          5353,
+          5562
+        ],
+        [
+          6763,
+          6973
+        ],
+        [
+          8348,
+          8559
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 210,
+      "has_stop": true
+    },
+    {
+      "seq_id": "paralog_t4",
+      "strand": "-",
+      "orig_len": 9215,
+      "exons_1based": [
+        [
+          3613,
+          3822
+        ],
+        [
+          2347,
+          2557
+        ],
+        [
+          990,
+          1201
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 210,
+      "has_stop": true
+    },
+    {
+      "seq_id": "paralog_t5",
+      "strand": "+",
+      "orig_len": 8698,
+      "exons_1based": [
+        [
+          5192,
+          5401
+        ],
+        [
+          6420,
+          6630
+        ],
+        [
+          7672,
+          7883
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 210,
+      "has_stop": true
+    },
+    {
+      "seq_id": "paralog_t6",
+      "strand": "-",
+      "orig_len": 9218,
+      "exons_1based": [
+        [
+          3876,
+          4085
+        ],
+        [
+          2318,
+          2528
+        ],
+        [
+          1195,
+          1406
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 210,
+      "has_stop": true
+    }
+  ],
+  "has_tandem_paralog_decoy": true
+}

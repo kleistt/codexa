@@ -1,0 +1,25 @@
+##gff-version 3
+operon_t1	CODEXA_TRUTH	gene	1142	1744	.	+	.	ID=gene_1;Name=operon_t1;partial_5p=false;partial_3p=false
+operon_t1	CODEXA_TRUTH	mRNA	1142	1744	.	+	.	ID=mrna_1;Parent=gene_1;codons=200;exons=1;introns=0;frameshifts=0;stop_codon_included=true;alt_start=GTG
+operon_t1	CODEXA_TRUTH	exon	1142	1744	.	+	.	ID=mrna_1.exon1;Parent=mrna_1
+operon_t1	CODEXA_TRUTH	CDS	1142	1744	.	+	0	ID=mrna_1.cds1;Parent=mrna_1
+operon_t2	CODEXA_TRUTH	gene	789	1391	.	-	.	ID=gene_2;Name=operon_t2;partial_5p=false;partial_3p=false
+operon_t2	CODEXA_TRUTH	mRNA	789	1391	.	-	.	ID=mrna_2;Parent=gene_2;codons=200;exons=1;introns=0;frameshifts=0;stop_codon_included=true;alt_start=GTG
+operon_t2	CODEXA_TRUTH	exon	789	1391	.	-	.	ID=mrna_2.exon1;Parent=mrna_2
+operon_t2	CODEXA_TRUTH	CDS	789	1391	.	-	0	ID=mrna_2.cds1;Parent=mrna_2
+operon_t3	CODEXA_TRUTH	gene	1141	1749	.	+	.	ID=gene_3;Name=operon_t3;partial_5p=false;partial_3p=false
+operon_t3	CODEXA_TRUTH	mRNA	1141	1749	.	+	.	ID=mrna_3;Parent=gene_3;codons=202;exons=1;introns=0;frameshifts=0;stop_codon_included=true;alt_start=GTG
+operon_t3	CODEXA_TRUTH	exon	1141	1749	.	+	.	ID=mrna_3.exon1;Parent=mrna_3
+operon_t3	CODEXA_TRUTH	CDS	1141	1749	.	+	0	ID=mrna_3.cds1;Parent=mrna_3
+operon_t4	CODEXA_TRUTH	gene	817	1425	.	-	.	ID=gene_4;Name=operon_t4;partial_5p=false;partial_3p=false
+operon_t4	CODEXA_TRUTH	mRNA	817	1425	.	-	.	ID=mrna_4;Parent=gene_4;codons=202;exons=1;introns=0;frameshifts=0;stop_codon_included=true;alt_start=GTG
+operon_t4	CODEXA_TRUTH	exon	817	1425	.	-	.	ID=mrna_4.exon1;Parent=mrna_4
+operon_t4	CODEXA_TRUTH	CDS	817	1425	.	-	0	ID=mrna_4.cds1;Parent=mrna_4
+operon_t5	CODEXA_TRUTH	gene	1137	1739	.	+	.	ID=gene_5;Name=operon_t5;partial_5p=false;partial_3p=false
+operon_t5	CODEXA_TRUTH	mRNA	1137	1739	.	+	.	ID=mrna_5;Parent=gene_5;codons=200;exons=1;introns=0;frameshifts=0;stop_codon_included=true;alt_start=GTG
+operon_t5	CODEXA_TRUTH	exon	1137	1739	.	+	.	ID=mrna_5.exon1;Parent=mrna_5
+operon_t5	CODEXA_TRUTH	CDS	1137	1739	.	+	0	ID=mrna_5.cds1;Parent=mrna_5
+operon_t6	CODEXA_TRUTH	gene	741	1343	.	-	.	ID=gene_6;Name=operon_t6;partial_5p=false;partial_3p=false
+operon_t6	CODEXA_TRUTH	mRNA	741	1343	.	-	.	ID=mrna_6;Parent=gene_6;codons=200;exons=1;introns=0;frameshifts=0;stop_codon_included=true;alt_start=GTG
+operon_t6	CODEXA_TRUTH	exon	741	1343	.	-	.	ID=mrna_6.exon1;Parent=mrna_6
+operon_t6	CODEXA_TRUTH	CDS	741	1343	.	-	0	ID=mrna_6.cds1;Parent=mrna_6
