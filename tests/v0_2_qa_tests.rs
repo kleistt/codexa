@@ -1202,3 +1202,251 @@ fn test_v03_h5_multi_gene_consistent_primary_and_sibling_files() {
     }
 }
 
+#[test]
+fn test_v031_n1_unseen_viral_omega15_220cod_orientation_and_full_recovery() {
+    // Reproduces the exact unseen adversarial viral_len_220 (omega=1.5, random 180-bp flanks)
+    // cohort where v0.3.0 flipped 0/6 strands due to partial Pass-1 collapse (mean_cod_p = 160).
+    let gcode = GeneticCode::from_id(1).unwrap();
+    let mut st = 20261230u64;
+    fn next_f(st: &mut u64) -> f64 {
+        *st = st
+            .wrapping_mul(6364136223846793005)
+            .wrapping_add(1442695040888963407);
+        ((*st >> 11) as f64) / ((1u64 << 53) as f64)
+    }
+    fn rand_flank(st: &mut u64, len: usize) -> String {
+        let bases = [b'A', b'C', b'G', b'T'];
+        let mut s = String::with_capacity(len);
+        for _ in 0..len {
+            s.push(bases[(next_f(st) * 4.0) as usize % 4] as char);
+        }
+        s
+    }
+
+    let root = syn_seq(20261230, 220, 0.50, &gcode);
+    let mut recs: Vec<FastaRecord> = Vec::new();
+    let mut expected_strands: Vec<Strand> = Vec::new();
+    for i in 0..6 {
+        // Mutate under strong positive selection (high nonsynonymous rate, no internal stops)
+        let mut cds = String::with_capacity(root.len());
+        cds.push_str(&root[0..3]);
+        for c in 1..220 {
+            let orig = &root[c * 3..c * 3 + 3];
+            if next_f(&mut st) < 0.35 {
+                // Pick a different sense codon (favoring nonsynonymous changes like omega=1.5)
+                let idx = (next_f(&mut st) * gcode.n_sense as f64) as usize % gcode.n_sense;
+                let b = codexa::genetic_code::codon64_bases(gcode.sense_to_codon64[idx]);
+                cds.push(b[0] as char);
+                cds.push(b[1] as char);
+                cds.push(b[2] as char);
+            } else {
+                cds.push_str(orig);
+            }
+        }
+        let f5 = rand_flank(&mut st, 180);
+        let f3 = rand_flank(&mut st, 180);
+        let full = format!("{}{}TAA{}", f5, cds, f3);
+        let flip = i % 2 == 1;
+        let seq = if flip {
+            String::from_utf8(reverse_complement(full.as_bytes())).unwrap()
+        } else {
+            full
+        };
+        expected_strands.push(if flip { Strand::Minus } else { Strand::Plus });
+        recs.push(rec(&format!("v{}", i), &seq));
+    }
+
+    let d_cfg = DiscoveryConfigV2::default();
+    let disc = discover_genes_v2(&recs, &gcode, &d_cfg);
+    assert_eq!(disc.genes.len(), 6);
+    for (i, g) in disc.genes.iter().enumerate() {
+        assert_eq!(
+            g.strand, expected_strands[i],
+            "Viral omega>1 taxon v{} flipped to wrong strand!",
+            i
+        );
+        assert!(
+            g.codons.len() >= 190,
+            "Viral omega>1 taxon v{} collapsed to {} codons (expected ~220)",
+            i,
+            g.codons.len()
+        );
+        assert_eq!(g.introns.len(), 0, "Unexpected spurious intron on viral v{}", i);
+        assert_eq!(g.frameshifts.len(), 0, "Unexpected spurious FS on viral v{}", i);
+    }
+}
+
+#[test]
+fn test_v031_n2_m9_5050_mixed_strand_clean_cds_tables_1_6_11() {
+    // Verifies 50/50 mixed-strand clean CDS cohorts on Tables 1, 6, and 11 NEVER bypass
+    // synchronize_strands even when reverse-complemented sequences lack frame-0 internal stops.
+    for &(table_id, start_cod, stop_a, stop_b) in &[
+        (1u32, "ATG", "TAA", "TGA"),
+        (6u32, "ATG", "TGA", "TGA"),
+        (11u32, "GTG", "TGA", "TAG"),
+    ] {
+        let gcode = GeneticCode::from_id(table_id).unwrap();
+        // Construct a 60-codon ORF whose reverse complement also has zero internal frame-0 stops!
+        let safe_codons = ["GCT", "GCC", "GGT", "GGC", "CCG", "ACG", "GTG", "CTG", "AAG", "GAG"];
+        let mut body = String::from(start_cod);
+        for k in 0..59 {
+            body.push_str(safe_codons[k % safe_codons.len()]);
+        }
+        let s_fwd = format!("{}{}", body, stop_a);
+        let s_rev_orig = format!("{}{}", body, stop_b);
+        let s_rev = String::from_utf8(reverse_complement(s_rev_orig.as_bytes())).unwrap();
+
+        let recs = vec![
+            rec("fwd1", &s_fwd),
+            rec("fwd2", &s_fwd),
+            rec("rev1", &s_rev),
+            rec("rev2", &s_rev),
+        ];
+        let disc = discover_genes_v2(&recs, &gcode, &DiscoveryConfigV2::default());
+        assert_eq!(disc.genes[0].strand, Strand::Plus, "Table {} fwd1 wrong strand", table_id);
+        assert_eq!(disc.genes[1].strand, Strand::Plus, "Table {} fwd2 wrong strand", table_id);
+        assert_eq!(disc.genes[2].strand, Strand::Minus, "Table {} rev1 failed 50/50 strand sync!", table_id);
+        assert_eq!(disc.genes[3].strand, Strand::Minus, "Table {} rev2 failed 50/50 strand sync!", table_id);
+    }
+}
+
+#[test]
+fn test_v031_n3_dec_band_preserves_widened_lower_and_upper_bounds() {
+    // Reproduces Probe6 (lq=kc=1000): base_diag.lo[401]=241, widened CSR entry at row 400 col 100
+    // (c_lo = 93) MUST NOT be clipped back up to 240!
+    let lq = 1000usize;
+    let kc = 1000usize;
+    let mut rows: Vec<Vec<(u32, f64)>> = vec![Vec::new(); lq];
+    rows[400].push((100, 0.90)); // c_lo = (100+1)-8 = 93 < base_diag.lo[401] (= 241)
+    rows[200].push((850, 0.90)); // c_hi = (850+1)+8 = 859 > base_diag.hi[201] (= 361)
+    let unal = vec![0.10f64; lq];
+    let csr = SparsePostCsr::from_rows(lq, kc, &rows, &unal, 0.01, 16);
+    let band = codexa::align::felsenstein_profile::build_widened_dec_band(lq, kc, &csr);
+
+    assert!(!band.is_full);
+    assert!(
+        band.lo[401] <= 93,
+        "Widened lower bound clipped! Expected lo[401] <= 93, got {}",
+        band.lo[401]
+    );
+    assert!(
+        band.hi[201] >= 859,
+        "Widened upper bound clipped! Expected hi[201] >= 859, got {}",
+        band.hi[201]
+    );
+    assert_eq!(band.lo[0], 0);
+    assert_eq!(band.hi[lq], kc);
+    for i in 0..=lq {
+        assert!(band.lo[i] <= band.hi[i], "Invalid band interval at row {}", i);
+        if i > 0 {
+            assert!(band.lo[i] >= band.lo[i - 1], "Non-monotonic lo at row {}", i);
+            assert!(band.hi[i] >= band.hi[i - 1], "Non-monotonic hi at row {}", i);
+        }
+    }
+}
+
+#[test]
+fn test_v031_n4_discover_multi_gene_siblings_pass1_only_and_force_fs() {
+    let bin = env!("CARGO_BIN_EXE_codexa");
+    let gcode = GeneticCode::from_id(1).unwrap();
+    let g1_base = syn_seq(5101, 90, 0.5, &gcode);
+    let g2_base = syn_seq(5202, 85, 0.5, &gcode);
+    let spacer = "TAATAGTGATAATAGTGATAA".repeat(20);
+    let recs: Vec<(String, String)> = (0..4)
+        .map(|i| {
+            let a = mutate_cds(&g1_base, 10 + i as u64, 0.08, &gcode);
+            let b = mutate_cds(&g2_base, 20 + i as u64, 0.08, &gcode);
+            (format!("sp{}", i), format!("TTAGGC{}TAA{}{}TAAACC", a, spacer, b))
+        })
+        .collect();
+
+    let tmp = std::env::temp_dir().join("codexa_v031_n4_disc");
+    let _ = std::fs::remove_dir_all(&tmp);
+    std::fs::create_dir_all(&tmp).unwrap();
+    let in_fa = tmp.join("in.fa");
+    let out_gff = tmp.join("out.gff3");
+    let out_aa = tmp.join("out.aa.fa");
+    let out_cds = tmp.join("out.cds.fa");
+    write_fasta_strings(&in_fa, &recs, 80).unwrap();
+
+    // Test discover --multi-gene --discovery-pass1-only
+    let st = Command::new(bin)
+        .args([
+            "discover",
+            "-i", in_fa.to_str().unwrap(),
+            "--multi-gene",
+            "--no-splicing",
+            "--discovery-pass1-only",
+            "--out-gff", out_gff.to_str().unwrap(),
+            "--out-aa", out_aa.to_str().unwrap(),
+            "--out-cds", out_cds.to_str().unwrap(),
+            "--quiet",
+        ])
+        .status()
+        .unwrap();
+    assert!(st.success(), "codexa discover --multi-gene failed");
+
+    // Primary GFF3/AA/CDS must have clean plain headers (zero '|cluster_' pollution) and pass=1
+    let gff0 = std::fs::read_to_string(&out_gff).unwrap();
+    let aa0 = std::fs::read_to_string(&out_aa).unwrap();
+    assert!(!aa0.contains("|cluster_"), "Primary AA FASTA leaked |cluster_ header!");
+    assert!(!gff0.contains("pass=2"), "Primary GFF3 ran Pass-2 despite --discovery-pass1-only!");
+    assert_eq!(gff0.matches("\tgene\t").count(), 4, "Primary GFF3 must contain exactly 4 cluster-0 genes");
+
+    let c1_gff = tmp.join("out.cluster_1.gff3");
+    let c1_aa = tmp.join("out.aa.cluster_1.fa");
+    let c1_cds = tmp.join("out.cds.cluster_1.fa");
+    assert!(c1_gff.exists(), "discover --multi-gene failed to emit cluster_1 GFF3 sibling!");
+    assert!(c1_aa.exists(), "discover --multi-gene failed to emit cluster_1 AA sibling!");
+    assert!(c1_cds.exists(), "discover --multi-gene failed to emit cluster_1 CDS sibling!");
+    let gff1 = std::fs::read_to_string(&c1_gff).unwrap();
+    let aa1 = std::fs::read_to_string(&c1_aa).unwrap();
+    assert!(!aa1.contains("|cluster_"), "Sibling AA FASTA leaked |cluster_ header!");
+    assert!(
+        !gff1.contains("pass=2"),
+        "Secondary cluster ran Pass-2 despite --discovery-pass1-only!"
+    );
+
+    // Also verify `codexa discover --force-frameshifts` CLI flag works on N=1
+    let n1_fa = tmp.join("n1.fa");
+    let n1_gff = tmp.join("n1.gff3");
+    write_fasta_strings(&n1_fa, &[("only1".to_string(), format!("ATG{}TAA", &g1_base[3..]))], 80).unwrap();
+    let st_fs = Command::new(bin)
+        .args([
+            "discover",
+            "-i", n1_fa.to_str().unwrap(),
+            "--force-frameshifts",
+            "--out-gff", n1_gff.to_str().unwrap(),
+            "--quiet",
+        ])
+        .status()
+        .unwrap();
+    assert!(st_fs.success(), "codexa discover --force-frameshifts failed");
+}
+
+#[test]
+fn test_v031_m8_rejects_sequence_data_before_first_fasta_header() {
+    let bin = env!("CARGO_BIN_EXE_codexa");
+    let tmp = std::env::temp_dir().join("codexa_v031_m8_hdr");
+    let _ = std::fs::remove_dir_all(&tmp);
+    std::fs::create_dir_all(&tmp).unwrap();
+    let bad_fa = tmp.join("data_before_hdr.fa");
+    std::fs::write(&bad_fa, "ATGAAACCCGGGTTT\n>seq1\nATGAAACCCGGGTTTTAA\n").unwrap();
+
+    let out = Command::new(bin)
+        .args(["align", "-i", bad_fa.to_str().unwrap(), "--quiet"])
+        .output()
+        .unwrap();
+    assert!(
+        !out.status.success(),
+        "Expected non-zero exit on sequence data before first '>' header"
+    );
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert!(
+        stderr.contains("before first '>'"),
+        "Unexpected error message: {}",
+        stderr
+    );
+}
+
+

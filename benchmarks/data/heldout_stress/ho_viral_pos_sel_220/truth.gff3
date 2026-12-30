@@ -1,0 +1,25 @@
+##gff-version 3
+hovir_t1	CODEXA_TRUTH	gene	334	996	.	+	.	ID=gene_1;Name=hovir_t1;partial_5p=false;partial_3p=false
+hovir_t1	CODEXA_TRUTH	mRNA	334	996	.	+	.	ID=mrna_1;Parent=gene_1;codons=220;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+hovir_t1	CODEXA_TRUTH	exon	334	996	.	+	.	ID=mrna_1.exon1;Parent=mrna_1
+hovir_t1	CODEXA_TRUTH	CDS	334	996	.	+	0	ID=mrna_1.cds1;Parent=mrna_1
+hovir_t2	CODEXA_TRUTH	gene	239	901	.	-	.	ID=gene_2;Name=hovir_t2;partial_5p=false;partial_3p=false
+hovir_t2	CODEXA_TRUTH	mRNA	239	901	.	-	.	ID=mrna_2;Parent=gene_2;codons=220;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+hovir_t2	CODEXA_TRUTH	exon	239	901	.	-	.	ID=mrna_2.exon1;Parent=mrna_2
+hovir_t2	CODEXA_TRUTH	CDS	239	901	.	-	0	ID=mrna_2.cds1;Parent=mrna_2
+hovir_t3	CODEXA_TRUTH	gene	212	874	.	+	.	ID=gene_3;Name=hovir_t3;partial_5p=false;partial_3p=false
+hovir_t3	CODEXA_TRUTH	mRNA	212	874	.	+	.	ID=mrna_3;Parent=gene_3;codons=220;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+hovir_t3	CODEXA_TRUTH	exon	212	874	.	+	.	ID=mrna_3.exon1;Parent=mrna_3
+hovir_t3	CODEXA_TRUTH	CDS	212	874	.	+	0	ID=mrna_3.cds1;Parent=mrna_3
+hovir_t4	CODEXA_TRUTH	gene	348	1010	.	-	.	ID=gene_4;Name=hovir_t4;partial_5p=false;partial_3p=false
+hovir_t4	CODEXA_TRUTH	mRNA	348	1010	.	-	.	ID=mrna_4;Parent=gene_4;codons=220;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+hovir_t4	CODEXA_TRUTH	exon	348	1010	.	-	.	ID=mrna_4.exon1;Parent=mrna_4
+hovir_t4	CODEXA_TRUTH	CDS	348	1010	.	-	0	ID=mrna_4.cds1;Parent=mrna_4
+hovir_t5	CODEXA_TRUTH	gene	351	1013	.	+	.	ID=gene_5;Name=hovir_t5;partial_5p=false;partial_3p=false
+hovir_t5	CODEXA_TRUTH	mRNA	351	1013	.	+	.	ID=mrna_5;Parent=gene_5;codons=220;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+hovir_t5	CODEXA_TRUTH	exon	351	1013	.	+	.	ID=mrna_5.exon1;Parent=mrna_5
+hovir_t5	CODEXA_TRUTH	CDS	351	1013	.	+	0	ID=mrna_5.cds1;Parent=mrna_5
+hovir_t6	CODEXA_TRUTH	gene	282	944	.	-	.	ID=gene_6;Name=hovir_t6;partial_5p=false;partial_3p=false
+hovir_t6	CODEXA_TRUTH	mRNA	282	944	.	-	.	ID=mrna_6;Parent=gene_6;codons=220;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+hovir_t6	CODEXA_TRUTH	exon	282	944	.	-	.	ID=mrna_6.exon1;Parent=mrna_6
+hovir_t6	CODEXA_TRUTH	CDS	282	944	.	-	0	ID=mrna_6.cds1;Parent=mrna_6

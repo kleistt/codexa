@@ -1,0 +1,179 @@
+{
+  "family": "ho_ciliate_degenerate_t6",
+  "tier": 5,
+  "table": 6,
+  "mode": "genomic",
+  "description": "Held-out N=6 Table-6 ciliate 4-exon locus with degenerate 19-29 bp AT-rich introns (TAA/TAG=Q)",
+  "n_seqs": 6,
+  "mean_seq_len": 1619.2,
+  "mean_exons": 4.0,
+  "mean_aa_len": 230.2,
+  "mean_aa_id": 0.6548,
+  "has_exact_msa_truth": true,
+  "has_truth_gff": true,
+  "total_frameshifts": 0,
+  "truth_genes": [
+    {
+      "seq_id": "hocil_t1",
+      "strand": "+",
+      "orig_len": 1708,
+      "exons_1based": [
+        [
+          429,
+          593
+        ],
+        [
+          614,
+          794
+        ],
+        [
+          815,
+          995
+        ],
+        [
+          1023,
+          1188
+        ]
+      ],
+      "n_exons": 4,
+      "n_fs": 0,
+      "aa_len": 230,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hocil_t2",
+      "strand": "-",
+      "orig_len": 1601,
+      "exons_1based": [
+        [
+          1071,
+          1235
+        ],
+        [
+          863,
+          1043
+        ],
+        [
+          659,
+          839
+        ],
+        [
+          467,
+          632
+        ]
+      ],
+      "n_exons": 4,
+      "n_fs": 0,
+      "aa_len": 230,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hocil_t3",
+      "strand": "+",
+      "orig_len": 1565,
+      "exons_1based": [
+        [
+          410,
+          577
+        ],
+        [
+          604,
+          784
+        ],
+        [
+          805,
+          985
+        ],
+        [
+          1007,
+          1172
+        ]
+      ],
+      "n_exons": 4,
+      "n_fs": 0,
+      "aa_len": 231,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hocil_t4",
+      "strand": "-",
+      "orig_len": 1688,
+      "exons_1based": [
+        [
+          1099,
+          1263
+        ],
+        [
+          898,
+          1078
+        ],
+        [
+          690,
+          870
+        ],
+        [
+          500,
+          665
+        ]
+      ],
+      "n_exons": 4,
+      "n_fs": 0,
+      "aa_len": 230,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hocil_t5",
+      "strand": "+",
+      "orig_len": 1619,
+      "exons_1based": [
+        [
+          357,
+          521
+        ],
+        [
+          542,
+          722
+        ],
+        [
+          745,
+          925
+        ],
+        [
+          945,
+          1110
+        ]
+      ],
+      "n_exons": 4,
+      "n_fs": 0,
+      "aa_len": 230,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hocil_t6",
+      "strand": "-",
+      "orig_len": 1534,
+      "exons_1based": [
+        [
+          986,
+          1150
+        ],
+        [
+          781,
+          961
+        ],
+        [
+          577,
+          757
+        ],
+        [
+          390,
+          555
+        ]
+      ],
+      "n_exons": 4,
+      "n_fs": 0,
+      "aa_len": 230,
+      "has_stop": true
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "family": "ho_mixed_strand_5050_t11",
+  "tier": 5,
+  "table": 11,
+  "mode": "genomic",
+  "description": "Held-out N=6 50/50 mixed-strand Table-11 clean CDS cohort (ATG/GTG starts, TGA/TAG stops)",
+  "n_seqs": 6,
+  "mean_seq_len": 481.5,
+  "mean_exons": 1.0,
+  "mean_aa_len": 159.5,
+  "mean_aa_id": 0.6776,
+  "has_exact_msa_truth": true,
+  "has_truth_gff": true,
+  "total_frameshifts": 0,
+  "truth_genes": [
+    {
+      "seq_id": "homix11_t1",
+      "strand": "+",
+      "orig_len": 480,
+      "exons_1based": [
+        [
+          1,
+          480
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 159,
+      "has_stop": true
+    },
+    {
+      "seq_id": "homix11_t2",
+      "strand": "+",
+      "orig_len": 480,
+      "exons_1based": [
+        [
+          1,
+          480
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 159,
+      "has_stop": true
+    },
+    {
+      "seq_id": "homix11_t3",
+      "strand": "+",
+      "orig_len": 483,
+      "exons_1based": [
+        [
+          1,
+          483
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 160,
+      "has_stop": true
+    },
+    {
+      "seq_id": "homix11_t4",
+      "strand": "-",
+      "orig_len": 483,
+      "exons_1based": [
+        [
+          1,
+          483
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 160,
+      "has_stop": true
+    },
+    {
+      "seq_id": "homix11_t5",
+      "strand": "-",
+      "orig_len": 483,
+      "exons_1based": [
+        [
+          1,
+          483
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 160,
+      "has_stop": true
+    },
+    {
+      "seq_id": "homix11_t6",
+      "strand": "-",
+      "orig_len": 480,
+      "exons_1based": [
+        [
+          1,
+          480
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 159,
+      "has_stop": true
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "family": "ho_gc3_high_spliced",
+  "tier": 5,
+  "table": 1,
+  "mode": "genomic",
+  "description": "Held-out N=6 high-GC3 (0.85) 3-exon spliced locus on mixed strands with degenerate U2 introns",
+  "n_seqs": 6,
+  "mean_seq_len": 3496.8,
+  "mean_exons": 3.0,
+  "mean_aa_len": 221.3,
+  "mean_aa_id": 0.5451,
+  "has_exact_msa_truth": true,
+  "has_truth_gff": true,
+  "total_frameshifts": 0,
+  "truth_genes": [
+    {
+      "seq_id": "hogc3_t1",
+      "strand": "-",
+      "orig_len": 3705,
+      "exons_1based": [
+        [
+          2843,
+          3067
+        ],
+        [
+          1712,
+          1931
+        ],
+        [
+          654,
+          865
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 218,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hogc3_t2",
+      "strand": "+",
+      "orig_len": 3880,
+      "exons_1based": [
+        [
+          642,
+          866
+        ],
+        [
+          1781,
+          2000
+        ],
+        [
+          2994,
+          3205
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 218,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hogc3_t3",
+      "strand": "-",
+      "orig_len": 3217,
+      "exons_1based": [
+        [
+          2458,
+          2682
+        ],
+        [
+          1376,
+          1604
+        ],
+        [
+          542,
+          759
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 223,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hogc3_t4",
+      "strand": "+",
+      "orig_len": 3401,
+      "exons_1based": [
+        [
+          683,
+          907
+        ],
+        [
+          1651,
+          1879
+        ],
+        [
+          2723,
+          2940
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 223,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hogc3_t5",
+      "strand": "+",
+      "orig_len": 3579,
+      "exons_1based": [
+        [
+          488,
+          712
+        ],
+        [
+          1670,
+          1895
+        ],
+        [
+          2761,
+          2981
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 223,
+      "has_stop": true
+    },
+    {
+      "seq_id": "hogc3_t6",
+      "strand": "-",
+      "orig_len": 3199,
+      "exons_1based": [
+        [
+          2477,
+          2701
+        ],
+        [
+          1499,
+          1724
+        ],
+        [
+          464,
+          684
+        ]
+      ],
+      "n_exons": 3,
+      "n_fs": 0,
+      "aa_len": 223,
+      "has_stop": true
+    }
+  ]
+}

@@ -119,14 +119,14 @@ fn read_fasta_internal(path: &Path, allow_aligned_chars: bool) -> Result<Vec<Fas
                         line_no + 1
                     ));
                 }
-                cur_seq.push(if u == b'U' && !allow_aligned_chars {
-                    b'T'
-                } else if u == b'U' {
-                    b'T'
-                } else {
-                    u
-                });
+                cur_seq.push(if u == b'U' { b'T' } else { u });
             }
+        } else {
+            return Err(format!(
+                "Unexpected sequence data before first '>' FASTA header at {}:{}",
+                path.display(),
+                line_no + 1
+            ));
         }
     }
     if let Some(id) = cur_id.take() {

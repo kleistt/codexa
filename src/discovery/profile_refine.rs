@@ -84,11 +84,11 @@ fn consistent_seed_quality(
     hom: &HomologyField,
     coding_pot: &CodingPotential,
     gcode: &GeneticCode,
+    cohort_has_hom: bool,
 ) -> f32 {
     let seq = &os.seq;
     let l = seq.len();
-    let has_hom = (0..3).any(|r| hom.score[r].iter().any(|&v| v > 0.5));
-    let base_c = if has_hom { -1.20f32 } else { 0.35f32 };
+    let base_c = if cohort_has_hom { -1.20f32 } else { 0.35f32 };
     let mut sum = 0.0f32;
     for tok in &gene.codons {
         if tok.real_mask == 0b111 {
@@ -99,12 +99,12 @@ fn consistent_seed_quality(
             {
                 let r = p0 % 3;
                 let c = p0 / 3;
-                let h = if has_hom && c < hom.score[r].len() {
+                let h = if cohort_has_hom && c < hom.score[r].len() {
                     1.05 * hom.score[r][c] + 1.15 * hom.wobble[r][c]
                 } else {
                     0.0
                 };
-                let dc = if has_hom { 0.48 } else { 1.20 } * coding_pot.score_codon(seq, p0);
+                let dc = if cohort_has_hom { 0.48 } else { 1.20 } * coding_pot.score_codon(seq, p0);
                 sum += h + dc + base_c;
             }
         }
@@ -3557,11 +3557,22 @@ pub fn refine_genes_pass2_v2(
     let mut cur_genes = genes_p1.to_vec();
     let max_iters = cfg.max_iters.clamp(1, 2);
 
+    let cohort_has_hom = hom_fields
+        .iter()
+        .any(|h| (0..3).any(|r| h.score[r].iter().any(|&v| v > 0.5)));
+
     for _iter in 0..max_iters {
         let prev_snapshot = cur_genes.clone();
         let seed_quality: Vec<f32> = (0..n)
             .map(|i| {
-                consistent_seed_quality(&prev_snapshot[i], &seqs[i], &hom_fields[i], coding_pot, gcode)
+                consistent_seed_quality(
+                    &prev_snapshot[i],
+                    &seqs[i],
+                    &hom_fields[i],
+                    coding_pot,
+                    gcode,
+                    cohort_has_hom,
+                )
             })
             .collect();
 

@@ -1018,50 +1018,7 @@ pub fn place_query_on_clade_profile(
     // Banded MEA decoding mapping each query codon i -> Option<backbone_col>.
     // Derive dec_band directly from the autowidened forward-backward posterior support so
     // widened corridors are never clipped during traceback.
-    let dec_band = if lq.saturating_mul(kc) <= 360_000 {
-        BandCorridor::full(lq, kc)
-    } else {
-        let mut lo = vec![kc; lq + 1];
-        let mut hi = vec![0usize; lq + 1];
-        let base_diag = BandCorridor::diagonal(lq, kc, lq.abs_diff(kc) + 160);
-        for i in 0..=lq {
-            lo[i] = base_diag.lo[i];
-            hi[i] = base_diag.hi[i];
-        }
-        for i in 0..lq {
-            let (cols, _probs) = res.csr_xy.row_entries(i);
-            if let (Some(&c_min), Some(&c_max)) = (cols.first(), cols.last()) {
-                let c_lo = (c_min as usize + 1).saturating_sub(8);
-                let c_hi = ((c_max as usize + 1) + 8).min(kc);
-                lo[i + 1] = lo[i + 1].min(c_lo);
-                hi[i + 1] = hi[i + 1].max(c_hi);
-            }
-        }
-        lo[0] = 0;
-        hi[lq] = kc;
-        // Enforce monotonic non-decreasing lo/hi bounds and valid [lo[i], hi[i]] intervals.
-        for i in 1..=lq {
-            if lo[i] < lo[i - 1] {
-                lo[i] = lo[i - 1];
-            }
-            if hi[i] < hi[i - 1] {
-                hi[i] = hi[i - 1];
-            }
-        }
-        for i in (0..lq).rev() {
-            if lo[i] > lo[i + 1] {
-                lo[i] = lo[i + 1];
-            }
-            if hi[i] < lo[i] {
-                hi[i] = lo[i];
-            }
-        }
-        BandCorridor {
-            lo,
-            hi,
-            is_full: false,
-        }
-    };
+    let dec_band = build_widened_dec_band(lq, kc, &res.csr_xy);
 
     let mut row_off = vec![0usize; lq + 2];
     for i in 0..=lq {
@@ -1218,3 +1175,46 @@ pub fn place_query_on_clade_profile(
         pos_conf,
     }
 }
+
+/// Constructs a monotonic non-decreasing decode corridor `[lo[i], hi[i]]` enclosing both
+/// the diagonal baseline and every autowidened forward-backward CSR entry without clipping.
+///
+/// Sweep invariant:
+/// - `lo` is propagated with a **backward minimum** sweep (`lo[i] <= lo[i+1]` and `lo_new[i] <= lo_orig[i]`),
+/// - `hi` is propagated with a **forward maximum** sweep (`hi[i] >= hi[i-1]` and `hi_new[i] >= hi_orig[i]`),
+/// preserving every widened lower and upper bound verbatim while guaranteeing `lo[i] <= hi[i]`.
+pub fn build_widened_dec_band(lq: usize, kc: usize, csr: &SparsePostCsr) -> BandCorridor {
+    if lq.saturating_mul(kc) <= 360_000 {
+        return BandCorridor::full(lq, kc);
+    }
+    let base_diag = BandCorridor::diagonal(lq, kc, lq.abs_diff(kc) + 160);
+    let mut lo = base_diag.lo;
+    let mut hi = base_diag.hi;
+    for i in 0..lq {
+        let (cols, _probs) = csr.row_entries(i);
+        if let (Some(&c_min), Some(&c_max)) = (cols.first(), cols.last()) {
+            let c_lo = (c_min as usize + 1).saturating_sub(8);
+            let c_hi = ((c_max as usize + 1) + 8).min(kc);
+            lo[i + 1] = lo[i + 1].min(c_lo);
+            hi[i + 1] = hi[i + 1].max(c_hi);
+        }
+    }
+    lo[0] = 0;
+    hi[lq] = kc;
+    for i in (0..lq).rev() {
+        if lo[i] > lo[i + 1] {
+            lo[i] = lo[i + 1];
+        }
+    }
+    for i in 1..=lq {
+        if hi[i] < hi[i - 1] {
+            hi[i] = hi[i - 1];
+        }
+    }
+    BandCorridor {
+        lo,
+        hi,
+        is_full: false,
+    }
+}
+

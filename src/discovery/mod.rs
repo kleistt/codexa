@@ -412,13 +412,13 @@ pub fn discover_genes_v2(
         let mut genes_p = decode_orientation(&oriented_init, &fields_p, &cpot_p, shared_hom, None);
         let mut genes_m = decode_orientation(&flipped_seqs, &fields_m, &cpot_m, shared_hom, None);
 
-        // Symmetric stop-avoidance guard for positively-selected (omega > 1) single-exon genes:
-        // under omega > 1, reverse-complement swaps pos1<->pos3 so the antisense strand artificially
-        // mimics purifying wobble while being riddled with internal stop codons, whereas the true
-        // sense strand preserves a long stop-free ORF across the cohort (`H1`).
-        let median_longest_orf = |seqs: &[OrientedSeq]| -> usize {
-            let mut lens: Vec<usize> = seqs
-                .iter()
+        // Symmetric stop-avoidance orientation & collapse guard for positively-selected (omega > 1)
+        // single-exon genes: under omega > 1, reverse-complement swaps pos1<->pos3 so the antisense
+        // strand can artificially mimic purifying wobble with short spliced/frameshifted hits while
+        // being riddled with internal stops, whereas the true sense strand preserves a long stop-free
+        // ORF across the cohort (`H1` / `N1`).
+        let longest_orfs = |seqs: &[OrientedSeq]| -> Vec<usize> {
+            seqs.iter()
                 .map(|os| {
                     let s = &os.seq;
                     let mut best = 0usize;
@@ -438,41 +438,83 @@ pub fn discover_genes_v2(
                     }
                     best
                 })
-                .collect();
-            lens.sort_unstable();
-            lens[lens.len() / 2]
+                .collect()
+        };
+        let median_of = |vals: &[usize]| -> usize {
+            let mut s = vals.to_vec();
+            s.sort_unstable();
+            s[s.len() / 2]
         };
 
+        let sum_plus_raw: f64 = genes_p.iter().map(|g| g.total_score as f64).sum();
+        let sum_minus_raw: f64 = genes_m.iter().map(|g| g.total_score as f64).sum();
+
         let mut force_orient: Option<bool> = None; // Some(false)=plus, Some(true)=minus
+        let mut orf_rescued = false;
         if n >= 2 {
-            let med_orf_p = median_longest_orf(&oriented_init);
-            let med_orf_m = median_longest_orf(&flipped_seqs);
+            let orfs_p = longest_orfs(&oriented_init);
+            let orfs_m = longest_orfs(&flipped_seqs);
+            let med_orf_p = median_of(&orfs_p);
+            let med_orf_m = median_of(&orfs_m);
             let mean_cod_p = genes_p.iter().map(|g| g.codons.len()).sum::<usize>() / n;
             let mean_cod_m = genes_m.iter().map(|g| g.codons.len()).sum::<usize>() / n;
-            if med_orf_p >= 140
-                && med_orf_p * 10 >= med_orf_m * 16
-                && mean_cod_p * 2 < med_orf_p
-            {
-                genes_p = decode_orientation(
-                    &oriented_init,
-                    &fields_p,
-                    &cpot_p,
-                    Some(false),
-                    Some(false),
-                );
-                force_orient = Some(false);
-            } else if med_orf_m >= 140
-                && med_orf_m * 10 >= med_orf_p * 16
-                && mean_cod_m * 2 < med_orf_m
-            {
-                genes_m = decode_orientation(
-                    &flipped_seqs,
-                    &fields_m,
-                    &cpot_m,
-                    Some(false),
-                    Some(false),
-                );
-                force_orient = Some(true);
+            let collapsed_p = (0..n)
+                .filter(|&i| {
+                    orfs_p[i] >= 100
+                        && genes_p[i].codons.len() * 2 < orfs_p[i]
+                        && genes_p[i].frameshifts.is_empty()
+                })
+                .count();
+            let collapsed_m = (0..n)
+                .filter(|&i| {
+                    orfs_m[i] >= 100
+                        && genes_m[i].codons.len() * 2 < orfs_m[i]
+                        && genes_m[i].frameshifts.is_empty()
+                })
+                .count();
+            let n_spliced_p = genes_p.iter().filter(|g| !g.introns.is_empty()).count();
+            let n_spliced_m = genes_m.iter().filter(|g| !g.introns.is_empty()).count();
+            let no_fs_p = genes_p.iter().all(|g| g.frameshifts.is_empty());
+            let no_fs_m = genes_m.iter().all(|g| g.frameshifts.is_empty());
+
+            if med_orf_p >= 120 && med_orf_p * 10 >= med_orf_m * 16 {
+                let opp_fragmented = mean_cod_m * 10 < med_orf_p * 7;
+                let partial_collapse = collapsed_p * 4 >= n
+                    && no_fs_p
+                    && n_spliced_p * 2 <= n
+                    && (sum_minus_raw > sum_plus_raw || collapsed_p * 3 >= n);
+                if mean_cod_p * 2 < med_orf_p || partial_collapse {
+                    genes_p = decode_orientation(
+                        &oriented_init,
+                        &fields_p,
+                        &cpot_p,
+                        Some(false),
+                        Some(false),
+                    );
+                    force_orient = Some(false);
+                    orf_rescued = true;
+                } else if sum_minus_raw > sum_plus_raw && opp_fragmented {
+                    force_orient = Some(false);
+                }
+            } else if med_orf_m >= 120 && med_orf_m * 10 >= med_orf_p * 16 {
+                let opp_fragmented = mean_cod_p * 10 < med_orf_m * 7;
+                let partial_collapse = collapsed_m * 4 >= n
+                    && no_fs_m
+                    && n_spliced_m * 2 <= n
+                    && (sum_plus_raw > sum_minus_raw || collapsed_m * 3 >= n);
+                if mean_cod_m * 2 < med_orf_m || partial_collapse {
+                    genes_m = decode_orientation(
+                        &flipped_seqs,
+                        &fields_m,
+                        &cpot_m,
+                        Some(false),
+                        Some(false),
+                    );
+                    force_orient = Some(true);
+                    orf_rescued = true;
+                } else if sum_plus_raw > sum_minus_raw && opp_fragmented {
+                    force_orient = Some(true);
+                }
             }
         }
 
@@ -497,7 +539,7 @@ pub fn discover_genes_v2(
                 cpot_m,
                 genes_m,
                 flipped_seqs,
-                force_orient.is_some(),
+                orf_rescued,
             )
         } else {
             (
@@ -507,7 +549,7 @@ pub fn discover_genes_v2(
                 cpot_p,
                 genes_p,
                 oriented_init,
-                force_orient.is_some(),
+                orf_rescued,
             )
         }
     } else {
@@ -560,6 +602,15 @@ pub fn discover_genes_v2(
     // Optional multi-gene extraction for secondary orthologous clusters (`--multi-gene`).
     let mut extra_gene_clusters: Vec<Vec<DiscoveredGene>> = Vec::new();
     if cfg.multi_gene && clusters.len() > 1 && n >= 2 {
+        let sub_p2_cfg = Pass2Config {
+            allow_splicing: effective_splicing,
+            allow_u12: effective_u12,
+            allow_frameshifts: cfg.allow_frameshifts,
+            min_intron_override: cfg.min_intron_len,
+            corridor_half_width: cfg.corridor_width.max(12),
+            exon_pad_bp: 300,
+            max_iters: 2,
+        };
         for cl in clusters.iter().skip(1).take(cfg.max_genes_per_seq.saturating_sub(1)) {
             let mut sub_indices: Vec<usize> = Vec::new();
             let mut sub_seqs: Vec<OrientedSeq> = Vec::new();
@@ -597,17 +648,21 @@ pub fn discover_genes_v2(
                         )
                     })
                     .collect();
-                let sub_p2 = refine_genes_pass2_v2(
-                    &sub_seqs,
-                    &sub_p1,
-                    &sub_fields,
-                    gcode,
-                    &contrast.prior_model,
-                    &contrast.seed_matrix,
-                    &coding_pot,
-                    &signals,
-                    &p2_cfg,
-                );
+                let sub_p2 = if !cfg.pass1_only {
+                    refine_genes_pass2_v2(
+                        &sub_seqs,
+                        &sub_p1,
+                        &sub_fields,
+                        gcode,
+                        &contrast.prior_model,
+                        &contrast.seed_matrix,
+                        &coding_pot,
+                        &signals,
+                        &sub_p2_cfg,
+                    )
+                } else {
+                    sub_p1
+                };
                 // Reorder cluster members back into original FASTA order.
                 let mut paired: Vec<(usize, DiscoveredGene)> = sub_indices
                     .into_iter()

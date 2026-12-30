@@ -2405,8 +2405,30 @@ def build_deduplicated_rows(rows: List[dict]) -> List[dict]:
 # 8. Family Discovery & Manifest Loading
 # =============================================================================
 
-def load_families(tiers: Sequence[int], dev_cal: bool, family_filter: Optional[Set[str]]) -> List[dict]:
+def load_families(
+    tiers: Sequence[int],
+    dev_cal: bool,
+    family_filter: Optional[Set[str]],
+    heldout: bool = False,
+) -> List[dict]:
     fams: List[dict] = []
+    if heldout:
+        ho_dir = DATA_DIR / "heldout_stress"
+        ho_manifest = ho_dir / "manifest_heldout.json"
+        if not ho_manifest.exists():
+            print(
+                f"[warn] Held-out manifest not found at {ho_manifest}; run benchmarks/build_heldout_stress.py first.",
+                file=sys.stderr,
+            )
+            return fams
+        mh = json.loads(ho_manifest.read_text())
+        for entry in mh.get("heldout", []):
+            if family_filter and entry["family"] not in family_filter:
+                continue
+            e = dict(entry)
+            e["fam_dir"] = str(ho_dir / entry["family"])
+            fams.append(e)
+        return fams
     if dev_cal:
         for sub in sorted(DEV_CAL_DIR.iterdir()):
             if sub.is_dir() and (sub / "input.fasta").exists() and (sub / "truth_codon_msa.fasta").exists():
@@ -2559,6 +2581,7 @@ def main() -> None:
     )
     parser.add_argument("--tiers", nargs="+", type=int, default=[1, 2, 3, 4, 5], help="Tiers to run (1-5)")
     parser.add_argument("--dev-cal", action="store_true", help="Run on benchmarks/dev_cal/ instead of test tiers")
+    parser.add_argument("--heldout", action="store_true", help="Run on fresh held-out adversarial genomic benchmark (n=8)")
     parser.add_argument("--cal-struct-gamma", action="store_true", help="Calibrate --struct-gamma (0.0 vs 0.45) and presets on dev_cal")
     parser.add_argument("--ablations", action="store_true", help="Run CODEXA v0.3 component ablation matrix")
     parser.add_argument("--tau-sweep", action="store_true", help="Run --mea-tau Pareto Precision-Recall frontier sweep")
@@ -2595,7 +2618,7 @@ def main() -> None:
 
     cpu_parity_1t = args.timeout if args.strict_wall_timeout else min(args.timeout * 4.0, 720.0)
     fam_filter = set(args.families) if args.families else None
-    families = load_families(args.tiers, args.dev_cal or args.cal_struct_gamma, fam_filter)
+    families = load_families(args.tiers, args.dev_cal or args.cal_struct_gamma, fam_filter, heldout=args.heldout)
     if not families:
         print("No matching families found.", file=sys.stderr)
         sys.exit(1)

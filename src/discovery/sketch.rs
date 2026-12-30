@@ -1049,13 +1049,29 @@ fn orf_integrity_score(frames: &[Vec<u8>; 3], seq: &[u8], gcode: &GeneticCode) -
     best_run as f64 + full_orf_bonus + best_bonus.min(10.0)
 }
 
-/// Checks if all sequences are clean full-span frame-0 ORFs (zero internal stops,
-/// optional trailing terminal stop codon, length multiple of 3, >= 75% unambiguous ACGT,
-/// and >= 50% starting with a canonical start codon so ATG-less RC fragments still run strand sync).
+/// Checks if all sequences are unambiguous clean full-span frame-0 forward ORFs:
+/// zero internal stops (optional trailing stop), length multiple of 3 (>= 30 bp), >= 75% ACGT,
+/// >= 50% starting with a canonical start codon, AND no sequence has a stop-free frame-0
+/// reverse complement that is plausible as a reverse-oriented coding ORF (preventing 50/50
+/// mixed-strand cohorts on any genetic code from bypassing `synchronize_strands`).
 fn all_clean_forward_orfs(records: &[FastaRecord], gcode: &GeneticCode) -> bool {
     if records.is_empty() {
         return false;
     }
+    let is_clean_frame0 = |seq: &[u8]| -> (bool, bool, bool) {
+        let len = seq.len();
+        let n_cod = len / 3;
+        let has_start = gcode.is_start_bases(seq[0], seq[1], seq[2]);
+        let has_stop = gcode.is_stop_bases(seq[len - 3], seq[len - 2], seq[len - 1]);
+        let check = if has_stop { n_cod - 1 } else { n_cod };
+        for c in 0..check {
+            let p = c * 3;
+            if gcode.is_stop_bases(seq[p], seq[p + 1], seq[p + 2]) {
+                return (false, has_start, has_stop);
+            }
+        }
+        (true, has_start, has_stop)
+    };
     let mut start_ok = 0usize;
     for r in records {
         let len = r.seq.len();
@@ -1070,17 +1086,17 @@ fn all_clean_forward_orfs(records: &[FastaRecord], gcode: &GeneticCode) -> bool 
         if acgt * 4 < len * 3 {
             return false;
         }
-        if gcode.is_start_bases(r.seq[0], r.seq[1], r.seq[2]) {
+        let (fwd_clean, fwd_start, fwd_stop) = is_clean_frame0(&r.seq);
+        if !fwd_clean {
+            return false;
+        }
+        if fwd_start {
             start_ok += 1;
         }
-        let n_cod = len / 3;
-        let last_stop = gcode.is_stop_bases(r.seq[len - 3], r.seq[len - 2], r.seq[len - 1]);
-        let check = if last_stop { n_cod - 1 } else { n_cod };
-        for c in 0..check {
-            let p = c * 3;
-            if gcode.is_stop_bases(r.seq[p], r.seq[p + 1], r.seq[p + 2]) {
-                return false;
-            }
+        let rc = reverse_complement(&r.seq);
+        let (rc_clean, rc_start, rc_stop) = is_clean_frame0(&rc);
+        if rc_clean && (!fwd_start || rc_start || (!fwd_stop && rc_stop)) {
+            return false;
         }
     }
     start_ok * 2 >= records.len()
@@ -1796,8 +1812,8 @@ fn extract_pair_chains(
 
         // Block-level coding confidence multiplier (`RT-05` calibrated):
         //  - Conserved-UTR suppression applies in the high-nt-identity UTR regime (`nt_id >= 0.72`)
-        //    unless the block sits inside a long internally stop-free ORF (`>= 60` codons on both
-        //    taxa, `seg >= 35`, `nt_id < 0.80`) with strong protein LG + dicodon support, which
+        //    unless the block sits inside an internally stop-free ORF (`>= 35` codons on both
+        //    taxa, `seg >= 25`, `nt_id < 0.78`) with strong protein LG + dicodon support, which
         //    preserves U12, extreme-GC3, and 50kb exons while still suppressing conserved 5' promoters.
         let strong_orf_exon = nt_id < 0.78
             && seg >= 25
@@ -2049,7 +2065,7 @@ fn partition_orthologous_loci(
 
         // Identify pairs of non-overlapping intervals on `i`:
         // - In splicing mode: paralogs whose actual aligned coding blocks on sibling `o`
-        //   overlap by >= 30% (and >= 90 bp each) — never triggered by intron bounding boxes!
+        //   overlap by >= 30% (and >= 45 bp each) — never triggered by intron bounding boxes!
         // - In non-splicing mode: frameshift-split halves that hit DISJOINT parts of the SAME unbroken
         //   sibling ORF (`orf_o` identical on sibling `o`), so frameshifted genes are never split!
         let mut paralog_sep_spans: Vec<((usize, usize), (usize, usize))> = Vec::new();
@@ -2525,7 +2541,7 @@ pub fn build_homology_field_v2(
         })
         .collect();
 
-    // Precompute Tier-S3 BLOSUM62 3-mer neighborhood table once (< 0.3 ms) if any sequence <= 20 kb
+    // Precompute Tier-S3 BLOSUM62 3-mer neighborhood table once (< 0.3 ms) when max_seq_len <= 20 kb
     let s3_table = if max_seq_len <= 20_000 {
         Some(build_s3_neighborhood_table(13))
     } else {
@@ -2592,6 +2608,25 @@ pub fn build_homology_field_v2(
                     v.sort_unstable_by_key(|&(rm, cm, rn, cn, _)| {
                         (rm, rn, cn as i64 - cm as i64, cm)
                     });
+                    // Deduplicate co-located S1/S2A/S2B hits at identical (rm, cm, rn, cn),
+                    // summing multi-tier support (matching <=10kb additive tier weighting) while
+                    // guaranteeing strictly distinct `cm` positions on every diagonal for the two-hit check.
+                    let mut write = 0usize;
+                    for read in 0..v.len() {
+                        let cur = v[read];
+                        if write > 0
+                            && v[write - 1].0 == cur.0
+                            && v[write - 1].1 == cur.1
+                            && v[write - 1].2 == cur.2
+                            && v[write - 1].3 == cur.3
+                        {
+                            v[write - 1].4 += cur.4;
+                        } else {
+                            v[write] = cur;
+                            write += 1;
+                        }
+                    }
+                    v.truncate(write);
                     for idx in 0..v.len() {
                         let (rm, cm, rn, cn, _) = v[idx];
                         let d = cn as i64 - cm as i64;

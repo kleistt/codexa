@@ -1,0 +1,25 @@
+##gff-version 3
+homix11_t1	CODEXA_TRUTH	gene	1	480	.	+	.	ID=gene_1;Name=homix11_t1;partial_5p=false;partial_3p=false
+homix11_t1	CODEXA_TRUTH	mRNA	1	480	.	+	.	ID=mrna_1;Parent=gene_1;codons=159;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+homix11_t1	CODEXA_TRUTH	exon	1	480	.	+	.	ID=mrna_1.exon1;Parent=mrna_1
+homix11_t1	CODEXA_TRUTH	CDS	1	480	.	+	0	ID=mrna_1.cds1;Parent=mrna_1
+homix11_t2	CODEXA_TRUTH	gene	1	480	.	+	.	ID=gene_2;Name=homix11_t2;partial_5p=false;partial_3p=false
+homix11_t2	CODEXA_TRUTH	mRNA	1	480	.	+	.	ID=mrna_2;Parent=gene_2;codons=159;exons=1;introns=0;frameshifts=0;stop_codon_included=true;alt_start=GTG
+homix11_t2	CODEXA_TRUTH	exon	1	480	.	+	.	ID=mrna_2.exon1;Parent=mrna_2
+homix11_t2	CODEXA_TRUTH	CDS	1	480	.	+	0	ID=mrna_2.cds1;Parent=mrna_2
+homix11_t3	CODEXA_TRUTH	gene	1	483	.	+	.	ID=gene_3;Name=homix11_t3;partial_5p=false;partial_3p=false
+homix11_t3	CODEXA_TRUTH	mRNA	1	483	.	+	.	ID=mrna_3;Parent=gene_3;codons=160;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+homix11_t3	CODEXA_TRUTH	exon	1	483	.	+	.	ID=mrna_3.exon1;Parent=mrna_3
+homix11_t3	CODEXA_TRUTH	CDS	1	483	.	+	0	ID=mrna_3.cds1;Parent=mrna_3
+homix11_t4	CODEXA_TRUTH	gene	1	483	.	-	.	ID=gene_4;Name=homix11_t4;partial_5p=false;partial_3p=false
+homix11_t4	CODEXA_TRUTH	mRNA	1	483	.	-	.	ID=mrna_4;Parent=gene_4;codons=160;exons=1;introns=0;frameshifts=0;stop_codon_included=true;alt_start=GTG
+homix11_t4	CODEXA_TRUTH	exon	1	483	.	-	.	ID=mrna_4.exon1;Parent=mrna_4
+homix11_t4	CODEXA_TRUTH	CDS	1	483	.	-	0	ID=mrna_4.cds1;Parent=mrna_4
+homix11_t5	CODEXA_TRUTH	gene	1	483	.	-	.	ID=gene_5;Name=homix11_t5;partial_5p=false;partial_3p=false
+homix11_t5	CODEXA_TRUTH	mRNA	1	483	.	-	.	ID=mrna_5;Parent=gene_5;codons=160;exons=1;introns=0;frameshifts=0;stop_codon_included=true
+homix11_t5	CODEXA_TRUTH	exon	1	483	.	-	.	ID=mrna_5.exon1;Parent=mrna_5
+homix11_t5	CODEXA_TRUTH	CDS	1	483	.	-	0	ID=mrna_5.cds1;Parent=mrna_5
+homix11_t6	CODEXA_TRUTH	gene	1	480	.	-	.	ID=gene_6;Name=homix11_t6;partial_5p=false;partial_3p=false
+homix11_t6	CODEXA_TRUTH	mRNA	1	480	.	-	.	ID=mrna_6;Parent=gene_6;codons=159;exons=1;introns=0;frameshifts=0;stop_codon_included=true;alt_start=GTG
+homix11_t6	CODEXA_TRUTH	exon	1	480	.	-	.	ID=mrna_6.exon1;Parent=mrna_6
+homix11_t6	CODEXA_TRUTH	CDS	1	480	.	-	0	ID=mrna_6.cds1;Parent=mrna_6

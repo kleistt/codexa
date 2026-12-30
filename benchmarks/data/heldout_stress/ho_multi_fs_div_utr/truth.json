@@ -1,0 +1,107 @@
+{
+  "family": "ho_multi_fs_div_utr",
+  "tier": 5,
+  "table": 1,
+  "mode": "genomic",
+  "description": "Held-out N=6 divergent (~40% AA ID) mixed-strand UTR-flanked locus with all 4 frameshift classes (+1/+2/-1/-2)",
+  "n_seqs": 6,
+  "mean_seq_len": 1409.8,
+  "mean_exons": 1.0,
+  "mean_aa_len": 209.0,
+  "mean_aa_id": 0.4476,
+  "has_exact_msa_truth": true,
+  "has_truth_gff": true,
+  "total_frameshifts": 6,
+  "truth_genes": [
+    {
+      "seq_id": "homfs_t1",
+      "strand": "+",
+      "orig_len": 1320,
+      "exons_1based": [
+        [
+          364,
+          991
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 1,
+      "aa_len": 208,
+      "has_stop": true
+    },
+    {
+      "seq_id": "homfs_t2",
+      "strand": "-",
+      "orig_len": 1528,
+      "exons_1based": [
+        [
+          439,
+          1064
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 1,
+      "aa_len": 208,
+      "has_stop": true
+    },
+    {
+      "seq_id": "homfs_t3",
+      "strand": "+",
+      "orig_len": 1472,
+      "exons_1based": [
+        [
+          473,
+          1107
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 1,
+      "aa_len": 210,
+      "has_stop": true
+    },
+    {
+      "seq_id": "homfs_t4",
+      "strand": "-",
+      "orig_len": 1439,
+      "exons_1based": [
+        [
+          494,
+          1121
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 1,
+      "aa_len": 209,
+      "has_stop": true
+    },
+    {
+      "seq_id": "homfs_t5",
+      "strand": "+",
+      "orig_len": 1285,
+      "exons_1based": [
+        [
+          308,
+          937
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 2,
+      "aa_len": 209,
+      "has_stop": true
+    },
+    {
+      "seq_id": "homfs_t6",
+      "strand": "-",
+      "orig_len": 1415,
+      "exons_1based": [
+        [
+          308,
+          940
+        ]
+      ],
+      "n_exons": 1,
+      "n_fs": 0,
+      "aa_len": 210,
+      "has_stop": true
+    }
+  ]
+}

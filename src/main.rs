@@ -19,8 +19,8 @@ use std::time::Instant;
 #[derive(Parser)]
 #[command(
     name = "codexa",
-    version = "0.3.0",
-    about = "CODEXA v0.3: Comparative Discovery of Exons & Dual-Alphabet Phylogenetic Alignment"
+    version = "0.3.1",
+    about = "CODEXA v0.3.1: Comparative Discovery of Exons & Dual-Alphabet Phylogenetic Alignment"
 )]
 struct Cli {
     #[command(subcommand)]
@@ -307,6 +307,8 @@ enum Commands {
         no_u12: bool,
         #[arg(long)]
         no_frameshifts: bool,
+        #[arg(long)]
+        force_frameshifts: bool,
         #[arg(long)]
         no_revcomp: bool,
         #[arg(long)]
@@ -683,7 +685,7 @@ fn run(cli: Cli) -> Result<(), CliError> {
                     .filter(|g| g.strand == Strand::Minus)
                     .count();
                 eprintln!(
-                    "[CODEXA v0.3] seqs={} mode={} tier={} cols={} codons ({} nt) kappa={:.2} omega={:.3} introns={} fs={} revcomp={} conf={:.3} time={}ms (disc={}ms, aln={}ms)",
+                    "[CODEXA v0.3.1] seqs={} mode={} tier={} cols={} codons ({} nt) kappa={:.2} omega={:.3} introns={} fs={} revcomp={} conf={:.3} time={}ms (disc={}ms, aln={}ms)",
                     disc.genes.len(),
                     disc.mode_detected,
                     result.scaling_tier,
@@ -713,6 +715,7 @@ fn run(cli: Cli) -> Result<(), CliError> {
             no_splicing,
             no_u12,
             no_frameshifts,
+            force_frameshifts,
             no_revcomp,
             multi_gene,
             corridor_width,
@@ -728,8 +731,12 @@ fn run(cli: Cli) -> Result<(), CliError> {
             let records = read_fasta(&input)?;
             let d_cfg = DiscoveryConfigV2 {
                 mode: mode.into(),
-                allow_frameshifts: !no_frameshifts,
-                force_frameshifts: false,
+                allow_frameshifts: if force_frameshifts {
+                    true
+                } else {
+                    !no_frameshifts
+                },
+                force_frameshifts,
                 allow_splicing: !no_splicing,
                 allow_u12: !no_u12,
                 min_intron_len: min_intron,
@@ -740,60 +747,59 @@ fn run(cli: Cli) -> Result<(), CliError> {
                 pass1_only: discovery_pass1_only,
             };
             let disc = discover_genes_v2(&records, &gcode, &d_cfg);
-            let has_extra = multi_gene && !disc.extra_gene_clusters.is_empty();
-            let all_clusters: Vec<(usize, &[codexa::genetic_code::DiscoveredGene])> = if has_extra {
-                let mut v: Vec<(usize, &[codexa::genetic_code::DiscoveredGene])> =
-                    vec![(0, disc.genes.as_slice())];
-                for (i, cl) in disc.extra_gene_clusters.iter().enumerate() {
-                    if !cl.is_empty() {
-                        v.push((i + 1, cl.as_slice()));
-                    }
-                }
-                v
-            } else {
-                vec![(0, disc.genes.as_slice())]
-            };
 
-            if has_extra {
-                let mut all_genes = Vec::new();
-                for (_, cl) in &all_clusters {
-                    all_genes.extend(cl.iter().cloned());
-                }
-                write_gff3(&out_gff, &all_genes)?;
-            } else {
-                write_gff3(&out_gff, &disc.genes)?;
-            }
+            // Primary outputs (GFF3, AA, CDS) strictly match cluster 0 with clean plain seq_id headers.
+            write_gff3(&out_gff, &disc.genes)?;
             if let Some(p) = &out_aa {
-                let mut entries: Vec<(String, String)> = Vec::new();
-                for &(cid, cl) in &all_clusters {
-                    for g in cl {
-                        let hdr = if has_extra {
-                            format!("{}|cluster_{}", g.seq_id, cid)
-                        } else {
-                            g.seq_id.clone()
-                        };
-                        entries.push((hdr, g.aa_string_with_mode(&gcode, fs_char_mode)));
-                    }
-                }
+                let entries: Vec<(String, String)> = disc
+                    .genes
+                    .iter()
+                    .map(|g| (g.seq_id.clone(), g.aa_string_with_mode(&gcode, fs_char_mode)))
+                    .collect();
                 write_fasta_strings(p, &entries, 80)?;
             }
             if let Some(p) = &out_cds {
-                let mut entries: Vec<(String, String)> = Vec::new();
-                for &(cid, cl) in &all_clusters {
-                    for g in cl {
-                        let hdr = if has_extra {
-                            format!("{}|cluster_{}", g.seq_id, cid)
-                        } else {
-                            g.seq_id.clone()
-                        };
-                        entries.push((hdr, g.cds_string_with_mode(fs_char_mode)));
+                let entries: Vec<(String, String)> = disc
+                    .genes
+                    .iter()
+                    .map(|g| (g.seq_id.clone(), g.cds_string_with_mode(fs_char_mode)))
+                    .collect();
+                write_fasta_strings(p, &entries, 80)?;
+            }
+
+            // Under `--multi-gene`, emit consistent sibling files `<stem>.cluster_<k>.<ext>` for
+            // every secondary orthologous cluster (`k >= 1`), matching `codexa align --multi-gene`.
+            if multi_gene && !disc.extra_gene_clusters.is_empty() {
+                for (idx, cl_genes) in disc.extra_gene_clusters.iter().enumerate() {
+                    if cl_genes.is_empty() {
+                        continue;
+                    }
+                    let cid = idx + 1;
+                    let gff_cp = cluster_sibling_path(&out_gff, cid);
+                    write_gff3(&gff_cp, cl_genes)?;
+                    if let Some(p) = &out_aa {
+                        let cp = cluster_sibling_path(p, cid);
+                        let entries: Vec<(String, String)> = cl_genes
+                            .iter()
+                            .map(|g| {
+                                (g.seq_id.clone(), g.aa_string_with_mode(&gcode, fs_char_mode))
+                            })
+                            .collect();
+                        write_fasta_strings(&cp, &entries, 80)?;
+                    }
+                    if let Some(p) = &out_cds {
+                        let cp = cluster_sibling_path(p, cid);
+                        let entries: Vec<(String, String)> = cl_genes
+                            .iter()
+                            .map(|g| (g.seq_id.clone(), g.cds_string_with_mode(fs_char_mode)))
+                            .collect();
+                        write_fasta_strings(&cp, &entries, 80)?;
                     }
                 }
-                write_fasta_strings(p, &entries, 80)?;
             }
             if !quiet {
                 eprintln!(
-                    "[CODEXA v0.3 discover] seqs={} mode={} clusters={} time={}ms",
+                    "[CODEXA v0.3.1 discover] seqs={} mode={} clusters={} time={}ms",
                     disc.genes.len(),
                     disc.mode_detected,
                     disc.n_clusters,
