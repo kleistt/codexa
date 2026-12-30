@@ -53,7 +53,7 @@ pub struct IntronLengthPrior {
 impl IntronLengthPrior {
     pub fn for_table(gcode: &GeneticCode, min_intron_override: Option<usize>) -> Self {
         let (mut d_min, mut d_opt, c_short, gamma1, d1, gamma2) = match gcode.id {
-            6 => (15usize, 24usize, 0.25f32, 3.0e-3f32, 300usize, 1.0e-4f32),
+            6 => (15usize, 22usize, 0.20f32, 5.5e-2f32, 80usize, 1.0e-3f32),
             12 => (30usize, 65usize, 0.08f32, 1.2e-3f32, 1500usize, 5.0e-5f32),
             4 => (100usize, 250usize, 0.02f32, 4.0e-4f32, 5000usize, 1.5e-5f32),
             _ => (30usize, 65usize, 0.08f32, 5.0e-4f32, 4000usize, 1.5e-5f32),
@@ -90,14 +90,16 @@ impl IntronLengthPrior {
     }
 }
 
-/// Configuration parameters for v0.2 Pass-1 48-state U2+U12 Semi-Markov Viterbi decoding.
+/// Configuration parameters for v0.3 Pass-1 48-state U2+U12 Semi-Markov Viterbi decoding.
 #[derive(Clone, Copy, Debug)]
 pub struct Pass1Params {
     pub allow_splicing: bool,
     pub allow_u12: bool,
     pub allow_frameshifts: bool,
+    pub force_frameshifts: bool,
     pub min_intron_override: Option<usize>,
     pub is_single_seq: bool,
+    pub cohort_has_hom_override: Option<bool>,
 }
 
 #[derive(Clone, Copy)]
@@ -174,6 +176,14 @@ pub fn check_clean_cds_cohort(
     for (idx, os) in seqs.iter().enumerate() {
         let len = os.seq.len();
         if len < 30 || len % 3 != 0 {
+            return false;
+        }
+        let acgt_cnt = os
+            .seq
+            .iter()
+            .filter(|&&b| matches!(b.to_ascii_uppercase(), b'A' | b'C' | b'G' | b'T'))
+            .count();
+        if acgt_cnt * 4 < len * 3 {
             return false;
         }
         let n_cod = len / 3;
@@ -283,6 +293,11 @@ pub fn extract_clean_cds(os: &OrientedSeq, gcode: &GeneticCode) -> DiscoveredGen
 
     let partial_5p = len >= 3 && !gcode.is_start_bases(seq[0], seq[1], seq[2]);
     let partial_3p = !has_term_stop;
+    let terminal_stop = if has_term_stop {
+        Some((coding_end, len))
+    } else {
+        None
+    };
 
     DiscoveredGene {
         seq_id: os.id.clone(),
@@ -298,11 +313,8 @@ pub fn extract_clean_cds(os: &OrientedSeq, gcode: &GeneticCode) -> DiscoveredGen
         }],
         introns: Vec::new(),
         frameshifts: Vec::new(),
-        terminal_stop: if has_term_stop {
-            Some((coding_end, len))
-        } else {
-            None
-        },
+        terminal_stop,
+        terminal_stop_bases: crate::genetic_code::extract_stop_bases(seq, terminal_stop),
         partial_5p,
         partial_3p,
         boundary_5p: if partial_5p {
@@ -320,7 +332,7 @@ pub fn extract_clean_cds(os: &OrientedSeq, gcode: &GeneticCode) -> DiscoveredGen
     }
 }
 
-/// Backward-compatible v0.1 entry point delegating directly to the v0.2 48-state U2+U12 Viterbi engine.
+/// Backward-compatible v0.1 entry point delegating directly to the v0.3 48-state U2+U12 Viterbi engine.
 #[allow(clippy::too_many_arguments)]
 pub fn decode_gene_pass1(
     os: &OrientedSeq,
@@ -341,8 +353,10 @@ pub fn decode_gene_pass1(
         allow_splicing,
         allow_u12: allow_splicing,
         allow_frameshifts,
+        force_frameshifts: false,
         min_intron_override: min_override,
         is_single_seq: false,
+        cohort_has_hom_override: None,
     };
     decode_gene_pass1_v2(os, hom, gcode, coding_pot, signals, &params)
 }
@@ -400,10 +414,11 @@ pub fn decode_gene_pass1_v2(
     let (win_lo, win_hi) = hom.active_locus.unwrap_or((0, l));
     let allow_splicing = params.allow_splicing;
     let allow_u12 = allow_splicing && params.allow_u12;
-    let allow_frameshifts = params.allow_frameshifts && !params.is_single_seq;
-
     let has_any_hom = !params.is_single_seq
         && (0..3).any(|r| hom.score[r].iter().any(|&v| v > 0.5));
+    let eff_has_hom = params.cohort_has_hom_override.unwrap_or(has_any_hom);
+    let allow_frameshifts =
+        params.force_frameshifts || (params.allow_frameshifts && !params.is_single_seq && eff_has_hom);
     let len_prior = IntronLengthPrior::for_table(gcode, params.min_intron_override);
     let d_min = len_prior.d_min;
     let d_opt = len_prior.d_opt;
@@ -414,7 +429,7 @@ pub fn decode_gene_pass1_v2(
     let w_hom = if params.is_single_seq { 0.0f32 } else { 1.05f32 };
     let w_wobble = if params.is_single_seq { 0.0f32 } else { 1.15f32 };
     let w_hex = if params.is_single_seq { 1.60f32 } else { 0.48f32 };
-    let base_exon_codon = if has_any_hom {
+    let base_exon_codon = if eff_has_hom {
         -1.20f32
     } else if params.is_single_seq {
         0.28f32
@@ -432,7 +447,7 @@ pub fn decode_gene_pass1_v2(
     let soft_int_pen = -7.5f32;
 
     // Spliceosome opening priors calibrated against `signals.rs` U2 & U12 log-odds PWMs
-    let u2_gtag_open = if gcode.id == 6 { -8.20f32 } else { -9.60f32 };
+    let u2_gtag_open = if gcode.id == 6 { -6.80f32 } else { -9.60f32 };
     let u2_gcag_open = -10.20f32;
     let u12_atac_open = -11.50f32;
     let u12_gtag_open = -10.80f32;
@@ -655,7 +670,12 @@ pub fn decode_gene_pass1_v2(
             };
 
         let sw = (0.95 * e_h + 0.6 * e_c).clamp(-2.0, 6.5);
-        -(pi_base - 1.05 * sw).max(3.6)
+        let (eff_base, floor) = if gcode.id == 11 {
+            (pi_base + 2.0, 6.8f32)
+        } else {
+            (pi_base, 3.6f32)
+        };
+        -(eff_base - 1.05 * sw).max(floor)
     };
 
     let g1 = len_prior.gamma1 as f64;
@@ -1105,11 +1125,22 @@ pub fn decode_gene_pass1_v2(
                     let h_dn4 = mean_hom_dn(p, 4);
                     if h_dn4 > 1.0 {
                         let nnn_brk = has_nnn_run_before(seq, p);
-                        let near_start = (p.saturating_sub(6)..=(p + 6).min(l - 3))
-                            .step_by(3)
-                            .any(|sp| {
-                                sp % 3 == p % 3 && gcode.is_start_bases(seq[sp], seq[sp + 1], seq[sp + 2])
-                            });
+                        let near_start = {
+                            let up_hit = (p.saturating_sub(6)..=(p + 6).min(l - 3))
+                                .step_by(3)
+                                .any(|sp| {
+                                    sp % 3 == p % 3
+                                        && gcode.is_start_bases(seq[sp], seq[sp + 1], seq[sp + 2])
+                                });
+                            let dn_hit = (p..=(p + 36).min(l.saturating_sub(3)))
+                                .step_by(3)
+                                .any(|sp| {
+                                    gcode.is_start_bases(seq[sp], seq[sp + 1], seq[sp + 2])
+                                        && signals.start_codon_score_v2(seq, sp, gcode)
+                                            >= if gcode.id == 11 { 0.3 } else { 0.8 }
+                                });
+                            up_hit || dn_hit
+                        };
                         if nnn_brk {
                             let cand = f5 + hard_brk_pen + cod_em;
                             if cand > dp[p + 3][ST_EXON] {
@@ -1239,18 +1270,28 @@ pub fn decode_gene_pass1_v2(
             let prev_kind_here = bp[p][ST_EXON].kind;
             let not_just_fs = !matches!(prev_kind_here, 6 | 7 | 8 | 12);
             if allow_frameshifts && not_just_fs && p >= win_lo + 3 {
-                let is_stop_near = dist_to_stop(p) <= 4;
+                let is_stop_near = dist_to_stop(p) <= if gcode.id == 11 { 6 } else { 4 };
                 let anti_operon = |q: usize| -> bool {
                     if !(is_stop_near && (hom.stop_cons[p] >= 0.35 || gcode.id == 11)) {
                         return false;
                     }
-                    for off in [0usize, 3, 6, 9, 12, 15] {
-                        let sp = q + off;
-                        if sp + 3 <= l && signals.start_codon_score_v2(seq, sp, gcode) >= 0.8 {
-                            return true;
+                    if gcode.id == 11 {
+                        let max_sp = (q + 60).min(l.saturating_sub(3));
+                        for sp in q..=max_sp {
+                            if signals.start_codon_score_v2(seq, sp, gcode) >= 0.6 {
+                                return true;
+                            }
                         }
+                        false
+                    } else {
+                        for off in [0usize, 3, 6, 9, 12, 15] {
+                            let sp = q + off;
+                            if sp + 3 <= l && signals.start_codon_score_v2(seq, sp, gcode) >= 0.8 {
+                                return true;
+                            }
+                        }
+                        false
                     }
-                    false
                 };
 
                 // Ensure we are inside or adjacent to coding/homology evidence (not random UTR flanks)
@@ -1334,11 +1375,38 @@ pub fn decode_gene_pass1_v2(
             // 5d. Open U2 & U12 introns keyed STRICTLY by `don_start = p + phase` (`RT-07`),
             // enforcing >= 3 bp minimum exon length between consecutive introns.
             if allow_splicing && p >= win_lo {
+                let exon_cont_pen = if has_any_hom && gcode.id != 6 && dist_to_stop(p) >= 9 {
+                    let mut pos_cnt = 0usize;
+                    let mut h_sum = 0.0f32;
+                    for step in 1..9usize {
+                        let q = p + step * 3;
+                        if q + 3 > l {
+                            break;
+                        }
+                        let hv = hom.score[q % 3][q / 3];
+                        if hv > 0.5 {
+                            pos_cnt += 1;
+                        }
+                        h_sum += hv;
+                    }
+                    if pos_cnt >= 5 && h_sum >= 9.0 {
+                        4.5f32
+                    } else {
+                        0.0f32
+                    }
+                } else {
+                    0.0f32
+                };
                 let mut push_donor = |don_start: usize, carry_ph: usize| {
                     if don_start >= win_hi {
                         return;
                     }
-                    let bp_pen = stop_bypass_pen[don_start];
+                    let bp_pen = stop_bypass_pen[don_start]
+                        + if hom.intron_donor_cons[don_start] < 0.45 {
+                            exon_cont_pen
+                        } else {
+                            0.0
+                        };
                     if u2_donor_sc[don_start].is_finite() {
                         let is_gc = u2_donor_gc[don_start];
                         let open = if is_gc { u2_gcag_open } else { u2_gtag_open };
@@ -1824,6 +1892,7 @@ pub fn decode_gene_pass1_v2(
         introns,
         frameshifts,
         terminal_stop,
+        terminal_stop_bases: crate::genetic_code::extract_stop_bases(seq, terminal_stop),
         partial_5p,
         partial_3p,
         boundary_5p,
@@ -1896,6 +1965,11 @@ pub fn longest_orf_fallback(os: &OrientedSeq, gcode: &GeneticCode) -> Discovered
     }
     let coding_end = best_start + codons.len() * 3;
     let has_start = codons.first().map(|c| c.is_start_codon).unwrap_or(false);
+    let terminal_stop = if best_has_stop && coding_end + 3 <= l {
+        Some((coding_end, coding_end + 3))
+    } else {
+        None
+    };
     DiscoveredGene {
         seq_id: os.id.clone(),
         orig_len: os.orig_len,
@@ -1910,11 +1984,8 @@ pub fn longest_orf_fallback(os: &OrientedSeq, gcode: &GeneticCode) -> Discovered
         }],
         introns: Vec::new(),
         frameshifts: Vec::new(),
-        terminal_stop: if best_has_stop && coding_end + 3 <= l {
-            Some((coding_end, coding_end + 3))
-        } else {
-            None
-        },
+        terminal_stop,
+        terminal_stop_bases: crate::genetic_code::extract_stop_bases(seq, terminal_stop),
         partial_5p: !has_start,
         partial_3p: !best_has_stop,
         boundary_5p: if has_start {

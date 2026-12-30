@@ -13,7 +13,7 @@ use crate::align::felsenstein_profile::{
 use crate::align::pair_hmm::{BandCorridor, SparsePosterior};
 use crate::align::tree::{GuideNode, GuideTree};
 use crate::genetic_code::{
-    codon64_bases, reverse_complement, DiscoveredGene, FsChar, GeneticCode, Strand,
+    reverse_complement, DiscoveredGene, FsChar, GeneticCode, Strand,
 };
 use crate::models::structure::StructuralProfile;
 
@@ -223,7 +223,7 @@ fn build_profile_mea_band(
     for ca in 0..ll {
         if w_sum[ca] >= 0.08 {
             let c = (cb_sum[ca] / w_sum[ca]).round() as usize;
-            if c >= last_cb && c <= lr {
+            if c >= last_cb && c < lr {
                 anchors.push((ca + 1, c + 1));
                 last_cb = c;
             }
@@ -858,28 +858,8 @@ pub fn progressive_align_v2(
 }
 
 // ============================================================================
-// Non-Fabricating CodonSpan Projection v0.2 (`Patch U1`)
+// Non-Fabricating CodonSpan Projection v0.3 (`Patch U1` + zero-fabrication stop)
 // ============================================================================
-
-/// Returns the canonical stop triplet for `gcode` (used only if `include_terminal_stop == true`
-/// without raw sequences).
-fn canonical_stop_triplet(gcode: &GeneticCode) -> [u8; 3] {
-    // Prefer TAA when it is a stop (Tables 1, 2, 4, 5, 9, 11, 12), else TGA (Table 6), etc.
-    if gcode.is_stop_bases(b'T', b'A', b'A') {
-        *b"TAA"
-    } else if gcode.is_stop_bases(b'T', b'G', b'A') {
-        *b"TGA"
-    } else if gcode.is_stop_bases(b'T', b'A', b'G') {
-        *b"TAG"
-    } else {
-        for c64 in 0..64u8 {
-            if gcode.is_stop_64(c64) {
-                return codon64_bases(c64);
-            }
-        }
-        *b"NNN"
-    }
-}
 
 /// Projects aligned codon-index rows through exact non-fabricating `CodonSpan` records
 /// (`Patch U1`):
@@ -887,8 +867,10 @@ fn canonical_stop_triplet(gcode: &GeneticCode) -> [u8; 3] {
 ///   slots; ZERO A/C/G/T base fabrication).
 /// - Renders AA via `CodonSpan::render_aa_char(gcode, fs_char)` (honors Table-11 `GTG`/`TTG`
 ///   start codon -> `'M'`, `'!'` under `MacseBang`, resolved AA or `'X'` under `IupacN`).
-/// - Appends a trailing terminal stop column (`*` / stop triplet) ONLY when
-///   `include_terminal_stop == true` (default `false` for IQ-TREE / PAML / HyPhy compatibility).
+/// - Appends a trailing terminal stop column (`*` / exact genomic stop triplet) ONLY when
+///   `include_terminal_stop == true` (default `false` for IQ-TREE / PAML / HyPhy compatibility),
+///   reading verbatim bases from `gene.terminal_stop_bases` or `raw_seqs` and NEVER fabricating
+///   synthetic `TAA`/`TAG`/`TGA` bases.
 pub fn project_msa_to_strings_v2(
     genes: &[DiscoveredGene],
     msa: &Msa,
@@ -900,8 +882,8 @@ pub fn project_msa_to_strings_v2(
 }
 
 /// Variant of `project_msa_to_strings_v2` accepting optional raw input nucleotide slices so
-/// `include_terminal_stop == true` extracts the exact verbatim genomic stop triplet without
-/// guessing between `TAA`/`TAG`/`TGA`.
+/// `include_terminal_stop == true` extracts exact verbatim genomic stop triplets even if
+/// `gene.terminal_stop_bases` was not populated by a legacy caller.
 pub fn project_msa_to_strings_v2_with_raw(
     genes: &[DiscoveredGene],
     msa: &Msa,
@@ -911,7 +893,6 @@ pub fn project_msa_to_strings_v2_with_raw(
     raw_seqs: Option<&[&[u8]]>,
 ) -> (Vec<(String, String)>, Vec<(String, String)>) {
     let append_stop = include_terminal_stop && genes.iter().any(|g| g.terminal_stop.is_some());
-    let fallback_stop = canonical_stop_triplet(gcode);
 
     let mut aa_entries = Vec::with_capacity(genes.len());
     let mut codon_entries = Vec::with_capacity(genes.len());
@@ -942,31 +923,35 @@ pub fn project_msa_to_strings_v2_with_raw(
         if append_stop {
             if let Some((st, en)) = gene.terminal_stop {
                 aa_s.push('*');
-                let mut stop_bases = fallback_stop;
-                if let Some(raws) = raw_seqs {
-                    if s_idx < raws.len() && en <= gene.orig_len && en.saturating_sub(st) == 3 {
-                        let raw = raws[s_idx];
-                        if raw.len() == gene.orig_len {
-                            let oriented = match gene.strand {
-                                Strand::Plus => raw[st..en].to_vec(),
-                                Strand::Minus => {
-                                    let rc = reverse_complement(raw);
-                                    rc[st..en].to_vec()
+                let mut stop_bases: Option<[u8; 3]> = gene.terminal_stop_bases;
+                if stop_bases.is_none() {
+                    if let Some(raws) = raw_seqs {
+                        if s_idx < raws.len() && en <= gene.orig_len && en.saturating_sub(st) == 3 {
+                            let raw = raws[s_idx];
+                            if raw.len() == gene.orig_len {
+                                let oriented = match gene.strand {
+                                    Strand::Plus => raw[st..en].to_vec(),
+                                    Strand::Minus => {
+                                        let rc = reverse_complement(raw);
+                                        rc[st..en].to_vec()
+                                    }
+                                };
+                                if oriented.len() == 3 {
+                                    stop_bases = Some([
+                                        oriented[0].to_ascii_uppercase(),
+                                        oriented[1].to_ascii_uppercase(),
+                                        oriented[2].to_ascii_uppercase(),
+                                    ]);
                                 }
-                            };
-                            if oriented.len() == 3 {
-                                stop_bases = [
-                                    oriented[0].to_ascii_uppercase(),
-                                    oriented[1].to_ascii_uppercase(),
-                                    oriented[2].to_ascii_uppercase(),
-                                ];
                             }
                         }
                     }
                 }
-                cod_s.push(stop_bases[0] as char);
-                cod_s.push(stop_bases[1] as char);
-                cod_s.push(stop_bases[2] as char);
+                // Never fabricate A/C/G/T bases if raw stop sequence is unavailable.
+                let out_bases = stop_bases.unwrap_or(*b"NNN");
+                cod_s.push(out_bases[0] as char);
+                cod_s.push(out_bases[1] as char);
+                cod_s.push(out_bases[2] as char);
             } else {
                 aa_s.push('-');
                 cod_s.push_str("---");

@@ -941,12 +941,32 @@ pub struct DiscoveredGene {
     pub frameshifts: Vec<FrameshiftEvent>,
     /// Optional 0-based half-open [start, end) coordinates of the trailing terminal stop codon.
     pub terminal_stop: Option<(usize, usize)>,
+    /// Verbatim uppercase 3-bp terminal stop bases extracted directly from the oriented input
+    /// sequence when `terminal_stop` is `Some((st, en))` (zero base fabrication under
+    /// `--include-terminal-stop`).
+    #[serde(default)]
+    pub terminal_stop_bases: Option<[u8; 3]>,
     pub partial_5p: bool,
     pub partial_3p: bool,
     pub boundary_5p: BoundaryKind,
     pub boundary_3p: BoundaryKind,
     pub total_score: f32,
     pub pass_used: u8,
+}
+
+/// Extracts exact uppercase 3-bp terminal stop bases from `oriented_seq` at `stop = Some((st, en))`.
+#[inline]
+pub fn extract_stop_bases(oriented_seq: &[u8], stop: Option<(usize, usize)>) -> Option<[u8; 3]> {
+    let (st, en) = stop?;
+    if en <= oriented_seq.len() && en.saturating_sub(st) == 3 {
+        Some([
+            oriented_seq[st].to_ascii_uppercase(),
+            oriented_seq[st + 1].to_ascii_uppercase(),
+            oriented_seq[st + 2].to_ascii_uppercase(),
+        ])
+    } else {
+        None
+    }
 }
 
 impl DiscoveredGene {

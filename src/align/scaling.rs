@@ -678,8 +678,8 @@ fn reconcile_insertion_slot(
     }
 
     let max_len = runs.iter().map(|(_, r)| r.len()).max().unwrap_or(0);
-    if max_len <= 1 || runs.len() > 16 || max_len > 64 {
-        // Fast O(sum_len) left-aligned stacking for single-codon or large/long slots
+    if max_len <= 1 || runs.len() > 64 || max_len > 128 {
+        // Fast O(sum_len) left-aligned stacking for single-codon or very large/long slots
         let mut out = Vec::with_capacity(runs.len());
         for (q, pos_list) in runs {
             let mut row = vec![None; max_len];

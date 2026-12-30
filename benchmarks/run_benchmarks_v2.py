@@ -1,24 +1,13 @@
 #!/usr/bin/env python3
 """
-CODEXA v0.2 Comprehensive, Fair, Unmasked Benchmark Runner (`run_benchmarks_v2.py`).
+CODEXA v0.3 Comprehensive, Fair, Unmasked Benchmark Runner (`run_benchmarks_v2.py`).
 
-Evaluates CODEXA v0.2 against CODEXA v0.1.0 and fair, properly parameterized
-community baselines across Tiers 1-5 (and `--dev-cal`), using `codexa score` v2
-(unmasked e2e-NT-SP, gap-aware e2e-Hom-SP, non-fabricating e2e-Codon-SP,
-e2e-TC-Full, conditional diagnostics, discovery/exon/splice/start/stop/strand,
-in-frame codon accuracy, and 4-class frameshift bipartite F1).
-
-Features:
-  - Wall-clock time, CPU time (user+sys), and peak RSS (KB) via `/usr/bin/time -v`
-    when available or Linux `os.wait4` kernel rusage fallback.
-  - Explicit status tracking (`ok`, `timeout`, `error`, `skipped_mode`, `tamper_error`)
-    with zero silent exclusions.
-  - Fair RBH ortholog selection (MMseqs2 RBH with k-mer RBH fallback) for Prodigal
-    and EMBOSS getorf pipelines, and `--adjustdirection --thread 4` for MAFFT.
-  - Exact integer-DP two-sided Wilcoxon signed-rank test (zero normal approximation),
-    Holm-Bonferroni adjusted p-values, deterministic BCa bootstrap 95% CIs,
-    Kaplan-Meier timeout survival quantiles, and recycled-family deduplication.
-  - Built-in `--dev-cal`, `--ablations`, and `--tau-sweep` Pareto frontier modes.
+Evaluates CODEXA v0.3.0 against frozen CODEXA v0.2.0, CODEXA v0.1.0, and fair, properly
+parameterized community baselines across Tiers 1-5 (and `--dev-cal`), using `codexa score` v2.1
+(unmasked e2e-NT-SP, gap-aware e2e-Hom-SP, non-fabricating e2e-Codon-SP, non-singleton
+e2e-TC-ge2-F1 & e2e-TC-Full-F1, conditional diagnostics, discovery/exon/spliced-only splice,
+intron-free FP counts, start/stop/strand, in-frame codon accuracy, and 4-class frameshift
+maximum-cardinality bipartite F1).
 """
 
 import argparse
@@ -45,15 +34,17 @@ DATA_DIR = BASE_DIR / "data"
 DEV_CAL_DIR = BASE_DIR / "dev_cal"
 RES_DIR = BASE_DIR / "results"
 REF_CACHE_DIR = RES_DIR / "ref_msa_cache"
-CODEXA_V02_BIN = BASE_DIR.parent / "target" / "release" / "codexa"
-CODEXA_V01_BIN = Path("/tmp/codexa_v0_1_0")
+CODEXA_V03_BIN = BASE_DIR.parent / "target" / "release" / "codexa"
+CODEXA_V02_BIN = Path(os.environ.get("CODEXA_V02_BIN", "/tmp/codexa_v0_2_0"))
+CODEXA_V01_BIN = Path(os.environ.get("CODEXA_V01_BIN", "/tmp/codexa_v0_1_0"))
 TIME_BIN = Path("/usr/bin/time")
 
 DEFAULT_TOOLS = [
     "codexa_v0_1_0",
     "codexa_v0_2_0",
-    "codexa_v0_2_recall",
-    "codexa_v0_2_precision",
+    "codexa_v0_3_0",
+    "codexa_v0_3_recall",
+    "codexa_v0_3_precision",
     "mafft_auto_adj",
     "mafft_linsi_adj",
     "muscle5_raw",
@@ -66,17 +57,17 @@ DEFAULT_TOOLS = [
 ]
 
 ABLATION_ARMS: List[Tuple[str, List[str], str]] = [
-    ("A0_full", [], "Full CODEXA v0.2 balanced default"),
+    ("A0_full", [], "Full CODEXA v0.3 balanced default"),
     ("A1_no_syn", ["--syn-mode", "off"], "Disable synonymous codon-ancestry channel"),
     ("A2_fixed_ctmc", ["--ctmc-params", "fixed"], "Fixed CTMC params instead of EB-MAP + CF3x4"),
-    ("A3_no_struct_gap", ["--struct-gamma", "0.0"], "Disable Rose/DSSP structural gap-open prior"),
+    ("A3_with_struct_gap", ["--struct-gamma", "0.45"], "Enable Rose/DSSP structural gap-open prior (gamma=0.45)"),
     ("A4_no_cons", ["--consistency-rounds", "0"], "Disable PC-DW-PCT consistency"),
     ("A5_no_felsenstein", ["--profile-weight", "0.0"], "Disable Plan-7 Felsenstein profile score"),
     ("A6_no_refine", ["--max-refine-sweeps", "0"], "Disable iterative refinement"),
     ("A7_pass1_only", ["--discovery-pass1-only"], "Disable Pass-2 corridor profile refinement"),
 ]
 
-TAU_SWEEP_GRID = [0.00, 0.04, 0.08, 0.12, 0.18, 0.24, 0.34, 0.50, 0.75]
+TAU_SWEEP_GRID = [0.00, 0.04, 0.06, 0.08, 0.12, 0.18, 0.24, 0.34, 0.50, 0.75]
 
 # =============================================================================
 # 1. Genetic Codes & FASTA / GFF3 I/O Helpers
@@ -649,12 +640,12 @@ def _check_rust_score_v2() -> bool:
     global _RUST_SCORE_V2_SUPPORTED
     if _RUST_SCORE_V2_SUPPORTED is not None:
         return _RUST_SCORE_V2_SUPPORTED
-    if not CODEXA_V02_BIN.exists():
+    if not CODEXA_V03_BIN.exists():
         _RUST_SCORE_V2_SUPPORTED = False
         return False
     try:
         proc = subprocess.run(
-            [str(CODEXA_V02_BIN), "score", "--help"],
+            [str(CODEXA_V03_BIN), "score", "--help"],
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
@@ -1161,35 +1152,53 @@ def score_v2_python_fallback(
     tc_full_m = _metric_f1(len(ref_cfull & pred_cfull), len(pred_cfull), len(ref_cfull))
     tc_ge2_m = _metric_f1(len(ref_cge2 & pred_cge2), len(pred_cge2), len(ref_cge2))
     fr_pres = _frame_pres(pred_raw_recs)
-    fs_cls = (min(1.0, tp_fs_d2 / pos_fs_d2) if pos_fs_d2 > 0 else (1.0 if ref_fs_cnt == 0 and pred_fs_cnt == 0 else 0.0))
+
+    tp_intr = len(ref_int_set & pred_int_set)
+    ref_intr_cnt = len(ref_int_set)
+    pred_intr_cnt = len(pred_int_set)
+    fp_intr_cnt = max(0, pred_intr_cnt - tp_intr)
+    splice_junc = _metric_f1(tp_intr, pred_intr_cnt, ref_intr_cnt) if ref_intr_cnt > 0 else None
+
+    fp_fs_cnt = max(0, pred_fs_cnt - tp_fs_d2)
+    fs_d0 = _metric_f1(tp_fs_d0, pred_fs_cnt, ref_fs_cnt) if ref_fs_cnt > 0 else None
+    fs_d2 = _metric_f1(tp_fs_d2, pred_fs_cnt, ref_fs_cnt) if ref_fs_cnt > 0 else None
+    fs_cls = (
+        None
+        if ref_fs_cnt == 0
+        else (min(1.0, tp_fs_d2 / pos_fs_d2) if pos_fs_d2 > 0 else 0.0)
+    )
 
     return {
-        "schema_version": "codexa-score-v2",
+        "schema_version": "codexa-score-v2.1",
         "n_seqs": n_seqs,
-        "e2e_nt_sp": _metric_f1(tp_nt_pairs, pred_nt_pairs, ref_nt_pairs),
-        "e2e_hom_sp": _metric_f1(tp_nt_pairs + tp_hom_gaps, pred_hom_tot, ref_hom_tot),
-        "e2e_codon_sp": _metric_f1(tp_cod_pairs, pred_cod_pairs, ref_cod_pairs),
-        "e2e_tc_full": tc_full_m["recall"] if ref_cfull else (1.0 if not pred_cfull else 0.0),
-        "e2e_tc_full_f1": tc_full_m["f1"],
-        "e2e_tc_ge2": tc_ge2_m["recall"] if ref_cge2 else (1.0 if not pred_cge2 else 0.0),
-        "e2e_tc_ge2_f1": tc_ge2_m["f1"],
+        "e2e_nt_sp": _metric_f1(tp_nt_pairs, pred_nt_pairs, ref_nt_pairs) if n_seqs >= 2 else None,
+        "e2e_hom_sp": _metric_f1(tp_nt_pairs + tp_hom_gaps, pred_hom_tot, ref_hom_tot) if n_seqs >= 2 else None,
+        "e2e_codon_sp": _metric_f1(tp_cod_pairs, pred_cod_pairs, ref_cod_pairs) if n_seqs >= 2 else None,
+        "e2e_tc_full": (tc_full_m["recall"] if ref_cfull else (1.0 if not pred_cfull else 0.0)) if n_seqs >= 2 else None,
+        "e2e_tc_full_f1": tc_full_m["f1"] if n_seqs >= 2 else None,
+        "e2e_tc_ge2": (tc_ge2_m["recall"] if ref_cge2 else (1.0 if not pred_cge2 else 0.0)) if n_seqs >= 2 else None,
+        "e2e_tc_ge2_f1": tc_ge2_m["f1"] if n_seqs >= 2 else None,
         "e2e_frame_pres": fr_pres,
-        "cond_true_cds_nt_sp": _metric_f1(tp_nt_pairs, pred_nt_pairs_cond, ref_nt_pairs),
-        "cond_true_cds_codon_sp": _metric_f1(tp_cod_pairs, pred_cod_pairs_cond, ref_cod_pairs),
+        "cond_true_cds_nt_sp": _metric_f1(tp_nt_pairs, pred_nt_pairs_cond, ref_nt_pairs) if n_seqs >= 2 else None,
+        "cond_true_cds_codon_sp": _metric_f1(tp_cod_pairs, pred_cod_pairs_cond, ref_cod_pairs) if n_seqs >= 2 else None,
         "disc_nt": _metric_f1(tp_disc, pred_real_tot, ref_real_tot),
         "exon_strict": _metric_f1(tp_ex_strict, pred_ex_tot, ref_ex_tot),
         "exon_stop_tol": _metric_f1(tp_ex_tol, pred_ex_tot, ref_ex_tot),
-        "splice_junction": _metric_f1(len(ref_int_set & pred_int_set), len(pred_int_set), len(ref_int_set)),
+        "splice_junction": splice_junc,
+        "ref_intron_count": ref_intr_cnt,
+        "pred_intron_count": pred_intr_cnt,
+        "fp_intron_count": fp_intr_cnt,
         "start_exact_acc": (start_ok / n_ref_g) if n_ref_g else 1.0,
         "stop_exact_acc": (stop_ok / n_ref_g) if n_ref_g else 1.0,
         "strand_acc": (strand_ok / n_ref_g) if n_ref_g else 1.0,
         "gene_exact_acc": (gene_ok / n_ref_g) if n_ref_g else 1.0,
         "in_frame_codon": _metric_f1(tp_inframe, pred_real_tot, ref_real_tot),
-        "fs_pos_f1_d0": _metric_f1(tp_fs_d0, pred_fs_cnt, ref_fs_cnt),
-        "fs_pos_f1_d2": _metric_f1(tp_fs_d2, pred_fs_cnt, ref_fs_cnt),
+        "fs_pos_f1_d0": fs_d0,
+        "fs_pos_f1_d2": fs_d2,
         "fs_class_acc": fs_cls,
         "ref_fs_count": ref_fs_cnt,
         "pred_fs_count": pred_fs_cnt,
+        "fp_fs_count": fp_fs_cnt,
         "sanity_checks": {
             "tamper_passed": True,
             "format_frame_invariant": abs(fr_pres - 1.0) < 1e-12,
@@ -1210,13 +1219,13 @@ def score_prediction_v2(
     fs_tol_codons: int = 2,
 ) -> Tuple[Optional[dict], Optional[str], bool]:
     """
-    Runs `target/release/codexa score` v2 (falling back to identical Python v2 scorer
+    Runs `target/release/codexa score` v2.1 (falling back to identical Python v2.1 scorer
     only if binary does not yet expose `--raw-input`).
     Returns `(report_dict, error_msg, is_tamper_error)`.
     """
     if _check_rust_score_v2():
         cmd = [
-            str(CODEXA_V02_BIN),
+            str(CODEXA_V03_BIN),
             "score",
             "--raw-input",
             str(raw_fa),
@@ -1676,16 +1685,34 @@ def run_orf_rbh_mafft(
                     ps = ln.split("\t")
                     if len(ps) >= 9 and ps[2] == "CDS":
                         s1, e1, st = int(ps[3]), int(ps[4]), ps[6]
+                        phase = int(ps[7]) if ps[7] in ("0", "1", "2") else 0
+                        if phase > 0:
+                            if st == "+":
+                                s1 += phase
+                            else:
+                                e1 -= phase
+                        span_len = e1 - s1 + 1
+                        rem3 = span_len % 3
+                        if rem3 > 0:
+                            if st == "+":
+                                e1 -= rem3
+                            else:
+                                s1 += rem3
+                        if e1 < s1 or (e1 - s1 + 1) < 30:
+                            continue
                         dna = seq[s1 - 1 : e1] if st == "+" else revcomp(seq[s1 - 1 : e1])
                         has_stop = len(dna) >= 3 and dna[-3:] in stops
                         sense_dna = dna[:-3] if has_stop else dna
-                        if len(sense_dna) >= 30:
+                        if len(sense_dna) >= 30 and len(sense_dna) % 3 == 0:
+                            # Replace internal stops with 'X' so MAFFT never strips '*' and
+                            # desynchronizes back_translate_aa from GFF3 coordinates (C3 #2 fix).
+                            aa_safe = translate_cds(sense_dna, table=table, strip_stop=False).replace("*", "X")
                             candidates_by_seq[sid].append({
                                 "start_1b": s1,
                                 "end_1b": e1,
                                 "strand": st,
                                 "dna": sense_dna,
-                                "aa": translate_cds(sense_dna, table=table, strip_stop=False),
+                                "aa": aa_safe,
                                 "has_stop": has_stop,
                             })
         else:
@@ -1729,12 +1756,13 @@ def run_orf_rbh_mafft(
                     s1, e1 = min(a, b), max(a, b)
                     dna = seq[s1 - 1 : e1] if st == "+" else revcomp(seq[s1 - 1 : e1])
                     if len(dna) >= 30 and len(dna) % 3 == 0:
+                        aa_safe = translate_cds(dna, table=table, strip_stop=False).replace("*", "X")
                         candidates_by_seq[sid].append({
                             "start_1b": s1,
                             "end_1b": e1,
                             "strand": st,
                             "dna": dna,
-                            "aa": translate_cds(dna, table=table, strip_stop=False),
+                            "aa": aa_safe,
                             "has_stop": False,
                         })
                 for ln in orf_fa.read_text().splitlines():
@@ -1758,7 +1786,7 @@ def run_orf_rbh_mafft(
             "error", threads_used=threads, wall_ms=wall_ms, cpu_ms=cpu_ms, peak_rss_kb=rss_kb, error="no_orfs_found"
         )
 
-    aa_recs = [(sid, selected[sid]["aa"]) for sid, _ in raw_recs if sid in selected]
+    aa_recs = [(sid, selected[sid]["aa"].replace("*", "X")) for sid, _ in raw_recs if sid in selected]
     cds_map = {sid: selected[sid]["dna"] for sid in selected}
 
     out_cod = td / f"{tool}.cod.fa"
@@ -1847,7 +1875,10 @@ def run_aa_backtranslate_baseline(
     table = fam_info.get("table", 1)
     cds_map = truth["cds_map"]
     aa_in = td / f"{tool}.aa.in.fa"
-    aa_recs = [(sid, translate_cds(dna, table=table, strip_stop=False)) for sid, dna in cds_map.items()]
+    aa_recs = [
+        (sid, translate_cds(dna, table=table, strip_stop=False).replace("*", "X"))
+        for sid, dna in cds_map.items()
+    ]
     write_fasta(aa_in, aa_recs)
     aa_out = td / f"{tool}.aa.out.fa"
 
@@ -1904,14 +1935,16 @@ def dispatch_tool(
         return run_codexa_variant(
             CODEXA_V02_BIN, ["--objective", "balanced"], fam_info, truth, td, threads, timeout_s, tool
         )
-    if tool == "codexa_v0_2_recall":
+    if tool == "codexa_v0_3_0":
         return run_codexa_variant(
-            CODEXA_V02_BIN, ["--objective", "recall"], fam_info, truth, td, threads, timeout_s, tool
+            CODEXA_V03_BIN, ["--objective", "balanced"], fam_info, truth, td, threads, timeout_s, tool
         )
-    if tool == "codexa_v0_2_precision":
-        return run_codexa_variant(
-            CODEXA_V02_BIN, ["--objective", "precision"], fam_info, truth, td, threads, timeout_s, tool
-        )
+    if tool in ("codexa_v0_3_recall", "codexa_v0_2_recall"):
+        b = CODEXA_V03_BIN if tool.startswith("codexa_v0_3") else CODEXA_V02_BIN
+        return run_codexa_variant(b, ["--objective", "recall"], fam_info, truth, td, threads, timeout_s, tool)
+    if tool in ("codexa_v0_3_precision", "codexa_v0_2_precision"):
+        b = CODEXA_V03_BIN if tool.startswith("codexa_v0_3") else CODEXA_V02_BIN
+        return run_codexa_variant(b, ["--objective", "precision"], fam_info, truth, td, threads, timeout_s, tool)
     if tool in ("mafft_auto_adj", "mafft_linsi_adj", "muscle5_raw", "fsa", "prank_codon"):
         return run_raw_aligner(tool, fam_info, truth, td, threads, timeout_s, cpu_parity_1t_timeout)
     if tool in ("getorf_rbh_mafft", "prodigal_rbh_mafft"):
@@ -2094,38 +2127,46 @@ def extract_metric(tool_res: dict, metric_key: str) -> Optional[float]:
     if tool_res.get("status") != "ok" or not tool_res.get("score"):
         return None
     sc = tool_res["score"]
+    def _sub(k: str, subk: str) -> Optional[float]:
+        v = sc.get(k)
+        return v[subk] if isinstance(v, dict) else None
+
     if metric_key == "e2e_nt_sp_f1":
-        return sc["e2e_nt_sp"]["f1"]
+        return _sub("e2e_nt_sp", "f1")
     if metric_key == "e2e_nt_sp_recall":
-        return sc["e2e_nt_sp"]["recall"]
+        return _sub("e2e_nt_sp", "recall")
     if metric_key == "e2e_nt_sp_precision":
-        return sc["e2e_nt_sp"]["precision"]
+        return _sub("e2e_nt_sp", "precision")
     if metric_key == "e2e_hom_sp_f1":
-        return sc["e2e_hom_sp"]["f1"]
+        return _sub("e2e_hom_sp", "f1")
     if metric_key == "e2e_codon_sp_f1":
-        return sc["e2e_codon_sp"]["f1"]
+        return _sub("e2e_codon_sp", "f1")
     if metric_key == "e2e_tc_full":
-        return sc["e2e_tc_full"]
+        return sc.get("e2e_tc_full")
+    if metric_key == "e2e_tc_full_f1":
+        return sc.get("e2e_tc_full_f1")
     if metric_key == "e2e_tc_ge2":
-        return sc["e2e_tc_ge2"]
+        return sc.get("e2e_tc_ge2")
+    if metric_key == "e2e_tc_ge2_f1":
+        return sc.get("e2e_tc_ge2_f1")
     if metric_key == "cond_nt_sp_f1":
-        return sc["cond_true_cds_nt_sp"]["f1"]
+        return _sub("cond_true_cds_nt_sp", "f1")
     if metric_key == "disc_nt_f1":
-        return sc["disc_nt"]["f1"]
+        return _sub("disc_nt", "f1")
     if metric_key == "exon_stop_tol_f1":
-        return sc["exon_stop_tol"]["f1"]
+        return _sub("exon_stop_tol", "f1")
     if metric_key == "splice_junction_f1":
-        return sc["splice_junction"]["f1"]
+        return _sub("splice_junction", "f1")
     if metric_key == "in_frame_codon_f1":
-        return sc["in_frame_codon"]["f1"]
+        return _sub("in_frame_codon", "f1")
     if metric_key == "fs_pos_f1_d2":
-        return sc["fs_pos_f1_d2"]["f1"] if sc["ref_fs_count"] > 0 or sc["pred_fs_count"] > 0 else None
+        return _sub("fs_pos_f1_d2", "f1")
     return sc.get(metric_key)
 
 
 def aggregate_rows(
     rows: List[dict],
-    ref_tool: str = "codexa_v0_2_0",
+    ref_tool: str = "codexa_v0_3_0",
     primary_metric: str = "e2e_hom_sp_f1",
 ) -> dict:
     """Computes complete summary statistics, KM runtimes, BCa CIs, exact Wilcoxon + Holm."""
@@ -2145,6 +2186,17 @@ def aggregate_rows(
             vals = [v for v in vals if v is not None]
             return round(sum(vals) / len(vals), 4) if vals else None
 
+        n_primary_scored = sum(1 for e in ok_entries if extract_metric(e, primary_metric) is not None)
+        n_spliced_scored = sum(
+            1 for e in ok_entries if e.get("score") and e["score"].get("splice_junction") is not None
+        )
+        if_entries = [
+            e for e in ok_entries if e.get("score") and e["score"].get("ref_intron_count", 0) == 0
+        ]
+        if_fp_introns = sum(int(e["score"].get("fp_intron_count", 0)) for e in if_entries)
+        if_fp_loci = sum(1 for e in if_entries if int(e["score"].get("fp_intron_count", 0)) > 0)
+        tot_fp_fs = sum(int(e["score"].get("fp_fs_count", 0)) for e in ok_entries if e.get("score"))
+
         non_skip = [e for e in entries if e["status"] != "skipped_mode"]
         km_med, km_p95 = km_survival_median_p95(
             [(e["wall_ms"], e["status"] == "ok") for e in non_skip if e["wall_ms"] > 0]
@@ -2157,6 +2209,7 @@ def aggregate_rows(
 
         metrics_out[tool] = {
             "n_ok": n_ok,
+            "n_primary_scored": n_primary_scored,
             "n_total": len(entries),
             "n_attempted": len(non_skip),
             "n_timeout": n_to,
@@ -2170,13 +2223,20 @@ def aggregate_rows(
             "mean_e2e_hom_sp_f1": _m("e2e_hom_sp_f1"),
             "mean_e2e_codon_sp_f1": _m("e2e_codon_sp_f1"),
             "mean_e2e_tc_full": _m("e2e_tc_full"),
+            "mean_e2e_tc_full_f1": _m("e2e_tc_full_f1"),
             "mean_e2e_tc_ge2": _m("e2e_tc_ge2"),
+            "mean_e2e_tc_ge2_f1": _m("e2e_tc_ge2_f1"),
             "mean_cond_nt_sp_f1": _m("cond_nt_sp_f1"),
             "mean_disc_nt_f1": _m("disc_nt_f1"),
             "mean_exon_stop_tol_f1": _m("exon_stop_tol_f1"),
             "mean_splice_junction_f1": _m("splice_junction_f1"),
+            "n_spliced_scored": n_spliced_scored,
+            "intron_free_fp_introns": if_fp_introns,
+            "intron_free_fp_loci": if_fp_loci,
+            "intron_free_n_loci": len(if_entries),
             "mean_in_frame_codon_f1": _m("in_frame_codon_f1"),
             "mean_fs_pos_f1_d2": _m("fs_pos_f1_d2"),
+            "total_fp_fs": tot_fp_fs,
             "km_median_wall_ms": km_med,
             "km_p95_wall_ms": km_p95,
             "mean_cpu_ms": mean_cpu,
@@ -2202,6 +2262,12 @@ def aggregate_rows(
                 continue
             va = extract_metric(a, primary_metric)
             vb = extract_metric(b, primary_metric)
+            # If the metric is genuinely undefined (e.g., N=1 pairwise SP where status == 'ok' and val is None),
+            # exclude cleanly from pairwise alignment tests rather than treating None as a failure!
+            if a["status"] == "ok" and va is None:
+                continue
+            if b["status"] == "ok" and vb is None:
+                continue
             if va is not None and vb is not None:
                 d = va - vb
                 diffs_joint.append(d)
@@ -2212,11 +2278,11 @@ def aggregate_rows(
                     losses += 1
                 else:
                     ties += 1
-            elif va is not None and vb is None:
+            elif va is not None and b["status"] != "ok":
                 # Competitor timed out or errored -> strictly worse sentinel (+2.0 > max possible delta 1.0)
                 diffs_imp.append(2.0)
                 wins += 1
-            elif va is None and vb is not None:
+            elif a["status"] != "ok" and vb is not None:
                 diffs_imp.append(-2.0)
                 losses += 1
 
@@ -2251,53 +2317,73 @@ def aggregate_rows(
 def build_deduplicated_rows(rows: List[dict]) -> List[dict]:
     """
     Clusters recycled gene families across Tiers 1-4 by canonical root (e.g., HBB/mrna_HBB/real_HBB)
-    and averages per-tool metrics within each independent family cluster so each orthogroup carries
-    equal unit weight in global statistical tests.
+    and merges per-tool metrics within each independent family cluster with STRICT worst-status
+    propagation: if ANY non-skipped member times out or errors, the entire cluster inherits that
+    worst status (tamper_error > error > timeout) rather than silently dropping failures (`C2` fix).
     """
     clusters: Dict[str, List[dict]] = defaultdict(list)
     for r in rows:
         clusters[canonical_family_root(r["family"])].append(r)
 
+    status_rank = {"tamper_error": 3, "error": 2, "timeout": 1}
     dedup_rows = []
     for root in sorted(clusters.keys()):
         members = clusters[root]
         if len(members) == 1:
             dedup_rows.append(members[0])
             continue
-        # Merge cluster members by averaging scores for tools with ok status
         tools_all = sorted({t for m in members for t in m["tools"]})
         merged_tools: Dict[str, dict] = {}
         for tool in tools_all:
             ents = [m["tools"][tool] for m in members if tool in m["tools"]]
-            ok_ents = [e for e in ents if e["status"] == "ok" and e.get("score")]
-            if not ok_ents:
-                # Preserve worst non-skipped status
-                statuses = [e["status"] for e in ents if e["status"] != "skipped_mode"]
-                st = statuses[0] if statuses else "skipped_mode"
+            non_skip = [e for e in ents if e["status"] != "skipped_mode"]
+            if not non_skip:
                 merged_tools[tool] = _make_tool_result(
-                    st,
+                    "skipped_mode",
                     oracle_cds=any(e.get("oracle_cds") for e in ents),
-                    wall_ms=sum(e["wall_ms"] for e in ents) / len(ents),
-                    cpu_ms=sum(e["cpu_ms"] for e in ents) / len(ents),
-                    peak_rss_kb=max(e["peak_rss_kb"] for e in ents),
                 )
                 continue
-            # Average scalar & MetricF1 fields across cluster members
+            failed = [e for e in non_skip if e["status"] != "ok" or not e.get("score")]
+            if failed:
+                worst = max(failed, key=lambda e: status_rank.get(e["status"], 1))
+                merged_tools[tool] = _make_tool_result(
+                    worst["status"],
+                    oracle_cds=any(e.get("oracle_cds") for e in non_skip),
+                    wall_ms=sum(e["wall_ms"] for e in non_skip) / len(non_skip),
+                    cpu_ms=sum(e["cpu_ms"] for e in non_skip) / len(non_skip),
+                    peak_rss_kb=max(e["peak_rss_kb"] for e in non_skip),
+                    error=worst.get("error"),
+                )
+                continue
+
+            # All non-skipped members completed ok -> average defined metrics safely across Option fields
+            ok_ents = non_skip
             avg_sc = json.loads(json.dumps(ok_ents[0]["score"]))
             for k in (
                 "e2e_nt_sp", "e2e_hom_sp", "e2e_codon_sp", "cond_true_cds_nt_sp",
                 "cond_true_cds_codon_sp", "disc_nt", "exon_strict", "exon_stop_tol",
                 "splice_junction", "in_frame_codon", "fs_pos_f1_d0", "fs_pos_f1_d2",
             ):
-                for subk in ("precision", "recall", "f1"):
-                    avg_sc[k][subk] = sum(e["score"][k][subk] for e in ok_ents) / len(ok_ents)
+                defined = [e["score"][k] for e in ok_ents if isinstance(e["score"].get(k), dict)]
+                if not defined:
+                    avg_sc[k] = None
+                else:
+                    avg_sc[k] = dict(defined[0])
+                    for subk in ("precision", "recall", "f1"):
+                        avg_sc[k][subk] = sum(d[subk] for d in defined) / len(defined)
             for k in (
                 "e2e_tc_full", "e2e_tc_full_f1", "e2e_tc_ge2", "e2e_tc_ge2_f1",
                 "e2e_frame_pres", "start_exact_acc", "stop_exact_acc", "strand_acc",
                 "gene_exact_acc", "fs_class_acc",
             ):
-                if k in avg_sc:
-                    avg_sc[k] = sum(e["score"][k] for e in ok_ents) / len(ok_ents)
+                defined = [e["score"][k] for e in ok_ents if e["score"].get(k) is not None]
+                avg_sc[k] = (sum(defined) / len(defined)) if defined else None
+            for k in (
+                "ref_intron_count", "pred_intron_count", "fp_intron_count",
+                "ref_fs_count", "pred_fs_count", "fp_fs_count",
+            ):
+                avg_sc[k] = sum(int(e["score"].get(k, 0)) for e in ok_ents)
+
             merged_tools[tool] = _make_tool_result(
                 "ok",
                 oracle_cds=any(e.get("oracle_cds") for e in ok_ents),
@@ -2377,7 +2463,7 @@ def load_families(tiers: Sequence[int], dev_cal: bool, family_filter: Optional[S
 
 def format_markdown_report(summary: dict) -> str:
     lines: List[str] = []
-    lines.append("# CODEXA v0.2 Unmasked Benchmark Report (`codexa score` v2)\n")
+    lines.append("# CODEXA v0.3 Unmasked Benchmark Report (`codexa score` v2.1)\n")
     lines.append(
         f"- **Scorer**: `{summary['scorer']}` | **Threads**: `{summary['threads']}` | "
         f"**Timeout**: `{summary['timeout_s']}s` (`[1T]` CPU-parity cap: `{summary['cpu_parity_1t_timeout_s']}s`)\n"
@@ -2388,35 +2474,47 @@ def format_markdown_report(summary: dict) -> str:
 
     def _render_block(title: str, agg: dict) -> None:
         lines.append(f"\n## {title}\n")
-        lines.append(
-            "| Tool | Status (ok/att/TO/err/skip) | e2e-Hom-F1 | e2e-NT-F1 | e2e-Cod-F1 | "
-            "e2e-TC-Full | Disc-F1 | Exon-Tol-F1 | Splice-F1 | InFrame-F1 | FS-F1(d2) | "
-            "KM Med (ms) | Peak RSS (MB) | Δ vs v0.2 [95% BCa CI] | p_Holm (imp) |"
-        )
-        lines.append(
-            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |"
-        )
         ref = agg["ref_tool"]
+        lines.append(
+            f"| Tool | Status (ok/att/TO/err/skip) | e2e-Hom-F1 | e2e-NT-F1 | e2e-Cod-F1 | "
+            f"e2e-TC-ge2-F1 | e2e-TC-Full-F1 | Disc-F1 | Exon-Tol-F1 | Splice-F1 (spliced) | "
+            f"IntronFree FP | InFrame-F1 | FS-F1(d2) | KM Med (ms) | Peak RSS (MB) | "
+            f"Δ vs {ref} [95% BCa CI] (n_j/n_i) | p_Holm (joint) | p_Holm (imp) |"
+        )
+        lines.append(
+            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |"
+        )
         for tool, m in agg["metrics"].items():
             tag = f"`{tool}`" + (" *(oracle)*" if m["oracle_cds"] else "")
             st = f"{m['n_ok']}/{m['n_attempted']}/{m['n_timeout']}/{m['n_error']}/{m['n_skipped_mode']}"
             rss_mb = f"{m['max_peak_rss_kb'] / 1024.0:.1f}" if m["max_peak_rss_kb"] else "—"
             km = f"{m['km_median_wall_ms']:.0f}" if m["km_median_wall_ms"] is not None else ">TO"
+            if_n = m.get("intron_free_n_loci", 0)
+            if_fp = f"{m.get('intron_free_fp_introns', 0)} ({m.get('intron_free_fp_loci', 0)}/{if_n})" if if_n > 0 else "—"
             if tool == ref:
-                delta_s, p_s = "*ref*", "—"
+                delta_s, pj_s, pi_s = "*ref*", "—", "—"
             else:
                 cmp = agg["vs_ref"].get(tool, {})
                 md = cmp.get("mean_delta_joint")
                 ci = cmp.get("bca_ci95_joint")
-                delta_s = f"{md:+.4f} [{ci[0]:+.3f},{ci[1]:+.3f}]" if (md is not None and ci) else "—"
-                ph = cmp.get("holm_p2_rank_imputed")
-                p_s = f"{ph:.4g}" if ph is not None else "—"
+                nj = cmp.get("n_joint", 0)
+                ni = cmp.get("n_imputed", 0)
+                delta_s = (
+                    f"{md:+.4f} [{ci[0]:+.3f},{ci[1]:+.3f}] ({nj}/{ni})"
+                    if (md is not None and ci)
+                    else f"— ({nj}/{ni})"
+                )
+                phj = cmp.get("holm_p2_joint")
+                phi = cmp.get("holm_p2_rank_imputed")
+                pj_s = f"{phj:.4g}" if phj is not None else "—"
+                pi_s = f"{phi:.4g}" if phi is not None else "—"
             lines.append(
                 f"| {tag} | {st} | {_fmt(m['mean_e2e_hom_sp_f1'])} | {_fmt(m['mean_e2e_nt_sp_f1'])} | "
-                f"{_fmt(m['mean_e2e_codon_sp_f1'])} | {_fmt(m['mean_e2e_tc_full'])} | "
-                f"{_fmt(m['mean_disc_nt_f1'])} | {_fmt(m['mean_exon_stop_tol_f1'])} | "
-                f"{_fmt(m['mean_splice_junction_f1'])} | {_fmt(m['mean_in_frame_codon_f1'])} | "
-                f"{_fmt(m['mean_fs_pos_f1_d2'])} | {km} | {rss_mb} | {delta_s} | {p_s} |"
+                f"{_fmt(m['mean_e2e_codon_sp_f1'])} | {_fmt(m.get('mean_e2e_tc_ge2_f1'))} | "
+                f"{_fmt(m.get('mean_e2e_tc_full_f1'))} | {_fmt(m['mean_disc_nt_f1'])} | "
+                f"{_fmt(m['mean_exon_stop_tol_f1'])} | {_fmt(m['mean_splice_junction_f1'])} | "
+                f"{if_fp} | {_fmt(m['mean_in_frame_codon_f1'])} | {_fmt(m['mean_fs_pos_f1_d2'])} | "
+                f"{km} | {rss_mb} | {delta_s} | {pj_s} | {pi_s} |"
             )
 
     for tier_k, agg in summary.get("tiers", {}).items():
@@ -2426,7 +2524,7 @@ def format_markdown_report(summary: dict) -> str:
         n_dedup = summary.get("n_deduplicated_families", 0)
         n_raw = len(summary.get("families", []))
         _render_block(
-            f"Deduplicated Independent-Family Aggregate ({n_dedup} unique orthogroups from {n_raw} rows)",
+            f"Deduplicated Independent-Family Aggregate ({n_dedup} unique orthogroups from {n_raw} rows; strict worst-status)",
             summary["deduplicated_overall"],
         )
 
@@ -2435,12 +2533,16 @@ def format_markdown_report(summary: dict) -> str:
 
     if "tau_sweep" in summary:
         lines.append("\n## Operating-Point (τ) Pareto Frontier\n")
-        lines.append("| Config | e2e-NT-Recall | e2e-NT-Prec | e2e-NT-F1 | e2e-Hom-F1 | e2e-TC-Full |")
-        lines.append("| :--- | :---: | :---: | :---: | :---: | :---: |")
+        lines.append(
+            "| Config | n_ok | e2e-NT-Recall | e2e-NT-Prec | e2e-NT-F1 | e2e-Hom-F1 | "
+            "e2e-TC-ge2-F1 | e2e-TC-Full-F1 | e2e-TC-Full (rec) |"
+        )
+        lines.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
         for pt in summary["tau_sweep"]["points"]:
             lines.append(
-                f"| `{pt['label']}` | {_fmt(pt['mean_recall'])} | {_fmt(pt['mean_precision'])} | "
-                f"{_fmt(pt['mean_f1'])} | {_fmt(pt['mean_hom_f1'])} | {_fmt(pt['mean_tc_full'])} |"
+                f"| `{pt['label']}` | {pt['n_ok']} | {_fmt(pt['mean_recall'])} | {_fmt(pt['mean_precision'])} | "
+                f"{_fmt(pt['mean_f1'])} | {_fmt(pt['mean_hom_f1'])} | {_fmt(pt.get('mean_tc_ge2_f1'))} | "
+                f"{_fmt(pt.get('mean_tc_full_f1'))} | {_fmt(pt['mean_tc_full'])} |"
             )
 
     return "\n".join(lines) + "\n"
@@ -2451,12 +2553,14 @@ def format_markdown_report(summary: dict) -> str:
 # =============================================================================
 
 def main() -> None:
+    global CODEXA_V03_BIN, CODEXA_V02_BIN, CODEXA_V01_BIN, _RUST_SCORE_V2_SUPPORTED
     parser = argparse.ArgumentParser(
-        description="CODEXA v0.2 fair unmasked benchmark runner with exact statistics."
+        description="CODEXA v0.3 fair unmasked benchmark runner with exact statistics."
     )
     parser.add_argument("--tiers", nargs="+", type=int, default=[1, 2, 3, 4, 5], help="Tiers to run (1-5)")
     parser.add_argument("--dev-cal", action="store_true", help="Run on benchmarks/dev_cal/ instead of test tiers")
-    parser.add_argument("--ablations", action="store_true", help="Run CODEXA v0.2 component ablation matrix")
+    parser.add_argument("--cal-struct-gamma", action="store_true", help="Calibrate --struct-gamma (0.0 vs 0.45) and presets on dev_cal")
+    parser.add_argument("--ablations", action="store_true", help="Run CODEXA v0.3 component ablation matrix")
     parser.add_argument("--tau-sweep", action="store_true", help="Run --mea-tau Pareto Precision-Recall frontier sweep")
     parser.add_argument("--tools", nargs="+", default=None, help="Subset of tools to evaluate")
     parser.add_argument("--families", nargs="+", default=None, help="Optional subset of family names")
@@ -2466,13 +2570,24 @@ def main() -> None:
         help="Apply identical wall timeout to [1T] tools instead of 4x CPU-time parity (up to 720s)",
     )
     parser.add_argument("--threads", type=int, default=4, help="Threads for multi-threaded tools (default: 4)")
+    parser.add_argument("--v03-bin", type=Path, default=None, help="Override path to CODEXA v0.3 binary")
+    parser.add_argument("--v02-bin", type=Path, default=None, help="Override path to frozen CODEXA v0.2 binary")
+    parser.add_argument("--v01-bin", type=Path, default=None, help="Override path to frozen CODEXA v0.1 binary")
     parser.add_argument(
-        "--out-json", type=Path, default=RES_DIR / "benchmark_v2_summary.json", help="Output JSON summary path"
+        "--out-json", type=Path, default=RES_DIR / "benchmark_v3_summary.json", help="Output JSON summary path"
     )
     parser.add_argument(
-        "--out-md", type=Path, default=RES_DIR / "BENCHMARK_V2_REPORT.md", help="Output Markdown report path"
+        "--out-md", type=Path, default=RES_DIR / "BENCHMARK_V3_REPORT.md", help="Output Markdown report path"
     )
     args = parser.parse_args()
+
+    if args.v03_bin is not None:
+        CODEXA_V03_BIN = args.v03_bin
+        _RUST_SCORE_V2_SUPPORTED = None
+    if args.v02_bin is not None:
+        CODEXA_V02_BIN = args.v02_bin
+    if args.v01_bin is not None:
+        CODEXA_V01_BIN = args.v01_bin
 
     RES_DIR.mkdir(parents=True, exist_ok=True)
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
@@ -2480,20 +2595,20 @@ def main() -> None:
 
     cpu_parity_1t = args.timeout if args.strict_wall_timeout else min(args.timeout * 4.0, 720.0)
     fam_filter = set(args.families) if args.families else None
-    families = load_families(args.tiers, args.dev_cal, fam_filter)
+    families = load_families(args.tiers, args.dev_cal or args.cal_struct_gamma, fam_filter)
     if not families:
         print("No matching families found.", file=sys.stderr)
         sys.exit(1)
 
-    scorer_name = "codexa_score_v2_rust" if _check_rust_score_v2() else "python_v2_fallback"
+    scorer_name = "codexa_score_v2_1_rust" if _check_rust_score_v2() else "python_v2_1_fallback"
     print(
-        f"[CODEXA Bench v2] families={len(families)} scorer={scorer_name} threads={args.threads} "
+        f"[CODEXA Bench v3] families={len(families)} scorer={scorer_name} threads={args.threads} "
         f"timeout={args.timeout}s (1T_cap={cpu_parity_1t}s)",
         flush=True,
     )
 
     summary: Dict[str, Any] = {
-        "schema_version": "codexa-bench-v2",
+        "schema_version": "codexa-bench-v3",
         "scorer": scorer_name,
         "threads": args.threads,
         "timeout_s": args.timeout,
@@ -2502,11 +2617,44 @@ def main() -> None:
         "families": [],
     }
 
-    with tempfile.TemporaryDirectory(prefix="codexa_bench_v2_") as tmp_root_s:
+    with tempfile.TemporaryDirectory(prefix="codexa_bench_v3_") as tmp_root_s:
         tmp_root = Path(tmp_root_s)
 
+        # Mode 0: Dev-Cal Struct-Gamma & Preset Calibration
+        if args.cal_struct_gamma:
+            print("\n==================== DEV_CAL STRUCT-GAMMA CALIBRATION ====================", flush=True)
+            cal_arms = [
+                ("gamma_0.00_bal", ["--objective", "balanced", "--struct-gamma", "0.0"]),
+                ("gamma_0.45_bal", ["--objective", "balanced", "--struct-gamma", "0.45"]),
+                ("gamma_0.00_rec", ["--objective", "recall", "--struct-gamma", "0.0"]),
+                ("gamma_0.45_rec", ["--objective", "recall", "--struct-gamma", "0.45"]),
+                ("gamma_0.00_prec", ["--objective", "precision", "--struct-gamma", "0.0"]),
+                ("gamma_0.45_prec", ["--objective", "precision", "--struct-gamma", "0.45"]),
+            ]
+            cal_rows = []
+            for fam_info in families:
+                ftd = tmp_root / f"cal_{fam_info['family']}"
+                ftd.mkdir(parents=True, exist_ok=True)
+                truth = prepare_family_truth(fam_info, ftd)
+                row = {"tier": "dev_cal", "family": fam_info["family"], "tools": {}}
+                for lbl, flags in cal_arms:
+                    row["tools"][lbl] = run_codexa_variant(
+                        CODEXA_V03_BIN, flags, fam_info, truth, ftd, args.threads, args.timeout, lbl
+                    )
+                cal_rows.append(row)
+                g0 = extract_metric(row["tools"]["gamma_0.00_bal"], "e2e_hom_sp_f1")
+                g45 = extract_metric(row["tools"]["gamma_0.45_bal"], "e2e_hom_sp_f1")
+                print(
+                    f"  dev_cal {fam_info['family']:20s} | gamma=0.00={g0:.4f} | gamma=0.45={g45:.4f} | diff={g0-g45:+.4f}",
+                    flush=True,
+                )
+            summary["families"] = cal_rows
+            summary["tiers"]["dev_cal"] = aggregate_rows(
+                cal_rows, ref_tool="gamma_0.00_bal", primary_metric="e2e_hom_sp_f1"
+            )
+
         # Mode 1: Ablation matrix
-        if args.ablations:
+        elif args.ablations:
             print("\n==================== ABLATION MATRIX ====================", flush=True)
             ab_rows = []
             for fam_info in families:
@@ -2516,14 +2664,14 @@ def main() -> None:
                 row = {"tier": fam_info["tier"], "family": fam_info["family"], "tools": {}}
                 for arm_id, flags, _desc in ABLATION_ARMS:
                     row["tools"][arm_id] = run_codexa_variant(
-                        CODEXA_V02_BIN, flags, fam_info, truth, ftd, args.threads, args.timeout, arm_id
+                        CODEXA_V03_BIN, flags, fam_info, truth, ftd, args.threads, args.timeout, arm_id
                     )
                 ab_rows.append(row)
                 a0 = extract_metric(row["tools"]["A0_full"], "e2e_hom_sp_f1")
-                a1 = extract_metric(row["tools"]["A1_no_syn"], "e2e_hom_sp_f1")
+                a7 = extract_metric(row["tools"]["A7_pass1_only"], "e2e_hom_sp_f1")
                 print(
                     f"  T{fam_info['tier']} {fam_info['family']:24s} | A0_full={a0 if a0 is not None else 'ERR'} "
-                    f"| A1_no_syn={a1 if a1 is not None else 'ERR'}",
+                    f"| A7_pass1={a7 if a7 is not None else 'ERR'}",
                     flush=True,
                 )
             summary["families"] = ab_rows
@@ -2543,7 +2691,7 @@ def main() -> None:
                 for tau in TAU_SWEEP_GRID:
                     lbl = f"codexa_tau_{tau:.2f}"
                     row["tools"][lbl] = run_codexa_variant(
-                        CODEXA_V02_BIN, ["--mea-tau", f"{tau:.2f}"],
+                        CODEXA_V03_BIN, ["--mea-tau", f"{tau:.2f}"],
                         fam_info, truth, ftd, args.threads, args.timeout, lbl,
                     )
                 for btool in ref_baselines:
@@ -2568,6 +2716,8 @@ def main() -> None:
                     "mean_precision": _avg("e2e_nt_sp_precision"),
                     "mean_f1": _avg("e2e_nt_sp_f1"),
                     "mean_hom_f1": _avg("e2e_hom_sp_f1"),
+                    "mean_tc_ge2_f1": _avg("e2e_tc_ge2_f1"),
+                    "mean_tc_full_f1": _avg("e2e_tc_full_f1"),
                     "mean_tc_full": _avg("e2e_tc_full"),
                 })
             summary["families"] = sweep_rows
@@ -2595,23 +2745,31 @@ def main() -> None:
                         tool, fam_info, truth, ftd, args.threads, args.timeout, cpu_parity_1t
                     )
                 all_rows.append(row)
+                v3 = row["tools"].get("codexa_v0_3_0")
                 v2 = row["tools"].get("codexa_v0_2_0")
                 v1 = row["tools"].get("codexa_v0_1_0")
-                ml = row["tools"].get("mafft_linsi_adj")
                 def _s(entry: Optional[dict]) -> str:
                     if not entry:
                         return "—"
                     if entry["status"] != "ok":
                         return entry["status"].upper()
-                    return f"{extract_metric(entry, 'e2e_hom_sp_f1'):.4f}"
+                    v = extract_metric(entry, "e2e_hom_sp_f1")
+                    if v is None:
+                        v = extract_metric(entry, "disc_nt_f1")
+                        return f"D:{v:.4f}" if v is not None else "N/A"
+                    return f"{v:.4f}"
                 print(
                     f"  T{str(fam_info['tier']):7s} {fam_info['family']:24s} | "
-                    f"v0.2={_s(v2):>8s} | v0.1={_s(v1):>8s} | mafftL={_s(ml):>8s}",
+                    f"v0.3={_s(v3):>8s} | v0.2={_s(v2):>8s} | v0.1={_s(v1):>8s}",
                     flush=True,
                 )
 
             summary["families"] = all_rows
-            ref_tool = "codexa_v0_2_0" if "codexa_v0_2_0" in tools else tools[0]
+            ref_tool = (
+                "codexa_v0_3_0"
+                if "codexa_v0_3_0" in tools
+                else ("codexa_v0_2_0" if "codexa_v0_2_0" in tools else tools[0])
+            )
             tier_keys = sorted({str(r["tier"]) for r in all_rows})
             for tk in tier_keys:
                 trows = [r for r in all_rows if str(r["tier"]) == tk]

@@ -587,7 +587,7 @@ pub fn gsc_weights(tree: &GuideTree, n: usize) -> Vec<f64> {
     fn recurse(node: &GuideNode, w: &mut [f64]) {
         match node {
             GuideNode::Leaf(i) => {
-                w[*i] = 1.0;
+                w[*i] = 0.0;
             }
             GuideNode::Internal {
                 left,

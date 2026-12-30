@@ -11,17 +11,58 @@ pub struct FastaRecord {
     pub seq: Vec<u8>,
 }
 
-/// Reads FASTA records, uppercasing nucleotides and converting RNA 'U' to 'T'.
-pub fn read_fasta(path: &Path) -> Result<Vec<FastaRecord>, String> {
+fn is_valid_raw_iupac_nt(u: u8) -> bool {
+    matches!(
+        u,
+        b'A' | b'C'
+            | b'G'
+            | b'T'
+            | b'U'
+            | b'N'
+            | b'R'
+            | b'Y'
+            | b'S'
+            | b'W'
+            | b'K'
+            | b'M'
+            | b'B'
+            | b'D'
+            | b'H'
+            | b'V'
+    )
+}
+
+fn is_valid_aligned_char(u: u8) -> bool {
+    is_valid_raw_iupac_nt(u)
+        || matches!(
+            u,
+            b'-' | b'!'
+                | b'*'
+                | b'.'
+                | b'X'
+                | b'E'
+                | b'F'
+                | b'I'
+                | b'L'
+                | b'P'
+                | b'Q'
+                | b'Z'
+                | b'J'
+                | b'O'
+        )
+}
+
+fn read_fasta_internal(path: &Path, allow_aligned_chars: bool) -> Result<Vec<FastaRecord>, String> {
     let file =
         File::open(path).map_err(|e| format!("Failed to open '{}': {}", path.display(), e))?;
     let reader = BufReader::new(file);
     let mut records = Vec::new();
+    let mut seen_ids = std::collections::BTreeSet::new();
     let mut cur_id: Option<String> = None;
     let mut cur_desc = String::new();
     let mut cur_seq = Vec::new();
 
-    for line_res in reader.lines() {
+    for (line_no, line_res) in reader.lines().enumerate() {
         let line = line_res.map_err(|e| format!("Read error in '{}': {}", path.display(), e))?;
         let trimmed = line.trim();
         if trimmed.is_empty() {
@@ -36,16 +77,55 @@ pub fn read_fasta(path: &Path) -> Result<Vec<FastaRecord>, String> {
                 });
             }
             let mut parts = rest.split_whitespace();
-            let id = parts.next().unwrap_or("seq").to_string();
+            let id = parts
+                .next()
+                .filter(|s| !s.is_empty())
+                .ok_or_else(|| {
+                    format!(
+                        "Empty FASTA sequence header at {}:{}",
+                        path.display(),
+                        line_no + 1
+                    )
+                })?
+                .to_string();
+            if !seen_ids.insert(id.clone()) {
+                return Err(format!(
+                    "Duplicate FASTA sequence ID '{}' in '{}' (line {})",
+                    id,
+                    path.display(),
+                    line_no + 1
+                ));
+            }
             cur_desc = rest.to_string();
             cur_id = Some(id);
-        } else if cur_id.is_some() {
+        } else if let Some(ref active_id) = cur_id {
             for &b in trimmed.as_bytes() {
                 if b.is_ascii_whitespace() {
                     continue;
                 }
                 let u = b.to_ascii_uppercase();
-                cur_seq.push(if u == b'U' { b'T' } else { u });
+                let valid = if allow_aligned_chars {
+                    is_valid_aligned_char(u)
+                } else {
+                    is_valid_raw_iupac_nt(u)
+                };
+                if !valid {
+                    return Err(format!(
+                        "Invalid character '{}' (0x{:02x}) in sequence '{}' at {}:{}",
+                        if b.is_ascii_graphic() { b as char } else { '?' },
+                        b,
+                        active_id,
+                        path.display(),
+                        line_no + 1
+                    ));
+                }
+                cur_seq.push(if u == b'U' && !allow_aligned_chars {
+                    b'T'
+                } else if u == b'U' {
+                    b'T'
+                } else {
+                    u
+                });
             }
         }
     }
@@ -62,9 +142,15 @@ pub fn read_fasta(path: &Path) -> Result<Vec<FastaRecord>, String> {
     Ok(records)
 }
 
-/// Reads an aligned FASTA file preserving '-' gap characters.
+/// Reads raw nucleotide FASTA records, uppercasing nucleotides, converting RNA 'U' to 'T',
+/// and strictly rejecting duplicate sequence IDs and non-IUPAC characters.
+pub fn read_fasta(path: &Path) -> Result<Vec<FastaRecord>, String> {
+    read_fasta_internal(path, false)
+}
+
+/// Reads an aligned FASTA file preserving '-' gap and '!' frameshift pad characters.
 pub fn read_aligned_fasta(path: &Path) -> Result<Vec<(String, Vec<u8>)>, String> {
-    let recs = read_fasta(path)?;
+    let recs = read_fasta_internal(path, true)?;
     let aln_len = recs[0].seq.len();
     for r in &recs {
         if r.seq.len() != aln_len {

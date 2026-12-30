@@ -78,14 +78,55 @@ struct CohortProfile {
     all_sibs_partial_3p: bool,
 }
 
+fn consistent_seed_quality(
+    gene: &DiscoveredGene,
+    os: &OrientedSeq,
+    hom: &HomologyField,
+    coding_pot: &CodingPotential,
+    gcode: &GeneticCode,
+) -> f32 {
+    let seq = &os.seq;
+    let l = seq.len();
+    let has_hom = (0..3).any(|r| hom.score[r].iter().any(|&v| v > 0.5));
+    let base_c = if has_hom { -1.20f32 } else { 0.35f32 };
+    let mut sum = 0.0f32;
+    for tok in &gene.codons {
+        if tok.real_mask == 0b111 {
+            let p0 = tok.oriented_positions[0];
+            if p0 + 3 <= l
+                && tok.oriented_positions[1] == p0 + 1
+                && tok.oriented_positions[2] == p0 + 2
+            {
+                let r = p0 % 3;
+                let c = p0 / 3;
+                let h = if has_hom && c < hom.score[r].len() {
+                    1.05 * hom.score[r][c] + 1.15 * hom.wobble[r][c]
+                } else {
+                    0.0
+                };
+                let dc = if has_hom { 0.48 } else { 1.20 } * coding_pot.score_codon(seq, p0);
+                sum += h + dc + base_c;
+            }
+        }
+    }
+    let intr_pen = if gcode.id == 6 { 1.0f32 } else { 3.5f32 };
+    let part_pen = 20.0 * (usize::from(gene.partial_5p) + usize::from(gene.partial_3p)) as f32;
+    sum -= 50.0 * (gene.frameshifts.len() as f32);
+    sum -= intr_pen * (gene.introns.len() as f32);
+    sum -= part_pen;
+    sum / (gene.codons.len() as f32 + 15.0)
+}
+
 impl CohortProfile {
     fn build_leave_one_out(
         genes: &[DiscoveredGene],
+        seed_quality: &[f32],
         exclude_idx: usize,
         aa_lo_fn: &dyn Fn(f64) -> [f32; NUM_AA * NUM_AA],
         aa_pi: &[f64; NUM_AA],
         seed_mat: &[[f32; 22]; 22],
         pair_t_hint: f64,
+        prefer_zero_fs: bool,
     ) -> Option<Self> {
         let sibs: Vec<usize> = (0..genes.len())
             .filter(|&i| i != exclude_idx && genes[i].codons.len() >= 6)
@@ -107,7 +148,14 @@ impl CohortProfile {
             out
         };
 
-        // Pick core reference seed sibling near median length with highest score density (canonical tie-break)
+        let ns = selected_sibs.len();
+        let sib_aas: Vec<Vec<u8>> = selected_sibs
+            .iter()
+            .map(|&i| genes[i].aa_sequence())
+            .collect();
+
+        // Pick core reference seed sibling near median length using the scale-consistent
+        // homology+dicodon quality score (never mixes Pass-1 and Pass-2 total_score scales, M6).
         let mut lens: Vec<usize> = selected_sibs
             .iter()
             .map(|&i| genes[i].codons.len())
@@ -117,35 +165,35 @@ impl CohortProfile {
         let min_l = ((med_len as f32) * 0.60) as usize;
         let max_l = (((med_len as f32) * 1.50) as usize).max(med_len + 10);
 
-        let mut cands: Vec<usize> = selected_sibs
-            .iter()
-            .copied()
-            .filter(|&i| {
-                let cl = genes[i].codons.len();
+        let mut cand_pos: Vec<usize> = (0..ns)
+            .filter(|&k| {
+                let cl = genes[selected_sibs[k]].codons.len();
                 cl >= min_l && cl <= max_l
             })
             .collect();
-        if cands.is_empty() {
-            cands = selected_sibs.clone();
+        if cand_pos.is_empty() {
+            cand_pos = (0..ns).collect();
         }
-        cands.sort_by(|&a, &b| {
-            let da = genes[a].total_score / (genes[a].codons.len() as f32 + 15.0);
-            let db = genes[b].total_score / (genes[b].codons.len() as f32 + 15.0);
-            db.total_cmp(&da).then_with(|| a.cmp(&b))
+        cand_pos.sort_by(|&pa, &pb| {
+            let ia = selected_sibs[pa];
+            let ib = selected_sibs[pb];
+            let fs_ord = if prefer_zero_fs {
+                genes[ia].frameshifts.len().cmp(&genes[ib].frameshifts.len())
+            } else {
+                std::cmp::Ordering::Equal
+            };
+            fs_ord
+                .then_with(|| seed_quality[ib].total_cmp(&seed_quality[ia]))
+                .then_with(|| ia.cmp(&ib))
         });
-        let seed_idx = cands[0];
-        let seed_aa = genes[seed_idx].aa_sequence();
+        let seed_idx = selected_sibs[cand_pos[0]];
+        let seed_aa = &sib_aas[cand_pos[0]];
         let m_len = seed_aa.len();
         if m_len < 6 {
             return None;
         }
 
-        // Compute deterministic clade weights (GSC/Voronoi distance-based so duplicates don't dominate)
-        let ns = selected_sibs.len();
-        let sib_aas: Vec<Vec<u8>> = selected_sibs
-            .iter()
-            .map(|&i| genes[i].aa_sequence())
-            .collect();
+        // Compute deterministic clade weights (distance-based so duplicates don't dominate)
         let mut clade_w = vec![1.0f32 / ns as f32; ns];
         if ns >= 3 {
             let mut raw_w = vec![0.0f64; ns];
@@ -988,6 +1036,64 @@ fn build_corridor_blocks(
         });
     }
 
+    // Guarantee Pass-2's search corridor is always a strict superset of Pass-1's discovered exons
+    // (prevents competing tandem-paralog PSSM anchors from masking out a valid Pass-1 exon).
+    let p1_anchor_count = anchors
+        .iter()
+        .take_while(|&&(gs, ge, _, _, _)| {
+            gene_p1
+                .exons
+                .iter()
+                .any(|ex| gs >= ex.start.saturating_sub(6) && ge <= ex.end + 6)
+        })
+        .count();
+    for &(gs, ge, ls, le, _) in anchors.iter().take(p1_anchor_count) {
+        islands.push(IslandSpan {
+            g_s: gs.saturating_sub(cfg.exon_pad_bp).max(win_lo),
+            g_e: (ge + cfg.exon_pad_bp).min(win_hi),
+            l_s: ls.saturating_sub(cfg.corridor_half_width),
+            l_e: (le + cfg.corridor_half_width).min(q_len.saturating_sub(1)),
+        });
+    }
+    for (ei, ex) in gene_p1.exons.iter().enumerate() {
+        if ex.end <= win_lo || ex.start >= win_hi {
+            continue;
+        }
+        let ex_gs = ex.start.max(win_lo);
+        let ex_ge = ex.end.min(win_hi);
+        let pad = if ei == 0 || ei + 1 == gene_p1.exons.len() {
+            cfg.exon_pad_bp * 2
+        } else {
+            cfg.exon_pad_bp
+        };
+        // Find corresponding profile column range from cod_to_col if available, else full range.
+        let mut ex_ls = usize::MAX;
+        let mut ex_le = 0usize;
+        for (ci, col_opt) in cod_to_col.iter().enumerate() {
+            if let Some(col) = *col_opt {
+                let p0 = gene_p1.codons[ci].oriented_positions[0];
+                if p0 >= ex.start && p0 < ex.end {
+                    ex_ls = ex_ls.min(col);
+                    ex_le = ex_le.max(col);
+                }
+            }
+        }
+        let (ls_f, le_f) = if ex_ls <= ex_le {
+            (
+                ex_ls.saturating_sub(cfg.corridor_half_width),
+                (ex_le + cfg.corridor_half_width).min(q_len.saturating_sub(1)),
+            )
+        } else {
+            (0, q_len.saturating_sub(1))
+        };
+        islands.push(IslandSpan {
+            g_s: ex_gs.saturating_sub(pad).max(win_lo),
+            g_e: (ex_ge + pad).min(win_hi),
+            l_s: ls_f,
+            l_e: le_f,
+        });
+    }
+
     // Phase 2: Exhaustive 9-Phase Intron-Gap Micro-Exon Scanner (`RT-16` / `Patch U3`)
     if cfg.allow_splicing && skel.len() >= 2 {
         let d_min = len_prior.d_min;
@@ -1568,7 +1674,7 @@ fn score_gene_under_pass2_objective(
                     } else {
                         raw_a
                     };
-                    (if is_ciliate { -8.20f32 } else { -9.60f32 }, d_sc, a_sc)
+                    (if is_ciliate { -6.80f32 } else { -9.60f32 }, d_sc, a_sc)
                 }
                 SpliceClass::U2GcAg => (
                     -10.20f32,
@@ -1594,11 +1700,11 @@ fn score_gene_under_pass2_objective(
         }
     }
 
-    // Add exact Pass-2 4-event frameshift priors
+    // Add exact Pass-2 4-event frameshift priors (strictly steeper than canonical intron opening)
     for fs in &gene.frameshifts {
         score += match fs.kind {
-            FrameshiftKind::Ins1 | FrameshiftKind::Del1 => -7.8,
-            FrameshiftKind::Ins2 | FrameshiftKind::Del2 => -9.0,
+            FrameshiftKind::Ins1 | FrameshiftKind::Del1 => -12.5,
+            FrameshiftKind::Ins2 | FrameshiftKind::Del2 => -14.0,
         };
     }
 
@@ -1814,9 +1920,9 @@ fn corridor_spliced_profile_dp(
     let ins_s_ext = -0.85f32;
     let ins_l_open = -10.5f32;
     let ins_l_ext = -0.08f32;
-    let fs_p2_1 = -7.8f32;
-    let fs_p2_2 = -9.0f32;
-    let u2_gtag_open = if is_ciliate { -8.20f32 } else { -9.60f32 };
+    let fs_p2_1 = -12.5f32;
+    let fs_p2_2 = -14.0f32;
+    let u2_gtag_open = if is_ciliate { -6.80f32 } else { -9.60f32 };
     let u2_gcag_open = -10.20f32;
     let u12_atac_open = -11.50f32;
     let u12_gtag_open = -10.80f32;
@@ -3415,6 +3521,7 @@ fn corridor_spliced_profile_dp(
         introns,
         frameshifts,
         terminal_stop,
+        terminal_stop_bases: crate::genetic_code::extract_stop_bases(seq, terminal_stop),
         partial_5p,
         partial_3p,
         boundary_5p,
@@ -3424,7 +3531,7 @@ fn corridor_spliced_profile_dp(
     })
 }
 
-/// Full v0.2 Stage 2.6–2.7 Occupancy-Weighted Corridor-Banded Semi-Local Pass-2 Refinement
+/// Full v0.3 Stage 2.6–2.7 Occupancy-Weighted Corridor-Banded Semi-Local Pass-2 Refinement
 /// with exact `score_p1_under_p2` acceptance gating (`RT-19`) and optional Pass-2b convergence.
 #[allow(clippy::too_many_arguments)]
 pub fn refine_genes_pass2_v2(
@@ -3452,6 +3559,11 @@ pub fn refine_genes_pass2_v2(
 
     for _iter in 0..max_iters {
         let prev_snapshot = cur_genes.clone();
+        let seed_quality: Vec<f32> = (0..n)
+            .map(|i| {
+                consistent_seed_quality(&prev_snapshot[i], &seqs[i], &hom_fields[i], coding_pot, gcode)
+            })
+            .collect();
 
         // Parallel per-sequence Pass-2 refinement (`par_iter().map().collect()`, 100% deterministic!)
         let iter_results: Vec<(DiscoveredGene, bool, bool)> = (0..n)
@@ -3461,11 +3573,13 @@ pub fn refine_genes_pass2_v2(
                 let baseline = &prev_snapshot[m];
                 let Some(prof) = CohortProfile::build_leave_one_out(
                     &prev_snapshot,
+                    &seed_quality,
                     m,
                     &aa_lo_fn,
                     aa_pi,
                     seed_matrix,
                     hom_fields[m].mean_pair_t,
+                    gcode.id == 11,
                 ) else {
                     return (baseline.clone(), false, false);
                 };
@@ -3516,7 +3630,17 @@ pub fn refine_genes_pass2_v2(
                 let intr_ok = refined.introns.len() <= max_intr;
                 let len_ok = refined.codons.len() >= (q_len / 5).max(6);
 
-                if fs_ok && intr_ok && len_ok && sc_ref > sc_base + 0.5 {
+                let added_fs = refined.frameshifts.len().saturating_sub(baseline.frameshifts.len());
+                let added_intr = refined.introns.len().saturating_sub(baseline.introns.len());
+                let parsimony_margin = 0.5f32
+                    + 6.0 * (added_fs as f32)
+                    + if gcode.id != 6 && rec_cod < 10 {
+                        4.5 * (added_intr as f32)
+                    } else {
+                        0.0
+                    };
+
+                if fs_ok && intr_ok && len_ok && sc_ref > sc_base + parsimony_margin {
                     let len_diff = refined.codons.len().abs_diff(baseline.codons.len());
                     let big_gain = len_diff * 10 > baseline.codons.len().max(1)
                         || refined.frameshifts.len() > baseline.frameshifts.len()

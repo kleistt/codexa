@@ -1,8 +1,9 @@
 use crate::genetic_code::{CodonSpan, NUM_AA};
 use crate::models::vtml_lg::LG_PI;
 
-/// Default structural gap-open prior amplitude `gamma_struct` (v0.2 Spec 1 §4.2).
-pub const DEFAULT_GAMMA_STRUCT: f32 = 0.45;
+/// Default structural gap-open prior amplitude `gamma_struct` (v0.3: 0.0 calibrated on `benchmarks/dev_cal/`,
+/// with opt-in `--struct-gamma 0.45` preserved for structural-prior ablations).
+pub const DEFAULT_GAMMA_STRUCT: f32 = 0.0;
 
 // ============================================================================
 // CODEXA v0.2 Physical Scales in Canonical BLOSUM/LG Order:

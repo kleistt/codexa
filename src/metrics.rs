@@ -255,40 +255,46 @@ pub struct SanityChecks {
     pub notes: Vec<String>,
 }
 
-/// Complete CODEXA Score v2 evaluation report (100% deterministic, zero reference masking
-/// on primary `e2e_*` metrics).
+/// Complete CODEXA Score v2.1 evaluation report (100% deterministic, zero reference masking
+/// on primary `e2e_*` metrics, `None`/`null` for undefined `0/0` regimes such as `N=1` pairwise
+/// SP or intron-free `splice_junction`).
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct ScoreV2Report {
     pub schema_version: String,
     pub n_seqs: usize,
-    // Primary End-to-End (UNMASKED) metrics
-    pub e2e_nt_sp: MetricF1,
-    pub e2e_hom_sp: MetricF1,
-    pub e2e_codon_sp: MetricF1,
-    pub e2e_tc_full: f64,
-    pub e2e_tc_full_f1: f64,
-    pub e2e_tc_ge2: f64,
-    pub e2e_tc_ge2_f1: f64,
+    // Primary End-to-End (UNMASKED) metrics (`None` when `n_seqs < 2`)
+    pub e2e_nt_sp: Option<MetricF1>,
+    pub e2e_hom_sp: Option<MetricF1>,
+    pub e2e_codon_sp: Option<MetricF1>,
+    pub e2e_tc_full: Option<f64>,
+    pub e2e_tc_full_f1: Option<f64>,
+    pub e2e_tc_ge2: Option<f64>,
+    pub e2e_tc_ge2_f1: Option<f64>,
     pub e2e_frame_pres: f64,
-    // Diagnostic Conditional metrics (explicitly prefixed `cond_true_cds_*`)
-    pub cond_true_cds_nt_sp: MetricF1,
-    pub cond_true_cds_codon_sp: MetricF1,
+    // Diagnostic Conditional metrics (explicitly prefixed `cond_true_cds_*`; `None` when `n_seqs < 2`)
+    pub cond_true_cds_nt_sp: Option<MetricF1>,
+    pub cond_true_cds_codon_sp: Option<MetricF1>,
     // Gene Discovery metrics
     pub disc_nt: MetricF1,
     pub exon_strict: MetricF1,
     pub exon_stop_tol: MetricF1,
-    pub splice_junction: MetricF1,
+    /// Splice-junction precision/recall/F1 (`None` when `ref_intron_count == 0` to prevent `0/0 -> 1.0` inflation).
+    pub splice_junction: Option<MetricF1>,
+    pub ref_intron_count: usize,
+    pub pred_intron_count: usize,
+    pub fp_intron_count: usize,
     pub start_exact_acc: f64,
     pub stop_exact_acc: f64,
     pub strand_acc: f64,
     pub gene_exact_acc: f64,
     pub in_frame_codon: MetricF1,
-    // Frameshift metrics
-    pub fs_pos_f1_d0: MetricF1,
-    pub fs_pos_f1_d2: MetricF1,
-    pub fs_class_acc: f64,
+    // Frameshift metrics (`None` when `ref_fs_count == 0` to prevent `0/0 -> 1.0` inflation)
+    pub fs_pos_f1_d0: Option<MetricF1>,
+    pub fs_pos_f1_d2: Option<MetricF1>,
+    pub fs_class_acc: Option<f64>,
     pub ref_fs_count: usize,
     pub pred_fs_count: usize,
+    pub fp_fs_count: usize,
     pub sanity_checks: SanityChecks,
 }
 
@@ -1294,90 +1300,124 @@ pub fn score_v2(
         }
     }
 
-    let e2e_nt_sp = MetricF1::from_counts(tp_nt_pairs, pred_nt_pairs, ref_nt_pairs);
-    let e2e_hom_sp = MetricF1::from_counts(tp_nt_pairs + tp_hom_gaps, pred_hom_total, ref_hom_total);
-    let cond_true_cds_nt_sp = MetricF1::from_counts(tp_nt_pairs, pred_nt_pairs_cond, ref_nt_pairs);
     let disc_nt = MetricF1::from_counts(tp_disc_nt, pred_real_nt_total, ref_real_nt_total);
     let in_frame_codon = MetricF1::from_counts(tp_in_frame_nt, pred_real_nt_total, ref_real_nt_total);
 
-    let tp_tc_full = ref_cols_full.intersection(&pred_cols_full).count();
-    let tc_full_m = MetricF1::from_counts(tp_tc_full, pred_cols_full.len(), ref_cols_full.len());
-    let e2e_tc_full = if ref_cols_full.is_empty() {
-        if pred_cols_full.is_empty() {
-            1.0
-        } else {
-            0.0
-        }
-    } else {
-        tc_full_m.recall
-    };
-    let e2e_tc_full_f1 = tc_full_m.f1;
+    let (
+        e2e_nt_sp,
+        e2e_hom_sp,
+        cond_true_cds_nt_sp,
+        e2e_tc_full,
+        e2e_tc_full_f1,
+        e2e_tc_ge2,
+        e2e_tc_ge2_f1,
+    ) = if n_seqs >= 2 {
+        let nt_sp = MetricF1::from_counts(tp_nt_pairs, pred_nt_pairs, ref_nt_pairs);
+        let hom_sp = MetricF1::from_counts(tp_nt_pairs + tp_hom_gaps, pred_hom_total, ref_hom_total);
+        let cond_nt = MetricF1::from_counts(tp_nt_pairs, pred_nt_pairs_cond, ref_nt_pairs);
 
-    let tp_tc_ge2 = ref_cols_ge2.intersection(&pred_cols_ge2).count();
-    let tc_ge2_m = MetricF1::from_counts(tp_tc_ge2, pred_cols_ge2.len(), ref_cols_ge2.len());
-    let e2e_tc_ge2 = if ref_cols_ge2.is_empty() {
-        if pred_cols_ge2.is_empty() {
-            1.0
+        let tp_tc_full = ref_cols_full.intersection(&pred_cols_full).count();
+        let tc_full_m = MetricF1::from_counts(tp_tc_full, pred_cols_full.len(), ref_cols_full.len());
+        let tc_full = if ref_cols_full.is_empty() {
+            if pred_cols_full.is_empty() {
+                1.0
+            } else {
+                0.0
+            }
         } else {
-            0.0
-        }
+            tc_full_m.recall
+        };
+
+        let tp_tc_ge2 = ref_cols_ge2.intersection(&pred_cols_ge2).count();
+        let tc_ge2_m = MetricF1::from_counts(tp_tc_ge2, pred_cols_ge2.len(), ref_cols_ge2.len());
+        let tc_ge2 = if ref_cols_ge2.is_empty() {
+            if pred_cols_ge2.is_empty() {
+                1.0
+            } else {
+                0.0
+            }
+        } else {
+            tc_ge2_m.recall
+        };
+
+        (
+            Some(nt_sp),
+            Some(hom_sp),
+            Some(cond_nt),
+            Some(tc_full),
+            Some(tc_full_m.f1),
+            Some(tc_ge2),
+            Some(tc_ge2_m.f1),
+        )
     } else {
-        tc_ge2_m.recall
+        (None, None, None, None, None, None, None)
     };
-    let e2e_tc_ge2_f1 = tc_ge2_m.f1;
 
     // 6. Codon-level Pairwise SP (`e2e_codon_sp` and `cond_true_cds_codon_sp`) using
     //    `[Option<i64>; 3]` signed coordinates per codon token (non-fabricating pad handling).
-    let ref_codon_cols = (ref_ncols + 2) / 3;
-    let pred_codon_cols = (pred_ncols + 2) / 3;
+    let (e2e_codon_sp, cond_true_cds_codon_sp) = if n_seqs >= 2 {
+        let ref_codon_cols = (ref_ncols + 2) / 3;
+        let pred_codon_cols = (pred_ncols + 2) / 3;
 
-    let mut ref_codon_to_col: Vec<BTreeMap<CodonCellKey, u32>> = vec![BTreeMap::new(); n_seqs];
-    let mut ref_codon_pairs = 0usize;
-    for rck in 0..ref_codon_cols {
-        let mut k = 0usize;
-        for sidx in 0..n_seqs {
-            if let Some(cell) = codon_cell_at(&ref_proj[sidx].cols, rck * 3, ref_ncols) {
-                ref_codon_to_col[sidx].insert(cell, rck as u32);
-                k += 1;
+        let mut ref_codon_to_col: Vec<BTreeMap<CodonCellKey, u32>> = vec![BTreeMap::new(); n_seqs];
+        let mut ref_codon_pairs = 0usize;
+        for rck in 0..ref_codon_cols {
+            let mut k = 0usize;
+            for sidx in 0..n_seqs {
+                if let Some(cell) = codon_cell_at(&ref_proj[sidx].cols, rck * 3, ref_ncols) {
+                    ref_codon_to_col[sidx].insert(cell, rck as u32);
+                    k += 1;
+                }
+            }
+            if k >= 2 {
+                ref_codon_pairs += k * (k - 1) / 2;
             }
         }
-        if k >= 2 {
-            ref_codon_pairs += k * (k - 1) / 2;
-        }
-    }
 
-    let mut pred_codon_pairs = 0usize;
-    let mut pred_codon_pairs_cond = 0usize;
-    let mut tp_codon_pairs = 0usize;
-    for pck in 0..pred_codon_cols {
-        let mut k = 0usize;
-        let mut k_cond = 0usize;
-        let mut rck_counts: BTreeMap<u32, usize> = BTreeMap::new();
-        for sidx in 0..n_seqs {
-            if let Some(cell) = codon_cell_at(&pred_proj[sidx].cols, pck * 3, pred_ncols) {
-                k += 1;
-                if let Some(&rck) = ref_codon_to_col[sidx].get(&cell) {
-                    k_cond += 1;
-                    *rck_counts.entry(rck).or_insert(0) += 1;
+        let mut pred_codon_pairs = 0usize;
+        let mut pred_codon_pairs_cond = 0usize;
+        let mut tp_codon_pairs = 0usize;
+        for pck in 0..pred_codon_cols {
+            let mut k = 0usize;
+            let mut k_cond = 0usize;
+            let mut rck_counts: BTreeMap<u32, usize> = BTreeMap::new();
+            for sidx in 0..n_seqs {
+                if let Some(cell) = codon_cell_at(&pred_proj[sidx].cols, pck * 3, pred_ncols) {
+                    k += 1;
+                    if let Some(&rck) = ref_codon_to_col[sidx].get(&cell) {
+                        k_cond += 1;
+                        *rck_counts.entry(rck).or_insert(0) += 1;
+                    }
+                }
+            }
+            if k >= 2 {
+                pred_codon_pairs += k * (k - 1) / 2;
+            }
+            if k_cond >= 2 {
+                pred_codon_pairs_cond += k_cond * (k_cond - 1) / 2;
+            }
+            for (_, m) in rck_counts {
+                if m >= 2 {
+                    tp_codon_pairs += m * (m - 1) / 2;
                 }
             }
         }
-        if k >= 2 {
-            pred_codon_pairs += k * (k - 1) / 2;
-        }
-        if k_cond >= 2 {
-            pred_codon_pairs_cond += k_cond * (k_cond - 1) / 2;
-        }
-        for (_, m) in rck_counts {
-            if m >= 2 {
-                tp_codon_pairs += m * (m - 1) / 2;
-            }
-        }
-    }
 
-    let e2e_codon_sp = MetricF1::from_counts(tp_codon_pairs, pred_codon_pairs, ref_codon_pairs);
-    let cond_true_cds_codon_sp =
-        MetricF1::from_counts(tp_codon_pairs, pred_codon_pairs_cond, ref_codon_pairs);
+        (
+            Some(MetricF1::from_counts(
+                tp_codon_pairs,
+                pred_codon_pairs,
+                ref_codon_pairs,
+            )),
+            Some(MetricF1::from_counts(
+                tp_codon_pairs,
+                pred_codon_pairs_cond,
+                ref_codon_pairs,
+            )),
+        )
+    } else {
+        (None, None)
+    };
 
     // 7. Gene Discovery Metrics (Exon strict & stop-tolerant, Splice Junction, Start, Stop, Strand, Gene Exact).
     let mut ref_exons_total = 0usize;
@@ -1529,8 +1569,18 @@ pub fn score_v2(
     let exon_strict = MetricF1::from_counts(tp_exon_strict, pred_exons_total, ref_exons_total);
     let exon_stop_tol = MetricF1::from_counts(tp_exon_stop_tol, pred_exons_total, ref_exons_total);
     let tp_introns = ref_introns_set.intersection(&pred_introns_set).count();
-    let splice_junction =
-        MetricF1::from_counts(tp_introns, pred_introns_set.len(), ref_introns_set.len());
+    let ref_intron_count = ref_introns_set.len();
+    let pred_intron_count = pred_introns_set.len();
+    let fp_intron_count = pred_intron_count.saturating_sub(tp_introns);
+    let splice_junction = if ref_intron_count > 0 {
+        Some(MetricF1::from_counts(
+            tp_introns,
+            pred_intron_count,
+            ref_intron_count,
+        ))
+    } else {
+        None
+    };
 
     let denom_genes = n_ref_genes.max(1) as f64;
     let strand_acc = if n_ref_genes == 0 {
@@ -1554,7 +1604,7 @@ pub fn score_v2(
         gene_exact_ok as f64 / denom_genes
     };
 
-    // 8. Frameshift Localization & 4-Class {+1, +2, -1, -2} Bipartite Matching.
+    // 8. Frameshift Localization & 4-Class {+1, +2, -1, -2} Maximum-Cardinality Bipartite Matching.
     let mut ref_fs_count = 0usize;
     let mut pred_fs_count = 0usize;
     let mut tp_fs_d0 = 0usize;
@@ -1598,14 +1648,23 @@ pub fn score_v2(
         pos_matched_d2 += max_bipartite_matching(rfs.len(), pfs.len(), &adj_pos);
     }
 
-    let fs_pos_f1_d0 = MetricF1::from_counts(tp_fs_d0, pred_fs_count, ref_fs_count);
-    let fs_pos_f1_d2 = MetricF1::from_counts(tp_fs_d2, pred_fs_count, ref_fs_count);
-    let fs_class_acc = if pos_matched_d2 > 0 {
-        (tp_fs_d2 as f64 / pos_matched_d2 as f64).min(1.0)
-    } else if ref_fs_count == 0 && pred_fs_count == 0 {
-        1.0
+    let fp_fs_count = pred_fs_count.saturating_sub(tp_fs_d2);
+    let fs_pos_f1_d0 = if ref_fs_count > 0 {
+        Some(MetricF1::from_counts(tp_fs_d0, pred_fs_count, ref_fs_count))
     } else {
-        0.0
+        None
+    };
+    let fs_pos_f1_d2 = if ref_fs_count > 0 {
+        Some(MetricF1::from_counts(tp_fs_d2, pred_fs_count, ref_fs_count))
+    } else {
+        None
+    };
+    let fs_class_acc = if ref_fs_count == 0 {
+        None
+    } else if pos_matched_d2 > 0 {
+        Some((tp_fs_d2 as f64 / pos_matched_d2 as f64).min(1.0))
+    } else {
+        Some(0.0)
     };
 
     // 9. Format sanity check (`gap_len % 3 == 0` demoted from headline to sanity_checks).
@@ -1623,7 +1682,7 @@ pub fn score_v2(
     }
 
     Ok(ScoreV2Report {
-        schema_version: "codexa-score-v2".to_string(),
+        schema_version: "codexa-score-v2.1".to_string(),
         n_seqs,
         e2e_nt_sp,
         e2e_hom_sp,
@@ -1639,6 +1698,9 @@ pub fn score_v2(
         exon_strict,
         exon_stop_tol,
         splice_junction,
+        ref_intron_count,
+        pred_intron_count,
+        fp_intron_count,
         start_exact_acc,
         stop_exact_acc,
         strand_acc,
@@ -1649,6 +1711,7 @@ pub fn score_v2(
         fs_class_acc,
         ref_fs_count,
         pred_fs_count,
+        fp_fs_count,
         sanity_checks: sanity,
     })
 }
@@ -1704,13 +1767,22 @@ mod tests {
         let rep = score_v2(&raw, &msa, Some(&ref_gff), &msa, Some(&ref_gff), &cfg).unwrap();
         assert!(rep.sanity_checks.tamper_passed);
         assert!(rep.sanity_checks.stop_codon_reconciled);
-        assert!((rep.e2e_nt_sp.f1 - 1.0).abs() < 1e-12);
-        assert!((rep.e2e_hom_sp.f1 - 1.0).abs() < 1e-12);
-        assert!((rep.e2e_codon_sp.f1 - 1.0).abs() < 1e-12);
-        assert!((rep.e2e_tc_full - 1.0).abs() < 1e-12);
+        assert!((rep.e2e_nt_sp.unwrap().f1 - 1.0).abs() < 1e-12);
+        assert!((rep.e2e_hom_sp.unwrap().f1 - 1.0).abs() < 1e-12);
+        assert!((rep.e2e_codon_sp.unwrap().f1 - 1.0).abs() < 1e-12);
+        assert!((rep.e2e_tc_full.unwrap() - 1.0).abs() < 1e-12);
+        assert!((rep.e2e_tc_ge2_f1.unwrap() - 1.0).abs() < 1e-12);
         assert!((rep.disc_nt.f1 - 1.0).abs() < 1e-12);
         assert!((rep.gene_exact_acc - 1.0).abs() < 1e-12);
         assert!((rep.in_frame_codon.f1 - 1.0).abs() < 1e-12);
+        // Intron-free & FS-free cohorts must report None (never 0/0 -> 1.0 inflation!)
+        assert!(rep.splice_junction.is_none());
+        assert_eq!(rep.ref_intron_count, 0);
+        assert_eq!(rep.pred_intron_count, 0);
+        assert_eq!(rep.fp_intron_count, 0);
+        assert!(rep.fs_pos_f1_d2.is_none());
+        assert!(rep.fs_class_acc.is_none());
+        assert_eq!(rep.fp_fs_count, 0);
 
         // Strict stop policy rejects 3-bp length discrepancy as Tamper.
         let strict_cfg = ScoreV2Config {
@@ -1771,10 +1843,10 @@ mod tests {
             &ScoreV2Config::default(),
         )
         .unwrap();
-        assert!((rep.e2e_nt_sp.f1 - 1.0).abs() < 1e-12);
-        assert!(rep.e2e_hom_sp.recall < 0.85);
-        assert!(rep.e2e_hom_sp.precision < 0.85);
-        assert!(rep.e2e_tc_full < 0.80);
+        assert!((rep.e2e_nt_sp.unwrap().f1 - 1.0).abs() < 1e-12);
+        assert!(rep.e2e_hom_sp.unwrap().recall < 0.85);
+        assert!(rep.e2e_hom_sp.unwrap().precision < 0.85);
+        assert!(rep.e2e_tc_full.unwrap() < 0.80);
         assert!((rep.start_exact_acc - 0.0).abs() < 1e-12);
     }
 
@@ -1853,12 +1925,13 @@ mod tests {
         .unwrap();
         assert!(rep.sanity_checks.tamper_passed);
         assert_eq!(rep.sanity_checks.pad_slots_excluded, 3);
-        assert!((rep.e2e_codon_sp.f1 - 1.0).abs() < 1e-12);
-        assert!((rep.fs_pos_f1_d0.f1 - 1.0).abs() < 1e-12);
-        assert!((rep.fs_pos_f1_d2.f1 - 1.0).abs() < 1e-12);
-        assert!((rep.fs_class_acc - 1.0).abs() < 1e-12);
+        assert!((rep.e2e_codon_sp.unwrap().f1 - 1.0).abs() < 1e-12);
+        assert!((rep.fs_pos_f1_d0.unwrap().f1 - 1.0).abs() < 1e-12);
+        assert!((rep.fs_pos_f1_d2.unwrap().f1 - 1.0).abs() < 1e-12);
+        assert!((rep.fs_class_acc.unwrap() - 1.0).abs() < 1e-12);
         assert_eq!(rep.ref_fs_count, 4);
         assert_eq!(rep.pred_fs_count, 4);
+        assert_eq!(rep.fp_fs_count, 0);
     }
 
     #[test]
@@ -1899,9 +1972,10 @@ mod tests {
         assert!((rep.strand_acc - 1.0).abs() < 1e-12);
         assert!((rep.disc_nt.recall - 1.0).abs() < 1e-12);
         assert!(rep.disc_nt.precision < 0.70);
-        assert!(rep.e2e_nt_sp.precision < 0.70);
+        assert!(rep.e2e_nt_sp.unwrap().precision < 0.70);
 
-        // N = 1 single-sequence evaluation
+        // N = 1 single-sequence evaluation: pairwise/column metrics MUST be None (C2 fix),
+        // while single-sequence discovery metrics remain exact.
         let raw_n1 = vec![("s1".to_string(), s1)];
         let msa_n1 = vec![("s1".to_string(), b"ATGAAAGGGTTT".to_vec())];
         let gff_n1 = vec![mk_gene("s1", Strand::Plus, vec![(4, 18)], vec![], Some(true))];
@@ -1915,7 +1989,12 @@ mod tests {
         )
         .unwrap();
         assert_eq!(rep_n1.n_seqs, 1);
-        assert!((rep_n1.e2e_tc_full - 1.0).abs() < 1e-12);
+        assert!(rep_n1.e2e_nt_sp.is_none());
+        assert!(rep_n1.e2e_hom_sp.is_none());
+        assert!(rep_n1.e2e_codon_sp.is_none());
+        assert!(rep_n1.e2e_tc_full.is_none());
+        assert!(rep_n1.e2e_tc_ge2_f1.is_none());
+        assert!(rep_n1.splice_junction.is_none());
         assert!((rep_n1.disc_nt.f1 - 1.0).abs() < 1e-12);
     }
 }

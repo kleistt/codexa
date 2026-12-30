@@ -1,6 +1,6 @@
 use clap::{Parser, Subcommand, ValueEnum};
 use codexa::align::{
-    align_discovered_genes_v2, AlignConfigV2, CtmcFitMode, ObjectivePreset,
+    align_discovered_genes_v2_with_raw, AlignConfigV2, CtmcFitMode, ObjectivePreset,
 };
 use codexa::discovery::{discover_genes_v2, DiscoveryConfigV2, DiscoveryMode};
 use codexa::genetic_code::{FsChar, GeneticCode, Strand};
@@ -13,14 +13,14 @@ use codexa::metrics::{score_alignment, score_v2, ScoreV2Config, ScoreV2Error, St
 use codexa::models::codon_ctmc::SynMode;
 use std::fs::File;
 use std::io::BufWriter;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::time::Instant;
 
 #[derive(Parser)]
 #[command(
     name = "codexa",
-    version = "0.2.0",
-    about = "CODEXA v0.2: Comparative Discovery of Exons & Dual-Alphabet Phylogenetic Alignment"
+    version = "0.3.0",
+    about = "CODEXA v0.3: Comparative Discovery of Exons & Dual-Alphabet Phylogenetic Alignment"
 )]
 struct Cli {
     #[command(subcommand)]
@@ -208,8 +208,8 @@ enum Commands {
         #[arg(long, default_value_t = 1.0)]
         beta: f64,
 
-        /// Rose/DSSP structural boundary gap-open amplitude gamma_struct (0.0 disables)
-        #[arg(long, alias = "struct-gap-mod", default_value_t = 0.45)]
+        /// Rose/DSSP structural boundary gap-open amplitude gamma_struct (default 0.0 calibrated on dev_cal; e.g. 0.45 enables)
+        #[arg(long, alias = "struct-gap-mod", default_value_t = 0.0)]
         struct_gamma: f32,
 
         /// Optional ablation-only structural emission weight (default 0.0 = disabled)
@@ -394,6 +394,23 @@ fn write_alignment(
     }
 }
 
+fn cluster_sibling_path(path: &Path, cid: usize) -> PathBuf {
+    let parent = path.parent();
+    let stem = path
+        .file_stem()
+        .and_then(|s| s.to_str())
+        .unwrap_or("codexa");
+    let ext = path.extension().and_then(|e| e.to_str());
+    let file_name = match ext {
+        Some(e) if !e.is_empty() => format!("{}.cluster_{}.{}", stem, cid, e),
+        _ => format!("{}.cluster_{}", stem, cid),
+    };
+    match parent {
+        Some(p) if !p.as_os_str().is_empty() => p.join(file_name),
+        _ => PathBuf::from(file_name),
+    }
+}
+
 enum CliError {
     General(String),
     Tamper(String),
@@ -473,6 +490,7 @@ fn run(cli: Cli) -> Result<(), CliError> {
             let t0 = Instant::now();
             let gcode = GeneticCode::from_id(table)?;
             let records = read_fasta(&input)?;
+            let raw_slices: Vec<&[u8]> = records.iter().map(|r| r.seq.as_slice()).collect();
 
             let d_cfg = DiscoveryConfigV2 {
                 mode: mode.into(),
@@ -481,6 +499,7 @@ fn run(cli: Cli) -> Result<(), CliError> {
                 } else {
                     !no_frameshifts
                 },
+                force_frameshifts,
                 allow_splicing: !no_splicing,
                 allow_u12: !no_u12,
                 min_intron_len: min_intron,
@@ -522,7 +541,12 @@ fn run(cli: Cli) -> Result<(), CliError> {
             a_cfg.include_terminal_stop = include_terminal_stop;
 
             let t_aln = Instant::now();
-            let result = align_discovered_genes_v2(&disc.genes, &gcode, &a_cfg);
+            let result = align_discovered_genes_v2_with_raw(
+                &disc.genes,
+                &gcode,
+                &a_cfg,
+                Some(&raw_slices),
+            );
             let alignment_ms = t_aln.elapsed().as_millis() as u64;
             let total_ms = t0.elapsed().as_millis() as u64;
 
@@ -550,16 +574,10 @@ fn run(cli: Cli) -> Result<(), CliError> {
                     }
                 }
             }
+            // Primary outputs (MSA, GFF3, report) strictly match cluster 0 so paired files
+            // always satisfy 1-to-1 coordinate/sequence verification under `codexa score`.
             if let Some(p) = &out_gff {
-                if multi_gene && !disc.extra_gene_clusters.is_empty() {
-                    let mut all_genes = disc.genes.clone();
-                    for cl in &disc.extra_gene_clusters {
-                        all_genes.extend(cl.iter().cloned());
-                    }
-                    write_gff3(p, &all_genes)?;
-                } else {
-                    write_gff3(p, &disc.genes)?;
-                }
+                write_gff3(p, &disc.genes)?;
             }
             if let Some(p) = &out_report {
                 let rep = DiagnosticReport {
@@ -584,6 +602,78 @@ fn run(cli: Cli) -> Result<(), CliError> {
                 write_json_report(p, &rep)?;
             }
 
+            // Under `--multi-gene`, emit aligned sibling files `<stem>.cluster_<k>.<ext>` for
+            // every secondary orthologous cluster so MSA, GFF3, and report stay 100% consistent.
+            if multi_gene && !disc.extra_gene_clusters.is_empty() {
+                let seq_by_id: std::collections::BTreeMap<&str, &[u8]> = records
+                    .iter()
+                    .map(|r| (r.id.as_str(), r.seq.as_slice()))
+                    .collect();
+                for (idx, cl_genes) in disc.extra_gene_clusters.iter().enumerate() {
+                    if cl_genes.is_empty() {
+                        continue;
+                    }
+                    let cid = idx + 1;
+                    let cl_raws: Vec<&[u8]> = cl_genes
+                        .iter()
+                        .map(|g| seq_by_id.get(g.seq_id.as_str()).copied().unwrap_or(&[]))
+                        .collect();
+                    let cl_t0 = Instant::now();
+                    let cl_res = align_discovered_genes_v2_with_raw(
+                        cl_genes,
+                        &gcode,
+                        &a_cfg,
+                        Some(&cl_raws),
+                    );
+                    let cl_aln_ms = cl_t0.elapsed().as_millis() as u64;
+                    if let Some(p) = &out_codon {
+                        let cp = cluster_sibling_path(p, cid);
+                        write_alignment(
+                            &cp,
+                            &cl_res.codon_entries,
+                            format,
+                            Some(&cl_res.column_confidence),
+                        )?;
+                    }
+                    if let Some(p) = &out_aa {
+                        let cp = cluster_sibling_path(p, cid);
+                        write_alignment(
+                            &cp,
+                            &cl_res.aa_entries,
+                            format,
+                            Some(&cl_res.column_confidence),
+                        )?;
+                    }
+                    if let Some(p) = &out_gff {
+                        let cp = cluster_sibling_path(p, cid);
+                        write_gff3(&cp, cl_genes)?;
+                    }
+                    if let Some(p) = &out_report {
+                        let cp = cluster_sibling_path(p, cid);
+                        let cl_rep = DiagnosticReport {
+                            num_sequences: cl_genes.len(),
+                            mode_detected: disc.mode_detected.clone(),
+                            aligned_codons: cl_res.msa.num_cols(),
+                            aligned_nucleotides: cl_res.msa.num_cols() * 3,
+                            mean_column_confidence: cl_res.mean_column_confidence,
+                            column_confidence: cl_res.column_confidence.clone(),
+                            runtime_ms: discovery_ms + cl_aln_ms,
+                            discovery_ms,
+                            alignment_ms: cl_aln_ms,
+                            global_expected_accuracy: cl_res.global_expected_accuracy,
+                            scaling_tier: cl_res.scaling_tier.clone(),
+                            n_pairs_computed: cl_res.n_pairs_computed,
+                            kappa: cl_res.ctmc_params.kappa,
+                            omega: cl_res.ctmc_params.omega,
+                            f_ns: cl_res.ctmc_params.f_ns,
+                            n_clusters: disc.n_clusters,
+                            genes: cl_genes.iter().map(GeneSummary::from).collect(),
+                        };
+                        write_json_report(&cp, &cl_rep)?;
+                    }
+                }
+            }
+
             if !quiet {
                 let total_introns: usize = disc.genes.iter().map(|g| g.introns.len()).sum();
                 let total_fs: usize = disc.genes.iter().map(|g| g.frameshifts.len()).sum();
@@ -593,7 +683,7 @@ fn run(cli: Cli) -> Result<(), CliError> {
                     .filter(|g| g.strand == Strand::Minus)
                     .count();
                 eprintln!(
-                    "[CODEXA v0.2] seqs={} mode={} tier={} cols={} codons ({} nt) kappa={:.2} omega={:.3} introns={} fs={} revcomp={} conf={:.3} time={}ms (disc={}ms, aln={}ms)",
+                    "[CODEXA v0.3] seqs={} mode={} tier={} cols={} codons ({} nt) kappa={:.2} omega={:.3} introns={} fs={} revcomp={} conf={:.3} time={}ms (disc={}ms, aln={}ms)",
                     disc.genes.len(),
                     disc.mode_detected,
                     result.scaling_tier,
@@ -639,6 +729,7 @@ fn run(cli: Cli) -> Result<(), CliError> {
             let d_cfg = DiscoveryConfigV2 {
                 mode: mode.into(),
                 allow_frameshifts: !no_frameshifts,
+                force_frameshifts: false,
                 allow_splicing: !no_splicing,
                 allow_u12: !no_u12,
                 min_intron_len: min_intron,
@@ -649,9 +740,23 @@ fn run(cli: Cli) -> Result<(), CliError> {
                 pass1_only: discovery_pass1_only,
             };
             let disc = discover_genes_v2(&records, &gcode, &d_cfg);
-            if multi_gene && !disc.extra_gene_clusters.is_empty() {
-                let mut all_genes = disc.genes.clone();
-                for cl in &disc.extra_gene_clusters {
+            let has_extra = multi_gene && !disc.extra_gene_clusters.is_empty();
+            let all_clusters: Vec<(usize, &[codexa::genetic_code::DiscoveredGene])> = if has_extra {
+                let mut v: Vec<(usize, &[codexa::genetic_code::DiscoveredGene])> =
+                    vec![(0, disc.genes.as_slice())];
+                for (i, cl) in disc.extra_gene_clusters.iter().enumerate() {
+                    if !cl.is_empty() {
+                        v.push((i + 1, cl.as_slice()));
+                    }
+                }
+                v
+            } else {
+                vec![(0, disc.genes.as_slice())]
+            };
+
+            if has_extra {
+                let mut all_genes = Vec::new();
+                for (_, cl) in &all_clusters {
                     all_genes.extend(cl.iter().cloned());
                 }
                 write_gff3(&out_gff, &all_genes)?;
@@ -659,24 +764,36 @@ fn run(cli: Cli) -> Result<(), CliError> {
                 write_gff3(&out_gff, &disc.genes)?;
             }
             if let Some(p) = &out_aa {
-                let entries: Vec<(String, String)> = disc
-                    .genes
-                    .iter()
-                    .map(|g| (g.seq_id.clone(), g.aa_string_with_mode(&gcode, fs_char_mode)))
-                    .collect();
+                let mut entries: Vec<(String, String)> = Vec::new();
+                for &(cid, cl) in &all_clusters {
+                    for g in cl {
+                        let hdr = if has_extra {
+                            format!("{}|cluster_{}", g.seq_id, cid)
+                        } else {
+                            g.seq_id.clone()
+                        };
+                        entries.push((hdr, g.aa_string_with_mode(&gcode, fs_char_mode)));
+                    }
+                }
                 write_fasta_strings(p, &entries, 80)?;
             }
             if let Some(p) = &out_cds {
-                let entries: Vec<(String, String)> = disc
-                    .genes
-                    .iter()
-                    .map(|g| (g.seq_id.clone(), g.cds_string_with_mode(fs_char_mode)))
-                    .collect();
+                let mut entries: Vec<(String, String)> = Vec::new();
+                for &(cid, cl) in &all_clusters {
+                    for g in cl {
+                        let hdr = if has_extra {
+                            format!("{}|cluster_{}", g.seq_id, cid)
+                        } else {
+                            g.seq_id.clone()
+                        };
+                        entries.push((hdr, g.cds_string_with_mode(fs_char_mode)));
+                    }
+                }
                 write_fasta_strings(p, &entries, 80)?;
             }
             if !quiet {
                 eprintln!(
-                    "[CODEXA v0.2 discover] seqs={} mode={} clusters={} time={}ms",
+                    "[CODEXA v0.3 discover] seqs={} mode={} clusters={} time={}ms",
                     disc.genes.len(),
                     disc.mode_detected,
                     disc.n_clusters,

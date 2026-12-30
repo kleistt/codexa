@@ -520,13 +520,13 @@ pub fn banded_lg_viterbi_align_obs(
 }
 
 /// Selects up to `R <= 8` informative MST branches spanning median divergence, aligns them
-/// with fast banded 20x20 LG Viterbi (`< 3 ms`), and returns exact unambiguous sense-codon
-/// pairs `(u_sense, v_sense)` in deterministic canonical order.
-pub fn extract_mst_codon_pairs(
+/// with fast banded 20x20 LG Viterbi (`< 3 ms`), and returns per-branch exact unambiguous
+/// sense-codon pair tables `(u_sense, v_sense)` in deterministic canonical order.
+pub fn extract_mst_codon_pairs_grouped(
     genes: &[DiscoveredGene],
     gcode: &GeneticCode,
     kmer_dists: &[f64],
-) -> Vec<(u8, u8)> {
+) -> Vec<Vec<(u8, u8)>> {
     let n = genes.len();
     if n < 2 {
         return Vec::new();
@@ -590,15 +590,26 @@ pub fn extract_mst_codon_pairs(
         })
         .collect();
 
-    let total: usize = per_edge_pairs.iter().map(|v| v.len()).sum();
+    per_edge_pairs
+}
+
+/// Flattened compatibility wrapper returning pooled MST codon pairs.
+pub fn extract_mst_codon_pairs(
+    genes: &[DiscoveredGene],
+    gcode: &GeneticCode,
+    kmer_dists: &[f64],
+) -> Vec<(u8, u8)> {
+    let grouped = extract_mst_codon_pairs_grouped(genes, gcode, kmer_dists);
+    let total: usize = grouped.iter().map(|v| v.len()).sum();
     let mut out = Vec::with_capacity(total);
-    for v in per_edge_pairs {
+    for v in grouped {
         out.extend_from_slice(&v);
     }
     out
 }
 
 /// Stage 3.0 universal family evolutionary model fitter returning `(FamilyCodonModel, kmer_dists)`.
+/// Preserves per-MST-branch codon count tables for composite MAP `(kappa, omega)` estimation.
 /// Short-circuits cleanly for `N <= 1`.
 pub fn fit_family_model_stage3(
     genes: &[DiscoveredGene],
@@ -616,16 +627,16 @@ pub fn fit_family_model_stage3(
     let kmer_dists = compute_kmer_distance_matrix(genes);
     let codon_slices: Vec<&[CodonSpan]> = genes.iter().map(|g| g.codons.as_slice()).collect();
 
-    let mst_pairs = if use_table_prior_only || fixed_ctmc_params.is_some() {
+    let mst_branch_pairs = if use_table_prior_only || fixed_ctmc_params.is_some() {
         Vec::new()
     } else {
-        extract_mst_codon_pairs(genes, gcode, &kmer_dists)
+        extract_mst_codon_pairs_grouped(genes, gcode, &kmer_dists)
     };
 
-    let model = FamilyCodonModel::fit_family(
+    let model = FamilyCodonModel::fit_family_grouped(
         gcode,
         &codon_slices,
-        &mst_pairs,
+        &mst_branch_pairs,
         syn_mode,
         fixed_ctmc_params,
     );

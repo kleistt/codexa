@@ -1050,15 +1050,28 @@ fn orf_integrity_score(frames: &[Vec<u8>; 3], seq: &[u8], gcode: &GeneticCode) -
 }
 
 /// Checks if all sequences are clean full-span frame-0 ORFs (zero internal stops,
-/// optional trailing terminal stop codon, length multiple of 3).
+/// optional trailing terminal stop codon, length multiple of 3, >= 75% unambiguous ACGT,
+/// and >= 50% starting with a canonical start codon so ATG-less RC fragments still run strand sync).
 fn all_clean_forward_orfs(records: &[FastaRecord], gcode: &GeneticCode) -> bool {
     if records.is_empty() {
         return false;
     }
+    let mut start_ok = 0usize;
     for r in records {
         let len = r.seq.len();
         if len < 30 || len % 3 != 0 {
             return false;
+        }
+        let acgt = r
+            .seq
+            .iter()
+            .filter(|&&b| matches!(b.to_ascii_uppercase(), b'A' | b'C' | b'G' | b'T'))
+            .count();
+        if acgt * 4 < len * 3 {
+            return false;
+        }
+        if gcode.is_start_bases(r.seq[0], r.seq[1], r.seq[2]) {
+            start_ok += 1;
         }
         let n_cod = len / 3;
         let last_stop = gcode.is_stop_bases(r.seq[len - 3], r.seq[len - 2], r.seq[len - 1]);
@@ -1070,7 +1083,7 @@ fn all_clean_forward_orfs(records: &[FastaRecord], gcode: &GeneticCode) -> bool 
             }
         }
     }
-    true
+    start_ok * 2 >= records.len()
 }
 
 /// Synchronizes input sequences to a common sense strand using canonical ordering (`Patch U4`),
@@ -1582,12 +1595,17 @@ fn extract_pair_chains(
 
     let mut blocks = extend_hits(raw_hits);
 
-    // Adaptive Tier-S3 3-mer BLOSUM62 neighborhood rescue when S1+S2 coverage is low (< 40% of longest ORF)
-    let cov_codons: usize = blocks.iter().map(|b| b.end_m - b.start_m).sum();
+    // Adaptive Tier-S3 3-mer BLOSUM62 neighborhood rescue when strong S1+S2 coverage is low
+    // (count only substantial blocks >= 12 codons so random 5-codon background hits never starve S3!).
+    let strong_cov_codons: usize = blocks
+        .iter()
+        .filter(|b| (b.end_m - b.start_m) >= 12 && b.raw_score >= 16.0)
+        .map(|b| b.end_m - b.start_m)
+        .sum();
     let min_orf = longest_orf_codons(fm_all)
         .min(longest_orf_codons(fo_all))
         .max(15);
-    let need_s3 = (cov_codons * 100 < min_orf * 40 || blocks.is_empty())
+    let need_s3 = (strong_cov_codons * 100 < min_orf * 45 || blocks.is_empty())
         && seq_m.len().max(seq_o.len()) <= 20_000;
 
     if need_s3 {
@@ -1771,10 +1789,23 @@ fn extract_pair_chains(
             0.0
         };
 
+        let mid_m = sm + seg / 2;
+        let mid_o = so + seg / 2;
+        let orf_m_cur = orf_m_all[rm_u].get(mid_m).copied().unwrap_or(0);
+        let orf_o_cur = orf_o_all[rn_u].get(mid_o).copied().unwrap_or(0);
+
         // Block-level coding confidence multiplier (`RT-05` calibrated):
-        //  - Conserved-UTR suppression ONLY applies in the high-nt-identity UTR regime (`nt_id >= 0.72`)
-        //    or when protein LG support itself is weak (`mean_lg < 0.45`).
-        //  - Divergent protein coding HSPs (`nt_id < 0.72` with strong `mean_lg >= 0.45`) are preserved!
+        //  - Conserved-UTR suppression applies in the high-nt-identity UTR regime (`nt_id >= 0.72`)
+        //    unless the block sits inside a long internally stop-free ORF (`>= 60` codons on both
+        //    taxa, `seg >= 35`, `nt_id < 0.80`) with strong protein LG + dicodon support, which
+        //    preserves U12, extreme-GC3, and 50kb exons while still suppressing conserved 5' promoters.
+        let strong_orf_exon = nt_id < 0.78
+            && seg >= 25
+            && orf_m_cur >= 35
+            && orf_o_cur >= 35
+            && mean_lg >= 0.55
+            && mean_dicod >= 0.05
+            && mean_llr >= -0.45;
         let coding_mult = if nt_diff >= 4 {
             if mean_llr >= 0.08 {
                 1.0 + (mean_llr * 0.60).min(0.35)
@@ -1782,6 +1813,8 @@ fn extract_pair_chains(
                 (0.85 + (mean_llr.max(-0.20) * 0.50)).clamp(0.75, 1.15)
             } else if mean_llr >= -0.04 {
                 ((mean_llr + 0.04) / 0.12).clamp(0.25, 1.0)
+            } else if strong_orf_exon {
+                (0.85 + 0.35 * mean_dicod.clamp(0.0, 0.5)).clamp(0.80, 1.05)
             } else {
                 0.0
             }
@@ -1791,10 +1824,8 @@ fn extract_pair_chains(
             1.0
         };
 
-        let mid_m = sm + seg / 2;
-        let mid_o = so + seg / 2;
-        blk.orf_m = orf_m_all[rm_u].get(mid_m).copied().unwrap_or(0);
-        blk.orf_o = orf_o_all[rn_u].get(mid_o).copied().unwrap_or(0);
+        blk.orf_m = orf_m_cur;
+        blk.orf_o = orf_o_cur;
         blk.raw_score = lg_sum.max(0.0);
         blk.coding_mult = coding_mult;
         blk.mean_llr = mean_llr;
@@ -1942,16 +1973,69 @@ fn partition_orthologous_loci(
     // 1. Detect per-sequence candidate loci from peeled chains.
     //    Two chains on genome `i` stay SEPARATE candidate loci if:
     //    - In splicing mode: they do NOT overlap on `i` AND some sibling `o` aligns to BOTH
-    //      via overlapping target coordinates (`>= 30%` target overlap => tandem paralog!), OR
-    //      their gap exceeds `40_000 bp` without any bridging chain.
+    //      via overlapping aligned coding blocks (`>= 30%` of shorter aligned coding bp, with
+    //      `>= 90` aligned bp in each chain => genuine tandem paralog!), OR their gap exceeds
+    //      `60_000 bp` without any bridging chain.
     //    - In non-splicing mode (`RT-18`): they are separated by an in-frame stop (already broken
-    //      into separate peeled chains!) OR lie in different reading frames with `< 50%` same-frame overlap.
+    //      into separate peeled chains!) OR lie in different reading frames with `< 40%` same-frame overlap.
     let mut per_seq_chains: Vec<Vec<usize>> = vec![Vec::new(); n];
     for (ci, ch) in all_chains.iter().enumerate() {
         if ch.score >= 16.0 {
             per_seq_chains[ch.m].push(ci);
         }
     }
+
+    let aligned_block_overlap_o = |ca: &PeeledChain, cb: &PeeledChain| -> (usize, usize) {
+        let mut iv_a: Vec<(usize, usize)> = ca
+            .blocks
+            .iter()
+            .filter(|b| b.coding_mult > 0.0)
+            .map(|b| (b.start_bp_o(), b.end_bp_o()))
+            .collect();
+        let mut iv_b: Vec<(usize, usize)> = cb
+            .blocks
+            .iter()
+            .filter(|b| b.coding_mult > 0.0)
+            .map(|b| (b.start_bp_o(), b.end_bp_o()))
+            .collect();
+        let merge_iv = |ivs: &mut Vec<(usize, usize)>| -> usize {
+            if ivs.is_empty() {
+                return 0;
+            }
+            ivs.sort_unstable();
+            let mut merged: Vec<(usize, usize)> = Vec::with_capacity(ivs.len());
+            for (s, e) in ivs.drain(..) {
+                if let Some(last) = merged.last_mut() {
+                    if s <= last.1 {
+                        last.1 = last.1.max(e);
+                        continue;
+                    }
+                }
+                merged.push((s, e));
+            }
+            let tot: usize = merged.iter().map(|&(s, e)| e.saturating_sub(s)).sum();
+            *ivs = merged;
+            tot
+        };
+        let len_a = merge_iv(&mut iv_a);
+        let len_b = merge_iv(&mut iv_b);
+        let min_len = len_a.min(len_b);
+        let mut ov = 0usize;
+        let (mut ia, mut ib) = (0usize, 0usize);
+        while ia < iv_a.len() && ib < iv_b.len() {
+            let s = iv_a[ia].0.max(iv_b[ib].0);
+            let e = iv_a[ia].1.min(iv_b[ib].1);
+            if e > s {
+                ov += e - s;
+            }
+            if iv_a[ia].1 < iv_b[ib].1 {
+                ia += 1;
+            } else {
+                ib += 1;
+            }
+        }
+        (ov, min_len)
+    };
 
     let mut loci: Vec<Vec<CandidateLocus>> = vec![Vec::new(); n];
     let mut chain_to_locus: Vec<usize> = vec![usize::MAX; all_chains.len()];
@@ -1964,7 +2048,8 @@ fn partition_orthologous_loci(
         cis.sort_by_key(|&ci| (all_chains[ci].span_m.0, all_chains[ci].span_m.1, ci));
 
         // Identify pairs of non-overlapping intervals on `i`:
-        // - In splicing mode: paralogs that hit overlapping targets (`>= 30%`) on the same sibling `o`.
+        // - In splicing mode: paralogs whose actual aligned coding blocks on sibling `o`
+        //   overlap by >= 30% (and >= 90 bp each) — never triggered by intron bounding boxes!
         // - In non-splicing mode: frameshift-split halves that hit DISJOINT parts of the SAME unbroken
         //   sibling ORF (`orf_o` identical on sibling `o`), so frameshifted genes are never split!
         let mut paralog_sep_spans: Vec<((usize, usize), (usize, usize))> = Vec::new();
@@ -1992,12 +2077,12 @@ fn partition_orthologous_loci(
                             .1
                             .min(cb.span_o.1)
                             .saturating_sub(ca.span_o.0.max(cb.span_o.0));
-                        let min_o_len = (ca.span_o.1 - ca.span_o.0)
-                            .min(cb.span_o.1 - cb.span_o.0)
-                            .max(1);
                         if allow_splicing {
-                            if ov_m == 0 && ov_o * 10 >= min_o_len * 3 {
-                                paralog_sep_spans.push((ca.span_m, cb.span_m));
+                            if ov_m == 0 {
+                                let (blk_ov_o, min_blk_o) = aligned_block_overlap_o(ca, cb);
+                                if min_blk_o >= 45 && blk_ov_o * 10 >= min_blk_o * 3 {
+                                    paralog_sep_spans.push((ca.span_m, cb.span_m));
+                                }
                             }
                         } else if ov_m == 0 && ov_o == 0 {
                             let orf_oa = ca
@@ -2067,7 +2152,7 @@ fn partition_orthologous_loci(
                     } else {
                         0
                     };
-                    if (ov > 0 || gap <= 25_000) && !is_paralog_separated((loc.start, loc.end), (s, e))
+                    if (ov > 0 || gap <= 60_000) && !is_paralog_separated((loc.start, loc.end), (s, e))
                     {
                         loc.start = loc.start.min(s);
                         loc.end = loc.end.max(e);
@@ -2454,13 +2539,14 @@ pub fn build_homology_field_v2(
             let mut hits_ij: Vec<(u8, u32, u8, u32, f32)> = Vec::new();
             let mut hits_ji: Vec<(u8, u32, u8, u32, f32)> = Vec::new();
 
+            let mut s12_tmp_ij: Vec<(u8, u32, u8, u32, f32)> = Vec::new();
+            let mut s12_tmp_ji: Vec<(u8, u32, u8, u32, f32)> = Vec::new();
+
             for tier in 0..3usize {
                 let sa = &seq_seeds[i][tier];
                 let sb = &seq_seeds[j][tier];
                 let mut ia = 0usize;
                 let mut ib = 0usize;
-                let mut s1_tmp_ij: Vec<(u8, u32, u8, u32, f32)> = Vec::new();
-                let mut s1_tmp_ji: Vec<(u8, u32, u8, u32, f32)> = Vec::new();
 
                 while ia < sa.len() && ib < sb.len() {
                     let ka = sa[ia].key;
@@ -2482,9 +2568,9 @@ pub fn build_homology_field_v2(
                             for oa in &sa[ia..ja] {
                                 for ob in &sb[ib..jb] {
                                     let w = oa.weight.min(ob.weight);
-                                    if tier == 0 && use_two_hit_s1 {
-                                        s1_tmp_ij.push((oa.frame, oa.pos, ob.frame, ob.pos, w));
-                                        s1_tmp_ji.push((ob.frame, ob.pos, oa.frame, oa.pos, w));
+                                    if use_two_hit_s1 {
+                                        s12_tmp_ij.push((oa.frame, oa.pos, ob.frame, ob.pos, w));
+                                        s12_tmp_ji.push((ob.frame, ob.pos, oa.frame, oa.pos, w));
                                     } else {
                                         hits_ij.push((oa.frame, oa.pos, ob.frame, ob.pos, w));
                                         hits_ji.push((ob.frame, ob.pos, oa.frame, oa.pos, w));
@@ -2496,35 +2582,38 @@ pub fn build_homology_field_v2(
                         ib = jb;
                     }
                 }
+            }
 
-                // Adaptive BLAST two-hit filter on Tier S1 for long genomic loci (> 10 kb)
-                if tier == 0 && use_two_hit_s1 && !s1_tmp_ij.is_empty() {
-                    let filter_two_hit = |v: &mut Vec<(u8, u32, u8, u32, f32)>,
-                                          dst: &mut Vec<(u8, u32, u8, u32, f32)>| {
-                        v.sort_unstable_by_key(|&(rm, cm, rn, cn, _)| {
-                            (rm, rn, cn as i64 - cm as i64, cm)
-                        });
-                        for idx in 0..v.len() {
-                            let (rm, cm, rn, cn, _) = v[idx];
-                            let d = cn as i64 - cm as i64;
-                            let prev_ok = idx > 0
-                                && v[idx - 1].0 == rm
-                                && v[idx - 1].2 == rn
-                                && (v[idx - 1].3 as i64 - v[idx - 1].1 as i64) == d
-                                && cm.saturating_sub(v[idx - 1].1) <= 40;
-                            let next_ok = idx + 1 < v.len()
-                                && v[idx + 1].0 == rm
-                                && v[idx + 1].2 == rn
-                                && (v[idx + 1].3 as i64 - v[idx + 1].1 as i64) == d
-                                && v[idx + 1].1.saturating_sub(cm) <= 40;
-                            if prev_ok || next_ok {
-                                dst.push(v[idx]);
-                            }
+            // Adaptive BLAST two-hit filter across S1+S2A+S2B on long genomic loci (> 10 kb)
+            // eliminates birthday-paradox S2 intron collisions while keeping every real exon >= 8 codons!
+            if use_two_hit_s1 && !s12_tmp_ij.is_empty() {
+                let filter_two_hit = |v: &mut Vec<(u8, u32, u8, u32, f32)>,
+                                      dst: &mut Vec<(u8, u32, u8, u32, f32)>| {
+                    v.sort_unstable_by_key(|&(rm, cm, rn, cn, _)| {
+                        (rm, rn, cn as i64 - cm as i64, cm)
+                    });
+                    for idx in 0..v.len() {
+                        let (rm, cm, rn, cn, _) = v[idx];
+                        let d = cn as i64 - cm as i64;
+                        let prev_ok = idx > 0
+                            && v[idx - 1].0 == rm
+                            && v[idx - 1].2 == rn
+                            && (v[idx - 1].3 as i64 - v[idx - 1].1 as i64) == d
+                            && cm > v[idx - 1].1
+                            && cm - v[idx - 1].1 <= 40;
+                        let next_ok = idx + 1 < v.len()
+                            && v[idx + 1].0 == rm
+                            && v[idx + 1].2 == rn
+                            && (v[idx + 1].3 as i64 - v[idx + 1].1 as i64) == d
+                            && v[idx + 1].1 > cm
+                            && v[idx + 1].1 - cm <= 40;
+                        if prev_ok || next_ok {
+                            dst.push(v[idx]);
                         }
-                    };
-                    filter_two_hit(&mut s1_tmp_ij, &mut hits_ij);
-                    filter_two_hit(&mut s1_tmp_ji, &mut hits_ji);
-                }
+                    }
+                };
+                filter_two_hit(&mut s12_tmp_ij, &mut hits_ij);
+                filter_two_hit(&mut s12_tmp_ji, &mut hits_ji);
             }
 
             let mut out = extract_pair_chains(

@@ -566,8 +566,8 @@ fn test_non_fabricating_4class_frameshift_span_and_gff3_score_v2_roundtrip() {
     )
     .expect("Self-score must pass tamper check without fabricating bases");
     assert!(rep.sanity_checks.tamper_passed);
-    assert!((rep.e2e_nt_sp.f1 - 1.0).abs() < 1e-12);
-    assert!((rep.e2e_codon_sp.f1 - 1.0).abs() < 1e-12);
+    assert!((rep.e2e_nt_sp.unwrap().f1 - 1.0).abs() < 1e-12);
+    assert!((rep.e2e_codon_sp.unwrap().f1 - 1.0).abs() < 1e-12);
     // Verify at least the Ins1, Del1, and Del2 frameshifts were detected!
     assert!(
         disc.genes[2].frameshifts.iter().any(|f| f.kind == FrameshiftKind::Ins1),
@@ -843,3 +843,362 @@ proptest! {
         prop_assert!(matches!(res, Err(ScoreV2Error::Tamper(_))));
     }
 }
+
+// ============================================================================
+// 6. CODEXA v0.3 Adversarial Remediation Regression Tests (C1, C2, H5-H7, M1, M8)
+// ============================================================================
+
+#[test]
+fn test_v03_c1_include_terminal_stop_never_fabricates_taa_strict_roundtrip() {
+    let bin = env!("CARGO_BIN_EXE_codexa");
+    // Sequence p ends in TGA; sequence m (minus strand) ends in TAG — NEVER TAA!
+    let cds_body = "ATGGTGCACCTGACTCCTGAGGAGAAGTCTGCCGTTACTGCCCTGTGGGGCAAGGTGAACGTGGATGAAGTTGGTGGTGAGGCCCTGGGCAGGCTGCTGGTGGTCTACCCTTGGACCCAGAGGTTCTTTGAGTCCTTTGGGGATCTGTCCACTCCTGATGCTGTTATGGGCAACCCTAAG";
+    let p_seq = format!("TTACTA{}TGACTTAG", cds_body);
+    let m_fwd = format!("TTACTA{}TAGCTTAG", cds_body);
+    let m_seq = String::from_utf8(reverse_complement(m_fwd.as_bytes())).unwrap();
+
+    let tmp = std::env::temp_dir().join("codexa_v03_c1_stop");
+    let _ = std::fs::create_dir_all(&tmp);
+    let in_fa = tmp.join("in.fa");
+    let out_cod = tmp.join("out.cod.fa");
+    let out_gff = tmp.join("out.gff3");
+    write_fasta_strings(
+        &in_fa,
+        &[("p".to_string(), p_seq.to_string()), ("m".to_string(), m_seq)],
+        80,
+    )
+    .unwrap();
+
+    let st = Command::new(bin)
+        .args([
+            "align",
+            "-i", in_fa.to_str().unwrap(),
+            "--out-codon", out_cod.to_str().unwrap(),
+            "--out-gff", out_gff.to_str().unwrap(),
+            "--include-terminal-stop",
+            "-j", "2",
+            "--quiet",
+        ])
+        .status()
+        .unwrap();
+    assert!(st.success(), "codexa align --include-terminal-stop failed");
+
+    let aln = codexa::io::read_aligned_fasta(&out_cod).unwrap();
+    let map: BTreeMap<String, String> = aln
+        .into_iter()
+        .map(|(k, v)| (k, String::from_utf8(v).unwrap()))
+        .collect();
+    assert!(
+        map["p"].replace('-', "").ends_with("TGA"),
+        "Expected exact TGA terminal stop on p, got {}",
+        map["p"]
+    );
+    assert!(
+        map["m"].replace('-', "").ends_with("TAG"),
+        "Expected exact TAG terminal stop on m, got {}",
+        map["m"]
+    );
+    assert!(!map["p"].replace('-', "").ends_with("TAA"));
+    assert!(!map["m"].replace('-', "").ends_with("TAA"));
+
+    // Must pass tamper-proof `codexa score --stop-policy strict` with exit code 0!
+    let sc = Command::new(bin)
+        .args([
+            "score",
+            "--raw-input", in_fa.to_str().unwrap(),
+            "--ref-msa", out_cod.to_str().unwrap(),
+            "--ref-gff", out_gff.to_str().unwrap(),
+            "--pred-msa", out_cod.to_str().unwrap(),
+            "--pred-gff", out_gff.to_str().unwrap(),
+            "--stop-policy", "strict",
+        ])
+        .output()
+        .unwrap();
+    assert_eq!(
+        sc.status.code(),
+        Some(0),
+        "strict score_v2 failed on --include-terminal-stop output: {}",
+        String::from_utf8_lossy(&sc.stderr)
+    );
+}
+
+#[test]
+fn test_v03_h6_score_obs_beta_ne_1_exact_karlin_altschul_calibration() {
+    let gcode = GeneticCode::from_id(1).unwrap();
+    let fam = FamilyCodonModel::from_table_prior(&gcode, None);
+    let pi = &fam.params.pi_codon;
+    let est = codexa::models::codon_ctmc::PairDistanceEstimate {
+        t_hat: 0.65,
+        tau_aa: 0.65 * fam.params.f_ns,
+        fisher_info: 80.0,
+        log_lik: -50.0,
+        n_pairs: 100,
+    };
+    let psm = fam.pair_score_matrix(pi, pi, &est, 0.75);
+    assert!(psm.c_cod.abs() > 1e-4, "Expected non-zero c_cod at beta=0.75");
+
+    // 1. Exact observations: E_{H0}[exp(S)] == 1.0
+    let n = gcode.n_sense;
+    let mut e_exact = 0.0f64;
+    for u in 0..n {
+        for v in 0..n {
+            e_exact += psm.pi_x[u] * psm.pi_y[v] * (psm.s_exact[u * n + v] as f64).exp();
+        }
+    }
+    assert!(
+        (e_exact - 1.0).abs() < 1e-5,
+        "Exact E[exp(S)] at beta=0.75 was {} (expected 1.0)",
+        e_exact
+    );
+
+    // 2. Singleton IUPAC observation (exact triplet routed via Iupac([u8;3])) MUST match s_exact identically (including -c_cod)!
+    for u in [0u8, 5, 17, 42] {
+        let trip = codexa::genetic_code::codon64_bases(gcode.sense_to_codon64[u as usize]);
+        let obs_single = CodonObs::Iupac(trip);
+        for v in [0u8, 5, 19, 55] {
+            let s_ex = psm.score_obs(CodonObs::Exact(u), CodonObs::Exact(v), &gcode);
+            let s_iu = psm.score_obs(obs_single, CodonObs::Exact(v), &gcode);
+            assert!(
+                (s_ex - s_iu).abs() < 1e-4,
+                "beta=0.75 mismatch Exact({}, {})={} vs singleton Iupac={} (c_cod dropped?)",
+                u, v, s_ex, s_iu
+            );
+        }
+    }
+
+    // 3. Unknown (NNN) MUST remain strictly neutral (0.0) even when beta != 1.0!
+    for v in 0..n {
+        let s_u = psm.score_obs(CodonObs::Unknown, CodonObs::Exact(v as u8), &gcode);
+        assert!(s_u.abs() < 1e-6, "Unknown(NNN) not neutral at beta=0.75: {}", s_u);
+    }
+}
+
+#[test]
+fn test_v03_h7_exact_gsc_1994_zero_leaf_init_clade_deweighting() {
+    use codexa::align::tree::{gsc_weights, GuideNode, GuideTree};
+    // Build 10 near-identical duplicates (bl=0.005 each inside a clade of stem 1.0) vs 1 outgroup (bl=1.0).
+    // Under exact GSC (1994) with leaf init = 0.0, total clade weight / outgroup weight should be ~1.05,
+    // NOT ~5.5 as caused by the erroneous w=1.0 leaf init!
+    let mut clade = GuideNode::Leaf(0);
+    let mut clade_leaves = vec![0usize];
+    for k in 1..10usize {
+        clade_leaves.push(k);
+        clade = GuideNode::Internal {
+            left: Box::new(clade),
+            right: Box::new(GuideNode::Leaf(k)),
+            left_len: if k == 1 { 0.005 } else { 0.001 },
+            right_len: 0.005,
+            leaves: clade_leaves.clone(),
+        };
+    }
+    let mut all_leaves = clade_leaves;
+    all_leaves.push(10);
+    let root = GuideNode::Internal {
+        left: Box::new(clade),
+        right: Box::new(GuideNode::Leaf(10)),
+        left_len: 1.0,
+        right_len: 1.0,
+        leaves: all_leaves,
+    };
+    let tree = GuideTree { root };
+    let w = gsc_weights(&tree, 11);
+    let clade_w: f64 = w[0..10].iter().sum();
+    let out_w: f64 = w[10];
+    assert!(
+        (clade_w / out_w - 1.0).abs() < 0.15,
+        "GSC failed to deweight 10 duplicates: clade_w={:.4} out_w={:.4} ratio={:.4}",
+        clade_w, out_w, clade_w / out_w
+    );
+}
+
+#[test]
+fn test_v03_m1_fit_family_grouped_per_branch_map() {
+    use codexa::models::codon_ctmc::SynMode;
+    let gcode = GeneticCode::from_id(1).unwrap();
+    let base = syn_seq(314, 90, 0.55, &gcode);
+    let s1 = mutate_cds(&base, 101, 0.08, &gcode);
+    let s2 = mutate_cds(&base, 202, 0.35, &gcode);
+    let to_obs = |s: &str| -> Vec<u8> {
+        s.as_bytes()
+            .chunks_exact(3)
+            .filter_map(|c| gcode.translate_sense_idx(c[0], c[1], c[2]))
+            .collect()
+    };
+    let o0 = to_obs(&base);
+    let o1 = to_obs(&s1);
+    let o2 = to_obs(&s2);
+    let g_short: Vec<(u8, u8)> = o0.iter().copied().zip(o1.iter().copied()).collect();
+    let g_long: Vec<(u8, u8)> = o0.iter().copied().zip(o2.iter().copied()).collect();
+    let genes = vec![
+        extract_clean_cds(
+            &OrientedSeq { id: "a".into(), seq: base.into_bytes(), strand: Strand::Plus, orig_len: 270 },
+            &gcode,
+        ),
+        extract_clean_cds(
+            &OrientedSeq { id: "b".into(), seq: s1.into_bytes(), strand: Strand::Plus, orig_len: 270 },
+            &gcode,
+        ),
+        extract_clean_cds(
+            &OrientedSeq { id: "c".into(), seq: s2.into_bytes(), strand: Strand::Plus, orig_len: 270 },
+            &gcode,
+        ),
+    ];
+    let slices: Vec<&[CodonSpan]> = genes.iter().map(|g| g.codons.as_slice()).collect();
+    let fam = FamilyCodonModel::fit_family_grouped(
+        &gcode,
+        &slices,
+        &[g_short, g_long],
+        SynMode::default(),
+        None,
+    );
+    assert!(fam.params.kappa.is_finite() && fam.params.kappa > 0.5);
+    assert!(fam.params.omega.is_finite() && fam.params.omega > 0.01 && fam.params.omega < 2.0);
+}
+
+#[test]
+fn test_v03_m8_input_validation_dup_headers_non_iupac_all_n_and_n1_force_fs() {
+    let bin = env!("CARGO_BIN_EXE_codexa");
+    let tmp = std::env::temp_dir().join("codexa_v03_m8_val");
+    let _ = std::fs::create_dir_all(&tmp);
+
+    // 1. Duplicate FASTA headers rejected with non-zero exit code
+    let dup_fa = tmp.join("dup.fa");
+    std::fs::write(&dup_fa, ">seq1\nATGAAAGGGTTT\n>seq1\nATGCCCGGGTTT\n").unwrap();
+    let out_dup = Command::new(bin)
+        .args(["align", "-i", dup_fa.to_str().unwrap(), "--out-codon", tmp.join("d.cod").to_str().unwrap(), "--quiet"])
+        .output()
+        .unwrap();
+    assert!(!out_dup.status.success(), "Duplicate FASTA ID must be rejected");
+
+    // 2. Non-IUPAC garbage bytes rejected with non-zero exit code
+    let bad_fa = tmp.join("bad.fa");
+    std::fs::write(&bad_fa, ">s1\nATG***123GGG\n>s2\nATGAAAGGGTTT\n").unwrap();
+    let out_bad = Command::new(bin)
+        .args(["align", "-i", bad_fa.to_str().unwrap(), "--out-codon", tmp.join("b.cod").to_str().unwrap(), "--quiet"])
+        .output()
+        .unwrap();
+    assert!(!out_bad.status.success(), "Non-IUPAC bytes must be rejected");
+
+    // 3. All-N sequences MUST NOT be classified as mode=clean_cds
+    let alln_fa = tmp.join("alln.fa");
+    let n180 = "N".repeat(180);
+    write_fasta_strings(&alln_fa, &[("n1".into(), n180.clone()), ("n2".into(), n180)], 80).unwrap();
+    let rep_alln = tmp.join("alln.json");
+    let out_alln = Command::new(bin)
+        .args([
+            "align", "-i", alln_fa.to_str().unwrap(),
+            "--out-codon", tmp.join("alln.cod").to_str().unwrap(),
+            "--out-report", rep_alln.to_str().unwrap(),
+            "--quiet",
+        ])
+        .output()
+        .unwrap();
+    assert!(out_alln.status.success());
+    let rep_txt = std::fs::read_to_string(&rep_alln).unwrap();
+    assert!(
+        !rep_txt.contains("\"clean_cds\""),
+        "All-N input was misclassified as clean_cds: {}",
+        rep_txt
+    );
+
+    // 4. N=1 with --force-frameshifts runs cleanly without ignoring the flag
+    let n1_fa = tmp.join("n1_fs.fa");
+    let cds = "ATGGTGCACCTGACTCCTGAGGAGAAGTCTGCCGTTACTGCCCTGTGGGGCAAGGTGAACGTGGATGAAGTTGGTGGTGAGGCCCTGGGCAGGCTGCTGGTGGTCTACCCTTGGACCCAGAGGTTCTTTGAGTAA";
+    write_fasta_strings(&n1_fa, &[("solo".into(), cds.to_string())], 80).unwrap();
+    let out_n1 = Command::new(bin)
+        .args([
+            "align", "-i", n1_fa.to_str().unwrap(),
+            "--out-codon", tmp.join("n1.cod").to_str().unwrap(),
+            "--force-frameshifts",
+            "--quiet",
+        ])
+        .output()
+        .unwrap();
+    assert!(out_n1.status.success(), "N=1 --force-frameshifts failed");
+}
+
+#[test]
+fn test_v03_h5_multi_gene_consistent_primary_and_sibling_files() {
+    let bin = env!("CARGO_BIN_EXE_codexa");
+    let gcode = GeneticCode::from_id(1).unwrap();
+    // Build a 4-sequence locus with TWO distinct conserved single-exon genes separated by 600 bp
+    let g1_base = syn_seq(1111, 80, 0.50, &gcode);
+    let g2_base = syn_seq(2222, 75, 0.55, &gcode);
+    let spacer = "TTACGATGCGTAACGTTAGCGATCGTAACCGGTTAA".repeat(17); // 612 bp stop-rich spacer
+    let recs: Vec<(String, String)> = (0..4)
+        .map(|i| {
+            let a = mutate_cds(&g1_base, 10 + i as u64, 0.10, &gcode);
+            let b = mutate_cds(&g2_base, 20 + i as u64, 0.10, &gcode);
+            (format!("sp{}", i), format!("TTAGGC{}TAA{}{}TAAACC", a, spacer, b))
+        })
+        .collect();
+
+    let tmp = std::env::temp_dir().join("codexa_v03_h5_mg");
+    let _ = std::fs::remove_dir_all(&tmp);
+    std::fs::create_dir_all(&tmp).unwrap();
+    let in_fa = tmp.join("in.fa");
+    let out_cod = tmp.join("out.cod.fa");
+    let out_gff = tmp.join("out.gff3");
+    let out_rep = tmp.join("out.json");
+    write_fasta_strings(&in_fa, &recs, 80).unwrap();
+
+    let st = Command::new(bin)
+        .args([
+            "align",
+            "-i", in_fa.to_str().unwrap(),
+            "--multi-gene",
+            "--no-splicing",
+            "--out-codon", out_cod.to_str().unwrap(),
+            "--out-gff", out_gff.to_str().unwrap(),
+            "--out-report", out_rep.to_str().unwrap(),
+            "-j", "2",
+            "--quiet",
+        ])
+        .status()
+        .unwrap();
+    assert!(st.success(), "--multi-gene align failed");
+
+    // Primary output MUST pass tamper-proof score_v2 with 0 errors (no cluster mismatch in primary GFF!)
+    let sc0 = Command::new(bin)
+        .args([
+            "score",
+            "--raw-input", in_fa.to_str().unwrap(),
+            "--ref-msa", out_cod.to_str().unwrap(),
+            "--ref-gff", out_gff.to_str().unwrap(),
+            "--pred-msa", out_cod.to_str().unwrap(),
+            "--pred-gff", out_gff.to_str().unwrap(),
+        ])
+        .output()
+        .unwrap();
+    assert_eq!(
+        sc0.status.code(),
+        Some(0),
+        "Primary --multi-gene cluster failed score_v2: {}",
+        String::from_utf8_lossy(&sc0.stderr)
+    );
+
+    // If sibling cluster_1 exists, its paired codon MSA and GFF3 MUST also pass score_v2!
+    let c1_cod = tmp.join("out.cod.cluster_1.fa");
+    let c1_gff = tmp.join("out.cluster_1.gff3");
+    if c1_cod.exists() {
+        assert!(c1_gff.exists(), "cluster_1 codon MSA emitted without matching cluster_1 GFF3");
+        let sc1 = Command::new(bin)
+            .args([
+                "score",
+                "--raw-input", in_fa.to_str().unwrap(),
+                "--ref-msa", c1_cod.to_str().unwrap(),
+                "--ref-gff", c1_gff.to_str().unwrap(),
+                "--pred-msa", c1_cod.to_str().unwrap(),
+                "--pred-gff", c1_gff.to_str().unwrap(),
+            ])
+            .output()
+            .unwrap();
+        assert_eq!(
+            sc1.status.code(),
+            Some(0),
+            "Sibling cluster_1 failed score_v2: {}",
+            String::from_utf8_lossy(&sc1.stderr)
+        );
+    }
+}
+

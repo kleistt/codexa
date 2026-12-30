@@ -20,7 +20,7 @@ pub const STOP_CODON_LLR: f32 = -6.0;
 /// - Component 1 (`weight 0.75`): purifying-selection table prior (`omega = omega_0(G)`),
 /// - Component 2 (`weight 0.25`): relaxed/positive-selection component (`omega = 1.0`),
 /// contrasted against an empirical-locus HKY85 conserved-UTR nucleotide null at adaptive
-/// `t_utr = clamp(0.32 * t, 0.008, 0.45)`.
+/// `t_utr = clamp(0.34 * t, 0.008, 1.40)`.
 #[derive(Clone, Debug)]
 pub struct CodingContrastEngine {
     pub table_id: u32,
@@ -328,8 +328,8 @@ impl CodingContrastEngine {
     ///
     /// Returns a negative repulsion score in `[-1.5, -0.3]` ONLY when:
     /// `nt_id >= 0.70 && mean_llr < -0.25 && (stop_hit || phase_break_indel || mean_dicod < 0.0)`.
-    /// Guarantees `0.0%` false repulsion on ultra-conserved `ACTB`, positively selected viral exons
-    /// (`omega = 1.5`), high `GC3 = 0.92` exons, and Table-2 mitochondrial genes.
+    /// Avoids false conserved-UTR repulsion on divergent (`nt_id < 0.70`) exons and clean
+    /// ultra-conserved coding blocks without stops or phase-breaking indels.
     #[inline]
     pub fn gated_utr_repulsion(
         nt_id: f32,

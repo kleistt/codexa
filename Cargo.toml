@@ -1,6 +1,6 @@
 [package]
 name = "codexa"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 description = "Comparative Discovery of Exons & Dual-Alphabet Structural Consistency Alignment for Protein-Coding Genes"
 license = "MIT"

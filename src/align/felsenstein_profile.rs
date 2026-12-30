@@ -1015,11 +1015,52 @@ pub fn place_query_on_clade_profile(
         },
     );
 
-    // Banded MEA decoding mapping each query codon i -> Option<backbone_col>
+    // Banded MEA decoding mapping each query codon i -> Option<backbone_col>.
+    // Derive dec_band directly from the autowidened forward-backward posterior support so
+    // widened corridors are never clipped during traceback.
     let dec_band = if lq.saturating_mul(kc) <= 360_000 {
         BandCorridor::full(lq, kc)
     } else {
-        BandCorridor::diagonal(lq, kc, lq.abs_diff(kc) + 160)
+        let mut lo = vec![kc; lq + 1];
+        let mut hi = vec![0usize; lq + 1];
+        let base_diag = BandCorridor::diagonal(lq, kc, lq.abs_diff(kc) + 160);
+        for i in 0..=lq {
+            lo[i] = base_diag.lo[i];
+            hi[i] = base_diag.hi[i];
+        }
+        for i in 0..lq {
+            let (cols, _probs) = res.csr_xy.row_entries(i);
+            if let (Some(&c_min), Some(&c_max)) = (cols.first(), cols.last()) {
+                let c_lo = (c_min as usize + 1).saturating_sub(8);
+                let c_hi = ((c_max as usize + 1) + 8).min(kc);
+                lo[i + 1] = lo[i + 1].min(c_lo);
+                hi[i + 1] = hi[i + 1].max(c_hi);
+            }
+        }
+        lo[0] = 0;
+        hi[lq] = kc;
+        // Enforce monotonic non-decreasing lo/hi bounds and valid [lo[i], hi[i]] intervals.
+        for i in 1..=lq {
+            if lo[i] < lo[i - 1] {
+                lo[i] = lo[i - 1];
+            }
+            if hi[i] < hi[i - 1] {
+                hi[i] = hi[i - 1];
+            }
+        }
+        for i in (0..lq).rev() {
+            if lo[i] > lo[i + 1] {
+                lo[i] = lo[i + 1];
+            }
+            if hi[i] < lo[i] {
+                hi[i] = lo[i];
+            }
+        }
+        BandCorridor {
+            lo,
+            hi,
+            is_full: false,
+        }
     };
 
     let mut row_off = vec![0usize; lq + 2];
@@ -1164,8 +1205,15 @@ pub fn place_query_on_clade_profile(
         }
     }
 
+    // Subtract neutral zero-emission HMM path baseline so clades with different consensus
+    // profile lengths `kc` and branch distances `b_q` are fairly comparable by emission gain.
+    let p_mm = (1.0 - 2.0 * (tkf.delta_s + tkf.delta_l)).clamp(0.40, 0.9999);
+    let len_min = lq.min(kc) as f64;
+    let len_diff = lq.abs_diff(kc) as f64;
+    let neutral_base = len_min * p_mm.ln() + len_diff * tkf.eps_l.max(1e-6).ln();
+
     QueryPlacement {
-        log_lik: res.z_fwd,
+        log_lik: res.z_fwd - neutral_base,
         col_of_query,
         pos_conf,
     }

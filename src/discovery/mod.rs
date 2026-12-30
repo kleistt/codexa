@@ -49,11 +49,13 @@ impl Default for DiscoveryConfig {
     }
 }
 
-/// Canonical CODEXA v0.2 comparative gene discovery configuration.
+/// Canonical CODEXA v0.3 comparative gene discovery configuration.
 #[derive(Clone, Debug)]
 pub struct DiscoveryConfigV2 {
     pub mode: DiscoveryMode,
     pub allow_frameshifts: bool,
+    /// When true (`--force-frameshifts`), allows frameshifts even for `N == 1` single sequences.
+    pub force_frameshifts: bool,
     pub allow_splicing: bool,
     pub allow_u12: bool,
     /// Optional explicit minimum intron length override (`None` = table-adaptive default).
@@ -74,6 +76,7 @@ impl Default for DiscoveryConfigV2 {
         Self {
             mode: DiscoveryMode::Auto,
             allow_frameshifts: true,
+            force_frameshifts: false,
             allow_splicing: true,
             allow_u12: true,
             min_intron_len: None,
@@ -98,6 +101,7 @@ impl DiscoveryConfigV2 {
         Self {
             mode: cfg.mode,
             allow_frameshifts: cfg.allow_frameshifts,
+            force_frameshifts: false,
             allow_splicing: cfg.allow_splicing,
             allow_u12: true,
             min_intron_len,
@@ -256,20 +260,12 @@ pub fn discover_genes_v2(
         DiscoveryMode::CleanCds => "clean_cds",
     };
 
-    let p1_params = Pass1Params {
-        allow_splicing: effective_splicing,
-        allow_u12: effective_u12,
-        allow_frameshifts: cfg.allow_frameshifts,
-        min_intron_override: cfg.min_intron_len,
-        is_single_seq: n == 1,
-    };
-
-    let run_pass1_for_orientation = |oriented: &[OrientedSeq]| -> (
+    let build_fields_for_orientation = |oriented: &[OrientedSeq]| -> (
         Vec<HomologyField>,
         Vec<HomologyField>,
         Vec<OrthologCluster>,
         CodingPotential,
-        Vec<DiscoveredGene>,
+        bool,
     ) {
         let (fields_raw, clusters) = if oriented.len() >= 2 {
             let s2 = build_homology_field_v2(
@@ -301,6 +297,11 @@ pub fn discover_genes_v2(
         } else {
             fields_raw.clone()
         };
+
+        let any_hom = oriented.len() >= 2
+            && fields
+                .iter()
+                .any(|hf| (0..3).any(|r| hf.score[r].iter().any(|&v| v > 0.5)));
 
         let mut cpot = CodingPotential::universal_prior(gcode);
         if oriented.len() == 1 {
@@ -348,55 +349,192 @@ pub fn discover_genes_v2(
             cpot.adapt_from_sequences(&anchor_coding_slices, &anchor_bg_slices);
         }
 
-        // Parallel independent decoding per sequence; `.collect()` preserves exact canonical order.
-        let genes: Vec<DiscoveredGene> = oriented
+        (fields, fields_raw, clusters, cpot, any_hom)
+    };
+
+    let decode_orientation = |oriented: &[OrientedSeq],
+                              fields: &[HomologyField],
+                              cpot: &CodingPotential,
+                              cohort_has_hom: Option<bool>,
+                              splicing_override: Option<bool>|
+     -> Vec<DiscoveredGene> {
+        let spl = splicing_override.unwrap_or(effective_splicing);
+        let p1_params = Pass1Params {
+            allow_splicing: spl,
+            allow_u12: spl && effective_u12,
+            allow_frameshifts: cfg.allow_frameshifts,
+            force_frameshifts: cfg.force_frameshifts,
+            min_intron_override: cfg.min_intron_len,
+            is_single_seq: n == 1,
+            cohort_has_hom_override: cohort_has_hom,
+        };
+        oriented
             .par_iter()
             .enumerate()
             .map(|(m, os)| {
-                decode_gene_pass1_v2(os, &fields[m], gcode, &cpot, &signals, &p1_params)
+                decode_gene_pass1_v2(os, &fields[m], gcode, cpot, &signals, &p1_params)
             })
-            .collect();
-
-        (fields, fields_raw, clusters, cpot, genes)
+            .collect()
     };
 
-    // Evaluate primary and flipped global orientations (including N == 1 when !force_plus_strand).
-    let (hom_fields, hom_fields_raw, clusters, coding_pot, genes_p1, oriented_canon) =
-        if !cfg.force_plus_strand {
-            let (fields_p, raw_p, clust_p, cpot_p, genes_p) =
-                run_pass1_for_orientation(&oriented_init);
-            let sum_plus: f64 = genes_p.iter().map(|g| g.total_score as f64).sum();
+    // Evaluate primary and flipped global orientations under an IDENTICAL base_exon_codon scale
+    // so a zero-homology antisense strand never receives a +1.55/codon fallback bonus over a
+    // homologous sense strand (`H1` fix).
+    let (
+        hom_fields,
+        hom_fields_raw,
+        clusters,
+        coding_pot,
+        genes_p1,
+        oriented_canon,
+        single_exon_orf_rescued,
+    ) = if !cfg.force_plus_strand {
+        let (fields_p, raw_p, clust_p, cpot_p, any_hom_p) =
+            build_fields_for_orientation(&oriented_init);
 
-            let flipped_seqs: Vec<OrientedSeq> = oriented_init
+        let flipped_seqs: Vec<OrientedSeq> = oriented_init
+            .iter()
+            .map(|os| OrientedSeq {
+                id: os.id.clone(),
+                seq: reverse_complement(&os.seq),
+                strand: os.strand.flipped(),
+                orig_len: os.orig_len,
+            })
+            .collect();
+        let (fields_m, raw_m, clust_m, cpot_m, any_hom_m) =
+            build_fields_for_orientation(&flipped_seqs);
+
+        let shared_hom = if n >= 2 {
+            Some(any_hom_p || any_hom_m)
+        } else {
+            None
+        };
+        let mut genes_p = decode_orientation(&oriented_init, &fields_p, &cpot_p, shared_hom, None);
+        let mut genes_m = decode_orientation(&flipped_seqs, &fields_m, &cpot_m, shared_hom, None);
+
+        // Symmetric stop-avoidance guard for positively-selected (omega > 1) single-exon genes:
+        // under omega > 1, reverse-complement swaps pos1<->pos3 so the antisense strand artificially
+        // mimics purifying wobble while being riddled with internal stop codons, whereas the true
+        // sense strand preserves a long stop-free ORF across the cohort (`H1`).
+        let median_longest_orf = |seqs: &[OrientedSeq]| -> usize {
+            let mut lens: Vec<usize> = seqs
                 .iter()
-                .map(|os| OrientedSeq {
-                    id: os.id.clone(),
-                    seq: reverse_complement(&os.seq),
-                    strand: os.strand.flipped(),
-                    orig_len: os.orig_len,
+                .map(|os| {
+                    let s = &os.seq;
+                    let mut best = 0usize;
+                    for r in 0..3 {
+                        let mut run = 0usize;
+                        let mut p = r;
+                        while p + 3 <= s.len() {
+                            if gcode.is_stop_bases(s[p], s[p + 1], s[p + 2]) {
+                                best = best.max(run);
+                                run = 0;
+                            } else {
+                                run += 1;
+                            }
+                            p += 3;
+                        }
+                        best = best.max(run);
+                    }
+                    best
                 })
                 .collect();
-            let (fields_m, raw_m, clust_m, cpot_m, genes_m) =
-                run_pass1_for_orientation(&flipped_seqs);
-            let sum_minus: f64 = genes_m.iter().map(|g| g.total_score as f64).sum();
-
-            if sum_minus > sum_plus + 1e-6 {
-                (fields_m, raw_m, clust_m, cpot_m, genes_m, flipped_seqs)
-            } else {
-                (fields_p, raw_p, clust_p, cpot_p, genes_p, oriented_init)
-            }
-        } else {
-            let (fields_p, raw_p, clust_p, cpot_p, genes_p) =
-                run_pass1_for_orientation(&oriented_init);
-            (fields_p, raw_p, clust_p, cpot_p, genes_p, oriented_init)
+            lens.sort_unstable();
+            lens[lens.len() / 2]
         };
+
+        let mut force_orient: Option<bool> = None; // Some(false)=plus, Some(true)=minus
+        if n >= 2 {
+            let med_orf_p = median_longest_orf(&oriented_init);
+            let med_orf_m = median_longest_orf(&flipped_seqs);
+            let mean_cod_p = genes_p.iter().map(|g| g.codons.len()).sum::<usize>() / n;
+            let mean_cod_m = genes_m.iter().map(|g| g.codons.len()).sum::<usize>() / n;
+            if med_orf_p >= 140
+                && med_orf_p * 10 >= med_orf_m * 16
+                && mean_cod_p * 2 < med_orf_p
+            {
+                genes_p = decode_orientation(
+                    &oriented_init,
+                    &fields_p,
+                    &cpot_p,
+                    Some(false),
+                    Some(false),
+                );
+                force_orient = Some(false);
+            } else if med_orf_m >= 140
+                && med_orf_m * 10 >= med_orf_p * 16
+                && mean_cod_m * 2 < med_orf_m
+            {
+                genes_m = decode_orientation(
+                    &flipped_seqs,
+                    &fields_m,
+                    &cpot_m,
+                    Some(false),
+                    Some(false),
+                );
+                force_orient = Some(true);
+            }
+        }
+
+        let sum_plus: f64 = genes_p.iter().map(|g| g.total_score as f64).sum();
+        let sum_minus: f64 = genes_m.iter().map(|g| g.total_score as f64).sum();
+
+        // If exactly one orientation has comparative homology support and the opposite has
+        // none, prefer the homologous orientation directly (prevents extreme GC3 / omega>1 flip).
+        let pick_minus = if let Some(fm) = force_orient {
+            fm
+        } else if n >= 2 && any_hom_p != any_hom_m {
+            any_hom_m
+        } else {
+            sum_minus > sum_plus + 1e-6
+        };
+
+        if pick_minus {
+            (
+                fields_m,
+                raw_m,
+                clust_m,
+                cpot_m,
+                genes_m,
+                flipped_seqs,
+                force_orient.is_some(),
+            )
+        } else {
+            (
+                fields_p,
+                raw_p,
+                clust_p,
+                cpot_p,
+                genes_p,
+                oriented_init,
+                force_orient.is_some(),
+            )
+        }
+    } else {
+        let (fields_p, raw_p, clust_p, cpot_p, _) =
+            build_fields_for_orientation(&oriented_init);
+        let genes_p = decode_orientation(&oriented_init, &fields_p, &cpot_p, None, None);
+        (
+            fields_p,
+            raw_p,
+            clust_p,
+            cpot_p,
+            genes_p,
+            oriented_init,
+            false,
+        )
+    };
 
     // 6. Pass 2: Occupancy-Weighted Semi-Local Corridor-Banded Profile-to-Genome DP
     //    with 9-phase micro-exon rescue and exact `score_p1_under_p2` acceptance gate.
     let p2_cfg = Pass2Config {
-        allow_splicing: effective_splicing,
-        allow_u12: effective_u12,
-        allow_frameshifts: cfg.allow_frameshifts,
+        allow_splicing: effective_splicing && !single_exon_orf_rescued,
+        allow_u12: effective_u12 && !single_exon_orf_rescued,
+        allow_frameshifts: if single_exon_orf_rescued {
+            cfg.force_frameshifts
+        } else {
+            cfg.allow_frameshifts
+        },
         min_intron_override: cfg.min_intron_len,
         corridor_half_width: cfg.corridor_width.max(12),
         exon_pad_bp: 300,
@@ -436,6 +574,15 @@ pub fn discover_genes_v2(
                 }
             }
             if sub_seqs.len() >= 2 {
+                let sub_p1_params = Pass1Params {
+                    allow_splicing: effective_splicing,
+                    allow_u12: effective_u12,
+                    allow_frameshifts: cfg.allow_frameshifts,
+                    force_frameshifts: cfg.force_frameshifts,
+                    min_intron_override: cfg.min_intron_len,
+                    is_single_seq: false,
+                    cohort_has_hom_override: None,
+                };
                 let sub_p1: Vec<DiscoveredGene> = sub_seqs
                     .par_iter()
                     .enumerate()
@@ -446,7 +593,7 @@ pub fn discover_genes_v2(
                             gcode,
                             &coding_pot,
                             &signals,
-                            &p1_params,
+                            &sub_p1_params,
                         )
                     })
                     .collect();

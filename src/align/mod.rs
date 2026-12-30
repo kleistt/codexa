@@ -259,6 +259,17 @@ pub fn align_discovered_genes_v2(
     gcode: &GeneticCode,
     cfg: &AlignConfigV2,
 ) -> AlignmentResultV2 {
+    align_discovered_genes_v2_with_raw(genes, gcode, cfg, None)
+}
+
+/// Variant of `align_discovered_genes_v2` accepting raw input sequences so
+/// `--include-terminal-stop` always emits verbatim genomic stop triplets without fabrication.
+pub fn align_discovered_genes_v2_with_raw(
+    genes: &[DiscoveredGene],
+    gcode: &GeneticCode,
+    cfg: &AlignConfigV2,
+    raw_seqs: Option<&[&[u8]]>,
+) -> AlignmentResultV2 {
     let n = genes.len();
     if n == 0 {
         let prior_model = FamilyCodonModel::from_table_prior(gcode, None);
@@ -284,8 +295,14 @@ pub fn align_discovered_genes_v2(
         let msa = Msa {
             rows: vec![(0..len as u32).map(Some).collect()],
         };
-        let (aa_entries, codon_entries) =
-            project_msa_to_strings_v2(genes, &msa, gcode, cfg.fs_char, cfg.include_terminal_stop);
+        let (aa_entries, codon_entries) = project_msa_to_strings_v2_with_raw(
+            genes,
+            &msa,
+            gcode,
+            cfg.fs_char,
+            cfg.include_terminal_stop,
+            raw_seqs,
+        );
         let prior_model = FamilyCodonModel::from_table_prior(gcode, None);
         return AlignmentResultV2 {
             msa,
@@ -396,9 +413,15 @@ pub fn align_discovered_genes_v2(
             / (canon_out.column_confidence.len() as f32)
     };
 
-    // 6. Non-fabricating CodonSpan projection (Patch U1)
-    let (aa_entries, codon_entries) =
-        project_msa_to_strings_v2(genes, &orig_msa, gcode, cfg.fs_char, cfg.include_terminal_stop);
+    // 6. Non-fabricating CodonSpan projection (Patch U1 + verbatim terminal stops)
+    let (aa_entries, codon_entries) = project_msa_to_strings_v2_with_raw(
+        genes,
+        &orig_msa,
+        gcode,
+        cfg.fs_char,
+        cfg.include_terminal_stop,
+        raw_seqs,
+    );
 
     AlignmentResultV2 {
         msa: orig_msa,

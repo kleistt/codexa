@@ -751,6 +751,9 @@ pub struct PairScoreMatrix {
     pub fisher_info: f64,
     pub w_sat: f64,
     pub beta: f64,
+    /// Full-codon Karlin-Altschul calibration offset `c_cod = ln(E_{H0}[exp(beta * S)])`
+    /// (exact 0.0 when `beta == 1.0`), applied uniformly across exact, IUPAC, and partial codons.
+    pub c_cod: f64,
     /// Effective sequence-X codon stationary background matching `r_exact` row marginals.
     pub pi_x: Vec<f64>,
     /// Effective sequence-Y codon stationary background matching `r_exact` column marginals.
@@ -772,7 +775,8 @@ impl PairScoreMatrix {
     /// - `Unknown` on either side -> exact `0.0`
     /// - `Iupac`, `PartialDel1`, `PartialDel2` -> exact marginal Bayes factor weighted by
     ///   sequence-specific `self.pi_x` / `self.pi_y` (uniform 1/3 over slot if `None`),
-    ///   scaled by `self.beta`, guaranteeing `score_obs(Iupac(*b"NNN"), v) == 0.0` to `< 1e-13`.
+    ///   scaled by `self.beta` with Karlin-Altschul offset `self.c_cod`, guaranteeing
+    ///   `score_obs(Iupac(*b"NNN"), v) == 0.0` at `beta == 1.0` to `< 1e-13`.
     #[inline]
     pub fn score_obs(&self, obs_x: CodonObs, obs_y: CodonObs, gcode: &GeneticCode) -> f32 {
         let n = self.n_sense;
@@ -809,7 +813,11 @@ impl PairScoreMatrix {
                     }
                     bf += wx * inner;
                 }
-                (self.beta * bf.max(1e-300).ln()) as f32
+                // Preserve exact NNN/full-wildcard neutrality (`bf == 1.0` -> `0.0`), while
+                // subtracting `c_cod` for informative IUPAC/partial codons when `beta != 1.0`.
+                let is_full_wildcard = nx == n || ny == n;
+                let offset = if is_full_wildcard { 0.0 } else { self.c_cod };
+                (self.beta * bf.max(1e-300).ln() - offset) as f32
             }
         }
     }
@@ -1254,6 +1262,23 @@ impl FamilyCodonModel {
         syn_mode: SynMode,
         fixed_override: Option<(f64, f64, f64, f64)>,
     ) -> Self {
+        let grouped = if mst_pairs.is_empty() {
+            Vec::new()
+        } else {
+            vec![mst_pairs.to_vec()]
+        };
+        Self::fit_family_grouped(gcode, codon_seqs, &grouped, syn_mode, fixed_override)
+    }
+
+    /// Stage 3.0 per-MST-branch family fit preserving branch-length heterogeneity across
+    /// distinct MST edges in `estimate_family_kappa_omega_grouped`.
+    pub fn fit_family_grouped(
+        gcode: &GeneticCode,
+        codon_seqs: &[&[CodonSpan]],
+        mst_branch_pairs: &[Vec<(u8, u8)>],
+        syn_mode: SynMode,
+        fixed_override: Option<(f64, f64, f64, f64)>,
+    ) -> Self {
         let hp = table_hyperprior(gcode.id);
         let (pi_codon, pi_aa, f_obs, g_cf3x4, pi_cf) = compute_family_stationary(gcode, codon_seqs);
         let (_, phi) = factorize_codon_pi(&pi_aa, &pi_cf, gcode);
@@ -1265,37 +1290,45 @@ impl FamilyCodonModel {
                 e2.clamp(1e-6, 0.5),
                 e3.clamp(1e-7, 0.2),
             )
-        } else if mst_pairs.len() < 10 {
-            (hp.kappa0, hp.omega0, hp.eps2, hp.eps3)
         } else {
-            // Deterministically fold flat MST pairs into symmetric sparse counts (u <= v).
             let n_s = gcode.n_sense;
-            let mut dense = vec![0u32; n_s * n_s];
-            let mut valid = 0usize;
-            for &(u_raw, v_raw) in mst_pairs {
-                let u = u_raw as usize;
-                let v = v_raw as usize;
-                if u < n_s && v < n_s {
-                    let (a, b) = if u <= v { (u, v) } else { (v, u) };
-                    dense[a * n_s + b] = dense[a * n_s + b].saturating_add(1);
-                    valid += 1;
+            let mut branch_counts: Vec<Vec<(u8, u8, u32)>> = Vec::with_capacity(mst_branch_pairs.len());
+            let mut total_valid = 0usize;
+            for edge_pairs in mst_branch_pairs {
+                if edge_pairs.is_empty() {
+                    continue;
                 }
-            }
-            if valid < 10 {
-                (hp.kappa0, hp.omega0, hp.eps2, hp.eps3)
-            } else {
-                let mut counts = Vec::new();
-                for u in 0..n_s {
-                    for v in u..n_s {
-                        let c = dense[u * n_s + v];
-                        if c > 0 {
-                            counts.push((u as u8, v as u8, c));
-                        }
+                let mut dense = vec![0u32; n_s * n_s];
+                let mut edge_valid = 0usize;
+                for &(u_raw, v_raw) in edge_pairs {
+                    let u = u_raw as usize;
+                    let v = v_raw as usize;
+                    if u < n_s && v < n_s {
+                        let (a, b) = if u <= v { (u, v) } else { (v, u) };
+                        dense[a * n_s + b] = dense[a * n_s + b].saturating_add(1);
+                        edge_valid += 1;
                     }
                 }
+                if edge_valid >= 6 {
+                    let mut counts = Vec::new();
+                    for u in 0..n_s {
+                        for v in u..n_s {
+                            let c = dense[u * n_s + v];
+                            if c > 0 {
+                                counts.push((u as u8, v as u8, c));
+                            }
+                        }
+                    }
+                    total_valid += edge_valid;
+                    branch_counts.push(counts);
+                }
+            }
+            if total_valid < 10 || branch_counts.is_empty() {
+                (hp.kappa0, hp.omega0, hp.eps2, hp.eps3)
+            } else {
                 let (k_hat, w_hat) = estimate_family_kappa_omega_grouped(
                     gcode,
-                    &[counts],
+                    &branch_counts,
                     &f_obs,
                     &g_cf3x4,
                     &pi_cf,
@@ -1773,6 +1806,7 @@ impl FamilyCodonModel {
             fisher_info: dist.fisher_info,
             w_sat,
             beta: beta_eff,
+            c_cod,
             pi_x: eff_px,
             pi_y: eff_py,
             s_exact,

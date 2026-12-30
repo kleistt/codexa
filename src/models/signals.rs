@@ -608,7 +608,7 @@ impl SpliceSignals {
         let win_end = start_pos.saturating_sub(4);
         let mut best = 0.0f32;
 
-        // Evaluate 6-mer, 5-mer, 4-mer, and 3-mer substrings of AGGAGG across the 28-bin window.
+        // Evaluate 6-mer, 5-mer, 4-mer, and 3-mer substrings of AGGAGG across the 16-nt upstream window [-20, -4].
         let motifs: [(&[u8], f32); 7] = [
             (&SD[0..6], 3.20), // AGGAGG
             (&SD[0..5], 2.40), // AGGAG
